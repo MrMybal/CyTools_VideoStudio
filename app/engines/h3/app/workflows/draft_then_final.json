@@ -1,0 +1,42 @@
+{
+  "schema": "cytools.minimax_h3.workflow/1",
+  "name": "Draft then final",
+  "description": "A fast 544 px turbo draft, then the same seed with H3-Base at 768 px.",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "default": "integrated_multimodal_description: [Shot 1] Cinematic, waves crash on black volcanic rocks at dusk. The camera holds a static shot.\n\noverall_soundscape: Surf and wind.\n\nnon_diegetic_music: N/A"
+    },
+    "seed": {
+      "type": "number",
+      "default": 2024
+    }
+  },
+  "defaults": {
+    "duration": 6,
+    "aspect": "16:9",
+    "seed_policy": "fixed"
+  },
+  "steps": [
+    {
+      "id": "draft",
+      "type": "generate",
+      "params": {
+        "prompt": "${inputs.prompt}",
+        "seed": "${inputs.seed}",
+        "short_edge": 544,
+        "acceleration": "turbo4"
+      }
+    },
+    {
+      "id": "final",
+      "type": "generate",
+      "params": {
+        "prompt": "${inputs.prompt}",
+        "seed": "${steps.draft.seed}",
+        "short_edge": 768
+      }
+    }
+  ],
+  "output": "final"
+}

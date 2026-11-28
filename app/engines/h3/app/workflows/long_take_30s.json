@@ -1,0 +1,43 @@
+{
+  "schema": "cytools.minimax_h3.workflow/1",
+  "name": "Long take (3 x 10 s, chained)",
+  "description": "Three 10 s shots, each starting from the last frame of the previous one, joined with short crossfades: one continuous 30 s scene.",
+  "inputs": {
+    "subject": {
+      "type": "string",
+      "default": "a lone hiker in a red jacket"
+    },
+    "place": {
+      "type": "string",
+      "default": "a misty pine forest at dawn"
+    }
+  },
+  "defaults": {
+    "duration": 10,
+    "aspect": "16:9",
+    "short_edge": 768,
+    "seed": 1234,
+    "seed_policy": "increment"
+  },
+  "steps": [
+    {
+      "id": "take",
+      "type": "sequence",
+      "chain": "last_frame",
+      "transition": "crossfade",
+      "crossfade": 0.3,
+      "shots": [
+        {
+          "prompt": "integrated_multimodal_description: [Shot 1] Cinematic, live-action, ${inputs.subject} walks through ${inputs.place}. The camera tracks the subject at slow speed.\n\noverall_soundscape: Footsteps on wet needles, distant birds.\n\nnon_diegetic_music: N/A"
+        },
+        {
+          "prompt": "integrated_multimodal_description: [Shot 1] Cinematic, live-action, the same scene continues: ${inputs.subject} stops at a clearing and looks up. The camera pushes in with small amplitude at slow speed.\n\noverall_soundscape: Wind in the branches.\n\nnon_diegetic_music: N/A"
+        },
+        {
+          "prompt": "integrated_multimodal_description: [Shot 1] Cinematic, live-action, the same scene continues: sunlight breaks through the mist around ${inputs.subject}. The camera pedestals up with large amplitude at slow speed.\n\noverall_soundscape: Birdsong grows.\n\nnon_diegetic_music: Soft strings rise slowly."
+        }
+      ]
+    }
+  ],
+  "output": "take"
+}

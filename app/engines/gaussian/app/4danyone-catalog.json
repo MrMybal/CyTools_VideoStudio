@@ -1,0 +1,115 @@
+{
+  "source": {
+    "url": "https://github.com/ant-research/4DAnyone",
+    "revision": "e38f210827f7b3effbe5b573ea07cfcf17e72dca",
+    "local_patches": [
+      "app/patch_4danyone_windows.py"
+    ]
+  },
+  "models": [
+    {
+      "repository": "AntResearch/4DAnyone",
+      "revision": "4c80e87b805a5f8461cf339cdbe2fb4249e585aa",
+      "file": "4danyone/model.safetensors",
+      "sizeBytes": 12296825310,
+      "sha256": "aff60b0db2d333bd9e960a9cf3333cc8dd40fe76614a22f75a0da72be4e8289f"
+    },
+    {
+      "repository": "AntResearch/4DAnyone",
+      "revision": "4c80e87b805a5f8461cf339cdbe2fb4249e585aa",
+      "file": "4danyone/smplx_to_goliath70.pt",
+      "sizeBytes": 541437,
+      "sha256": "725139e6cd14f986cd835468b2d62ca7abb9ffe29beb204d11f816e8e3fab40f"
+    },
+    {
+      "repository": "AntResearch/4DAnyone",
+      "revision": "4c80e87b805a5f8461cf339cdbe2fb4249e585aa",
+      "file": "4danyone/Wan2.2_VAE.pth",
+      "sizeBytes": 2818839170,
+      "sha256": "20eb789667fa5e60e7516bf509512f6cb61f01b0aa0695eadaea930c13892b36"
+    },
+    {
+      "repository": "AntResearch/4DAnyone",
+      "revision": "4c80e87b805a5f8461cf339cdbe2fb4249e585aa",
+      "file": "4danyone/prompt_context.safetensors",
+      "sizeBytes": 4194840,
+      "sha256": "50a71c4447c2121837f09619946a8190e2bddd76ed1baffac0a5f1b3b430a669"
+    },
+    {
+      "repository": "AntResearch/4DAnyone",
+      "revision": "4c80e87b805a5f8461cf339cdbe2fb4249e585aa",
+      "file": "gvhmr/gvhmr_siga24_release.ckpt",
+      "sizeBytes": 163508011,
+      "sha256": "4fae7da2de388d5da3514cb27a2d003f364dacb280e9cf88972b710e589c6b91"
+    },
+    {
+      "repository": "AntResearch/4DAnyone",
+      "revision": "4c80e87b805a5f8461cf339cdbe2fb4249e585aa",
+      "file": "gvhmr/epoch=10-step=25000.ckpt",
+      "sizeBytes": 2709494041,
+      "sha256": "2dcf79638109781d1ae5f5c44fee5f55bc83291c210653feead9b7f04fa6f20e"
+    },
+    {
+      "repository": "AntResearch/4DAnyone",
+      "revision": "4c80e87b805a5f8461cf339cdbe2fb4249e585aa",
+      "file": "gvhmr/vitpose-h-multi-coco.pth",
+      "sizeBytes": 2549075546,
+      "sha256": "50e33f4077ef2a6bcfd7110c58742b24c5859b7798fb0eedd6d2215e0a8980bc"
+    },
+    {
+      "repository": "AntResearch/4DAnyone",
+      "revision": "4c80e87b805a5f8461cf339cdbe2fb4249e585aa",
+      "file": "gvhmr/yolov8x.pt",
+      "sizeBytes": 136867539,
+      "sha256": "c4d5a3f000d771762f03fc8b57ebd0aae324aeaefdd6e68492a9c4470f2d1e8b"
+    },
+    {
+      "repository": "AntResearch/4DAnyone",
+      "revision": "4c80e87b805a5f8461cf339cdbe2fb4249e585aa",
+      "file": "perceptual/imagenet-vgg-verydeep-19-conv.safetensors",
+      "sizeBytes": 61221640,
+      "sha256": "0beaf06caed0d0b752022c756bdf1752e941652ea30cf91e593438797f3293db"
+    },
+    {
+      "repository": "AntResearch/4DAnyone",
+      "revision": "4c80e87b805a5f8461cf339cdbe2fb4249e585aa",
+      "file": "4danyone/Wan22_TI2V_5B_Turbo_lora_rank_64_fp16.safetensors",
+      "sizeBytes": 332348584,
+      "sha256": "0ace5244e3d1256f884662c261b017249796cf5b95f05d5ed93cc02a478967b8"
+    },
+    {
+      "repository": "ZhengPeng7/BiRefNet",
+      "revision": "e2bf8e4460fc8fa32bba5ea4d94b3233d367b0e4",
+      "file": "BiRefNet_config.py",
+      "sizeBytes": 298,
+      "sha256": "e7b8c2a74f6cea6a59553d517f71d47f2c1d90e670a13416af17c25fe2f3dc52"
+    },
+    {
+      "repository": "ZhengPeng7/BiRefNet",
+      "revision": "e2bf8e4460fc8fa32bba5ea4d94b3233d367b0e4",
+      "file": "birefnet.py",
+      "sizeBytes": 91896,
+      "sha256": "208771ae626f653d64128fbf2d6ac9f8e645c5cc5e286258a73ec3322bbfe5ef"
+    },
+    {
+      "repository": "ZhengPeng7/BiRefNet",
+      "revision": "e2bf8e4460fc8fa32bba5ea4d94b3233d367b0e4",
+      "file": "config.json",
+      "sizeBytes": 405,
+      "sha256": "c97ea21569daf66b205491a4635147dd3bc42c7c168b89d7d75b53f67ef548ae"
+    },
+    {
+      "repository": "ZhengPeng7/BiRefNet",
+      "revision": "e2bf8e4460fc8fa32bba5ea4d94b3233d367b0e4",
+      "file": "model.safetensors",
+      "sizeBytes": 444473596,
+      "sha256": "9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154"
+    }
+  ],
+  "smplx": {
+    "download": "https://smpl-x.is.tue.mpg.de/download.php",
+    "file": "models_smplx_v1_1.zip",
+    "license": "https://smpl-x.is.tue.mpg.de/modellicense.html",
+    "requires_user_access": true
+  }
+}

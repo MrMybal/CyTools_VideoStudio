@@ -12,18 +12,19 @@ APP = Path(__file__).resolve().parent
 ROOT = APP.parent
 SETTINGS = ROOT / 'data/settings/studio.json'
 COMPONENTS = {
-    'h3': ('_CyTools/CyTools_MiniMaxH3', 'https://github.com/MrMybal/CyTools_MiniMaxH3'),
-    'gaussian': ('_CyTools/CyTools_VideoToGaussian', 'https://github.com/MrMybal/CyTools_VideoToGaussian'),
-    'stereo': ('_CyTools/CyTools_VideoToStereo3D', 'https://github.com/MrMybal/CyTools_VideoToStereo3D'),
-    'cyvr': ('_VR/CyVR_VideoEnhancer', 'https://github.com/MrMybal/CyVR_VideoEnhancer'),
-    'comfyflow': ('_CyTools/CyTools_ComfyFlow', 'https://github.com/MrMybal/CyTools_ComfyFlow'),
+    'h3': 'MiniMax H3',
+    'gaussian': 'Gaussian scenes',
+    'stereo': 'Depth and stereoscopy',
+    'nvidia': 'RTX Video / DLSS',
+    'workflow': 'ComfyUI workflows',
 }
 MODEL_CATEGORIES = (
     'checkpoints', 'diffusion_models', 'text_encoders', 'clip_vision', 'vae',
     'loras', 'controlnet', 'upscale_models', 'embeddings', 'unet', 'clip', 'video_models',
 )
 DEFAULTS = {
-    'components': {}, 'ffmpegBin': '', 'modelLocations': [],
+    'ffmpegBin': '', 'modelLocations': [], 'restorationPython': '', 'stereoModelDir': '',
+    'gaussianModelDir': '',
     'comfy': {
         'mode': 'installed', 'url': 'http://127.0.0.1:8188', 'root': '', 'python': '',
         'device': 'auto', 'gpuIndex': 0, 'memory': 'auto', 'vramGiB': 6, 'ramGiB': 4,
@@ -51,6 +52,7 @@ def endpoint(url, *, loopback=False):
 
 def load():
     data = json.loads(SETTINGS.read_text('utf-8')) if SETTINGS.is_file() else {}
+    data.pop('components', None)
     defaults = deepcopy(DEFAULTS)
     return {**defaults, **data, 'comfy': {**defaults['comfy'], **data.get('comfy', {})}}
 
@@ -65,7 +67,8 @@ def save(data):
         raise ValueError('Unknown ComfyUI compute or memory option.')
     if comfy['gpuIndex'] < 0 or comfy['ramGiB'] < 1 or comfy['vramGiB'] < 1:
         raise ValueError('Choose positive memory budgets and a valid GPU index.')
-    for value in [data['ffmpegBin'], comfy['root'], comfy['python'], *data['components'].values()]:
+    for value in (data['ffmpegBin'], data['restorationPython'], data['stereoModelDir'],
+                  data['gaussianModelDir'], comfy['root'], comfy['python']):
         if value:
             absolute(value)
     for location in data['modelLocations']:
@@ -83,31 +86,36 @@ def save(data):
         temporary.unlink(missing_ok=True)
 
 
-def component_root(component, settings):
-    path = settings['components'].get(component)
-    if path:
-        return absolute(path)
-    subdir, _ = COMPONENTS[component]
-    relative = ROOT / 'runtime/components' / component
-    workspace = ROOT.parents[2] / subdir if len(ROOT.parents) > 2 else relative
-    return next((candidate for candidate in (relative, workspace) if candidate.is_dir()), relative)
+def engine_root(component):
+    if component not in COMPONENTS:
+        raise ValueError('Unknown VideoStudio engine.')
+    return ROOT / 'runtime/engines' / component
 
 
-def component_command(component, settings):
-    root = component_root(component, settings)
-    environments = ('.venv', 'runtime/python') if component == 'cyvr' else ('runtime/python',)
-    executable = 'Scripts/python.exe' if os.name == 'nt' else 'bin/python'
-    python = next((root / env / executable for env in environments if (root / env / executable).is_file()), None)
-    entry = root / ('rtxvsr/core/pipeline.py' if component == 'cyvr' else 'app/tool.py')
-    return root, python if entry.is_file() else None
+def component_command(component, settings, operation=None):
+    root = engine_root(component)
+    if component == 'nvidia' and os.name != 'nt':
+        return root, None
+    if not (APP / 'engines' / component).is_dir():
+        return root, None
+    if component == 'gaussian' and operation in ('reconstruct_scene', 'backend_status', 'generate_c4g_video'):
+        executable = 'Scripts/python.exe' if os.name == 'nt' else 'bin/python'
+        python = root / 'runtime/reconstruction-python' / executable
+        return root, python if (python.parent.parent / 'installed.json').is_file() and python.is_file() else None
+    return root, Path(sys.executable)
 
 
 def binary(name, settings):
     executable = name + '.exe' if os.name == 'nt' else name
     configured = settings['ffmpegBin']
-    candidates = [absolute(configured) / executable] if configured else [
-        ROOT / 'runtime/bin' / executable, component_root('cyvr', settings) / 'bin' / executable,
-    ]
+    candidates = [absolute(configured) / executable] if configured else [ROOT / 'runtime/bin' / executable]
+    if os.name == 'nt' and not configured:
+        path = APP / 'engines/nvidia/rtxvsr/runtime-catalog.json'
+        if path.is_file():
+            spec = next(row for row in json.loads(path.read_text('utf-8'))['components'] if row['id'] == 'ffmpeg')
+            folder = engine_root('nvidia') / 'runtime/components' / ('ffmpeg-' + spec['version'])
+            if (folder / '.cyvr-component.json').is_file():
+                candidates.append(folder / 'bin' / executable)
     found = next((str(candidate) for candidate in candidates if candidate.is_file()), None)
     return found or (shutil.which(executable) if not configured else None)
 
@@ -119,6 +127,15 @@ def managed_python(config):
     parents = (root / '.venv', ROOT / 'runtime/comfy-python', root / 'venv')
     executable = 'Scripts/python.exe' if sys.platform == 'win32' else 'bin/python'
     return next((parent / executable for parent in parents if (parent / executable).is_file()), None)
+
+
+def restoration_python(settings):
+    if settings['restorationPython']:
+        path = absolute(settings['restorationPython'])
+    else:
+        executable = 'Scripts/python.exe' if os.name == 'nt' else 'bin/python'
+        path = ROOT / 'runtime/restoration-python' / executable
+    return path if path.is_file() else None
 
 
 def model_status(settings):

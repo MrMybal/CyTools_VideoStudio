@@ -1,0 +1,3144 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "1.0",
+  "id": "cy.tool.videotostereo3d",
+  "name": "CyTools_VideoToStereo3D",
+  "displayName": "CyTools VideoToStereo3D",
+  "version": "0.1.0",
+  "description": "Local conversion of a 2D video into a high quality stereoscopic 3D video, ready for a VR headset: temporally consistent video depth, synthesis of the opposite eye, disocclusion filling, optional Real-ESRGAN upscaling and Side-by-Side or Top-Bottom packaging.",
+  "vendor": "Cyberalien",
+  "author": "Cyberalien",
+  "license": "Tool code: see app/licenses.json. Each engine and each model keeps its own licence, listed in the Options tab.",
+  "documentation": "app/README.md",
+  "executable": "runtime/python/Scripts/python.exe app/tool.py",
+  "categories": [
+    "video",
+    "stereoscopy",
+    "vr"
+  ],
+  "tags": [
+    "stereo",
+    "3d",
+    "sbs",
+    "vr",
+    "depth",
+    "upscaling",
+    "video"
+  ],
+  "capabilities": [
+    "jobs",
+    "cancellation",
+    "progress",
+    "models",
+    "localModelLibrary"
+  ],
+  "interfaces": [
+    "Native",
+    "CLI",
+    "JSONL",
+    "HTTP",
+    "MCP",
+    "ImGui"
+  ],
+  "runtimeRequirements": [
+    {
+      "id": "engine-python",
+      "name": "Private engine interpreter holding PyTorch",
+      "required": true,
+      "path": "runtime/engine/Scripts/python.exe",
+      "source": "Created by app/Install.ps1 -Engine; never shared with the CyToolsCore environment."
+    },
+    {
+      "id": "ffmpeg",
+      "name": "ffmpeg for decoding, encoding and muxing",
+      "required": true,
+      "executable": "ffmpeg",
+      "source": "The private binary of imageio-ffmpeg is used when no system ffmpeg is on PATH."
+    },
+    {
+      "id": "git",
+      "name": "git, only to install or update an engine checkout",
+      "required": false,
+      "executable": "git"
+    }
+  ],
+  "concurrency": {
+    "policy": "Sequential",
+    "maxWorkers": 1
+  },
+  "platforms": [
+    {
+      "os": "Windows",
+      "architecture": "x64",
+      "status": "Supported",
+      "computeBackends": [
+        "CUDA",
+        "CPU"
+      ],
+      "notes": "Developed and executed on Windows 10 x64 with an NVIDIA RTX 3090."
+    },
+    {
+      "os": "Linux",
+      "architecture": "x64",
+      "status": "Experimental",
+      "computeBackends": [
+        "CUDA",
+        "CPU"
+      ],
+      "notes": "The launcher and the installer exist but no run has been executed on Linux for this Tool."
+    },
+    {
+      "os": "macOS",
+      "architecture": "ARM64",
+      "status": "Unknown",
+      "computeBackends": [
+        "CPU"
+      ],
+      "notes": "Not implemented and not tested: no Metal path is provided."
+    }
+  ],
+  "backends": [
+    {
+      "id": "cystereo",
+      "name": "Native depth-warp-inpaint pipeline",
+      "version": "0.1.0",
+      "models": [
+        {
+          "id": "depth-vda-small",
+          "name": "Video Depth Anything - Small (ViT-S)",
+          "version": "256875362cff",
+          "source": "https://huggingface.co/depth-anything/Video-Depth-Anything-Small",
+          "license": "Apache-2.0",
+          "location": "Local",
+          "runsLocally": true,
+          "installed": true,
+          "downloadSize": 116440756,
+          "computeBackends": [
+            "CUDA",
+            "CPU"
+          ],
+          "precisions": [
+            "fp16",
+            "fp32"
+          ],
+          "capabilities": [
+            "temporally-consistent-relative-depth"
+          ],
+          "files": [
+            {
+              "path": "video_depth_anything_vits.pth",
+              "sizeBytes": 116440756,
+              "url": "https://huggingface.co/depth-anything/Video-Depth-Anything-Small/resolve/256875362cff76724b920335dfb4b29dd611f66e/video_depth_anything_vits.pth",
+              "revision": "256875362cff76724b920335dfb4b29dd611f66e",
+              "sha256": "13379300b739e659f076a59d52e9801bd8d38c541a7e71f73bbca4dcfb013609"
+            }
+          ],
+          "resourceRequirements": {
+            "vramBytes": {
+              "auto": 6800000000
+            }
+          }
+        },
+        {
+          "id": "depth-vda-base",
+          "name": "Video Depth Anything - Base (ViT-B)",
+          "version": "7231d0c6e260",
+          "source": "https://huggingface.co/depth-anything/Video-Depth-Anything-Base",
+          "license": "CC-BY-NC-4.0",
+          "location": "Local",
+          "runsLocally": true,
+          "installed": false,
+          "downloadSize": 458247082,
+          "computeBackends": [
+            "CUDA",
+            "CPU"
+          ],
+          "precisions": [
+            "fp16",
+            "fp32"
+          ],
+          "capabilities": [
+            "temporally-consistent-relative-depth"
+          ],
+          "files": [
+            {
+              "path": "video_depth_anything_vitb.pth",
+              "sizeBytes": 458247082,
+              "url": "https://huggingface.co/depth-anything/Video-Depth-Anything-Base/resolve/7231d0c6e260f54f103eba5005d01f6efa4f43db/video_depth_anything_vitb.pth",
+              "revision": "7231d0c6e260f54f103eba5005d01f6efa4f43db",
+              "sha256": "775e578e8f9431ec0496514aa466bd0a1f67c28d0f518267809f35a43c04329b"
+            }
+          ],
+          "resourceRequirements": {
+            "vramBytes": {
+              "auto": 12000000000
+            }
+          }
+        },
+        {
+          "id": "depth-vda-large",
+          "name": "Video Depth Anything - Large (ViT-L)",
+          "version": "7aafbcb5c6af",
+          "source": "https://huggingface.co/depth-anything/Video-Depth-Anything-Large",
+          "license": "CC-BY-NC-4.0",
+          "location": "Local",
+          "runsLocally": true,
+          "installed": false,
+          "downloadSize": 1538392012,
+          "computeBackends": [
+            "CUDA",
+            "CPU"
+          ],
+          "precisions": [
+            "fp16",
+            "fp32"
+          ],
+          "capabilities": [
+            "temporally-consistent-relative-depth"
+          ],
+          "files": [
+            {
+              "path": "video_depth_anything_vitl.pth",
+              "sizeBytes": 1538392012,
+              "url": "https://huggingface.co/depth-anything/Video-Depth-Anything-Large/resolve/7aafbcb5c6af0bac741aad2b6471894fb4761afa/video_depth_anything_vitl.pth",
+              "revision": "7aafbcb5c6af0bac741aad2b6471894fb4761afa",
+              "sha256": "43df27c6b396042ba34ff7b798ab279f64d204d2e86d7a373968f8fa36d0e6fa"
+            }
+          ],
+          "resourceRequirements": {
+            "vramBytes": {
+              "auto": 23600000000
+            }
+          }
+        },
+        {
+          "id": "upscale-realesrgan-x2plus",
+          "name": "Real-ESRGAN x2plus (general photographic)",
+          "version": "v0.2.1",
+          "source": "https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.2.1",
+          "license": "BSD-3-Clause",
+          "location": "Local",
+          "runsLocally": true,
+          "installed": true,
+          "downloadSize": 67061725,
+          "computeBackends": [
+            "CUDA",
+            "CPU"
+          ],
+          "precisions": [
+            "fp16",
+            "fp32"
+          ],
+          "capabilities": [
+            "spatial-upscaling"
+          ],
+          "files": [
+            {
+              "path": "RealESRGAN_x2plus.pth",
+              "sizeBytes": 67061725,
+              "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.1/RealESRGAN_x2plus.pth",
+              "revision": "v0.2.1",
+              "sha256": "49fafd45f8fd7aa8d31ab2a22d14d91b536c34494a5cfe31eb5d89c2fa266abb"
+            }
+          ],
+          "resourceRequirements": {
+            "vramBytes": {
+              "auto": 4294967296
+            }
+          }
+        },
+        {
+          "id": "upscale-realesrgan-x4plus",
+          "name": "Real-ESRGAN x4plus (general photographic)",
+          "version": "v0.1.0",
+          "source": "https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.1.0",
+          "license": "BSD-3-Clause",
+          "location": "Local",
+          "runsLocally": true,
+          "installed": false,
+          "downloadSize": 67040989,
+          "computeBackends": [
+            "CUDA",
+            "CPU"
+          ],
+          "precisions": [
+            "fp16",
+            "fp32"
+          ],
+          "capabilities": [
+            "spatial-upscaling"
+          ],
+          "files": [
+            {
+              "path": "RealESRGAN_x4plus.pth",
+              "sizeBytes": 67040989,
+              "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth",
+              "revision": "v0.1.0"
+            }
+          ],
+          "resourceRequirements": {
+            "vramBytes": {
+              "auto": 4294967296
+            }
+          }
+        },
+        {
+          "id": "upscale-realesrgan-anime",
+          "name": "Real-ESRGAN x4plus anime 6B (drawn content)",
+          "version": "v0.2.2.4",
+          "source": "https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.2.2.4",
+          "license": "BSD-3-Clause",
+          "location": "Local",
+          "runsLocally": true,
+          "installed": false,
+          "downloadSize": 17938799,
+          "computeBackends": [
+            "CUDA",
+            "CPU"
+          ],
+          "precisions": [
+            "fp16",
+            "fp32"
+          ],
+          "capabilities": [
+            "spatial-upscaling"
+          ],
+          "files": [
+            {
+              "path": "RealESRGAN_x4plus_anime_6B.pth",
+              "sizeBytes": 17938799,
+              "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.2.4/RealESRGAN_x4plus_anime_6B.pth",
+              "revision": "v0.2.2.4"
+            }
+          ],
+          "resourceRequirements": {
+            "vramBytes": {
+              "auto": 3221225472
+            }
+          }
+        }
+      ],
+      "threadSafe": false,
+      "shareableModelInstance": false,
+      "concurrentInference": false,
+      "platforms": [
+        {
+          "os": "Windows",
+          "architecture": "x64",
+          "status": "Supported",
+          "computeBackends": [
+            "CUDA",
+            "CPU"
+          ]
+        },
+        {
+          "os": "Linux",
+          "architecture": "x64",
+          "status": "Experimental",
+          "computeBackends": [
+            "CUDA",
+            "CPU"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "video-depth-anything",
+          "name": "Video Depth Anything",
+          "required": true,
+          "path": "runtime/source/video-depth-anything/video_depth_anything/video_depth.py",
+          "version": "4f5ae23172ba",
+          "source": "https://github.com/DepthAnything/Video-Depth-Anything"
+        },
+        {
+          "id": "torch",
+          "name": "PyTorch in runtime/engine",
+          "required": false
+        }
+      ],
+      "resourceRequirements": {
+        "ramBytes": 6442450944
+      }
+    },
+    {
+      "id": "stereocrafter",
+      "name": "StereoCrafter diffusion inpainting",
+      "version": "2024.12",
+      "models": [
+        {
+          "id": "stereocrafter-inpainting",
+          "name": "StereoCrafter stereo video inpainting U-Net",
+          "version": "512bbe01ceda",
+          "source": "https://huggingface.co/TencentARC/StereoCrafter",
+          "license": "No SPDX identifier is declared; the model card says \"other\" and the code repository carries License-Code.txt.",
+          "location": "Local",
+          "runsLocally": true,
+          "installed": false,
+          "downloadSize": 3049442580,
+          "computeBackends": [
+            "CUDA"
+          ],
+          "precisions": [
+            "fp16"
+          ],
+          "files": [
+            {
+              "path": "config.json",
+              "sizeBytes": 984,
+              "url": "https://huggingface.co/TencentARC/StereoCrafter/resolve/512bbe01ceda2c76facc7d598f5d7be69ccad6bc/config.json",
+              "revision": "512bbe01ceda2c76facc7d598f5d7be69ccad6bc"
+            },
+            {
+              "path": "diffusion_pytorch_model.safetensors",
+              "sizeBytes": 3049441596,
+              "url": "https://huggingface.co/TencentARC/StereoCrafter/resolve/512bbe01ceda2c76facc7d598f5d7be69ccad6bc/diffusion_pytorch_model.safetensors",
+              "revision": "512bbe01ceda2c76facc7d598f5d7be69ccad6bc",
+              "sha256": "5ebd4c581e94fe4a5230aa9a81d3079a106a0879beba3e51050b0678baf6fe89"
+            }
+          ],
+          "resourceRequirements": {
+            "vramBytes": {
+              "auto": 12884901888
+            }
+          }
+        },
+        {
+          "id": "svd-img2vid-xt-1-1",
+          "name": "Stable Video Diffusion img2vid XT 1.1 (VAE and image encoder used by StereoCrafter)",
+          "version": "043843887ccd",
+          "source": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt-1-1",
+          "license": "Stability AI Non-Commercial Research Community License",
+          "location": "Local",
+          "runsLocally": true,
+          "installed": false,
+          "downloadSize": 1459751989,
+          "computeBackends": [
+            "CUDA"
+          ],
+          "precisions": [
+            "fp16"
+          ],
+          "files": [
+            {
+              "path": "model_index.json",
+              "sizeBytes": 496,
+              "url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt-1-1/resolve/043843887ccd51926e3efed36270444a838e7861/model_index.json",
+              "revision": "043843887ccd51926e3efed36270444a838e7861"
+            },
+            {
+              "path": "scheduler/scheduler_config.json",
+              "sizeBytes": 533,
+              "url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt-1-1/resolve/043843887ccd51926e3efed36270444a838e7861/scheduler/scheduler_config.json",
+              "revision": "043843887ccd51926e3efed36270444a838e7861"
+            },
+            {
+              "path": "feature_extractor/preprocessor_config.json",
+              "sizeBytes": 518,
+              "url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt-1-1/resolve/043843887ccd51926e3efed36270444a838e7861/feature_extractor/preprocessor_config.json",
+              "revision": "043843887ccd51926e3efed36270444a838e7861"
+            },
+            {
+              "path": "image_encoder/config.json",
+              "sizeBytes": 685,
+              "url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt-1-1/resolve/043843887ccd51926e3efed36270444a838e7861/image_encoder/config.json",
+              "revision": "043843887ccd51926e3efed36270444a838e7861"
+            },
+            {
+              "path": "image_encoder/model.fp16.safetensors",
+              "sizeBytes": 1264217240,
+              "url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt-1-1/resolve/043843887ccd51926e3efed36270444a838e7861/image_encoder/model.fp16.safetensors",
+              "revision": "043843887ccd51926e3efed36270444a838e7861"
+            },
+            {
+              "path": "vae/config.json",
+              "sizeBytes": 607,
+              "url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt-1-1/resolve/043843887ccd51926e3efed36270444a838e7861/vae/config.json",
+              "revision": "043843887ccd51926e3efed36270444a838e7861"
+            },
+            {
+              "path": "vae/diffusion_pytorch_model.fp16.safetensors",
+              "sizeBytes": 195531910,
+              "url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt-1-1/resolve/043843887ccd51926e3efed36270444a838e7861/vae/diffusion_pytorch_model.fp16.safetensors",
+              "revision": "043843887ccd51926e3efed36270444a838e7861"
+            },
+            {
+              "path": "unet/config.json",
+              "sizeBytes": 984,
+              "url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt-1-1/resolve/043843887ccd51926e3efed36270444a838e7861/unet/config.json",
+              "revision": "043843887ccd51926e3efed36270444a838e7861"
+            },
+            {
+              "path": "unet/diffusion_pytorch_model.fp16.safetensors",
+              "sizeBytes": 3049435836,
+              "url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt-1-1/resolve/043843887ccd51926e3efed36270444a838e7861/unet/diffusion_pytorch_model.fp16.safetensors",
+              "revision": "043843887ccd51926e3efed36270444a838e7861"
+            }
+          ],
+          "resourceRequirements": {
+            "vramBytes": {
+              "auto": 8589934592
+            }
+          }
+        }
+      ],
+      "threadSafe": false,
+      "shareableModelInstance": false,
+      "concurrentInference": false,
+      "platforms": [
+        {
+          "os": "Windows",
+          "architecture": "x64",
+          "status": "Experimental",
+          "computeBackends": [
+            "CUDA"
+          ],
+          "notes": "Implemented but not validated here: the base model is gated and must be accepted personally on its model page."
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "stereocrafter",
+          "name": "StereoCrafter checkout",
+          "required": true,
+          "path": "runtime/source/stereocrafter/pipelines/stereo_video_inpainting.py",
+          "source": "https://github.com/TencentARC/StereoCrafter"
+        },
+        {
+          "id": "diffusers",
+          "name": "diffusers in runtime/engine",
+          "required": false
+        }
+      ],
+      "resourceRequirements": {
+        "ramBytes": 12884901888,
+        "vramBytes": {
+          "auto": 12884901888
+        }
+      }
+    },
+    {
+      "id": "stereopilot",
+      "name": "StereoPilot feed-forward conversion",
+      "version": "2025.12",
+      "models": [
+        {
+          "id": "stereopilot",
+          "name": "StereoPilot feed-forward stereo conversion",
+          "version": "f589e22a5e75",
+          "source": "https://huggingface.co/KlingTeam/StereoPilot",
+          "license": "MIT",
+          "location": "Local",
+          "runsLocally": true,
+          "installed": false,
+          "downloadSize": 2838114384,
+          "computeBackends": [
+            "CUDA"
+          ],
+          "precisions": [
+            "fp16"
+          ],
+          "files": [
+            {
+              "path": "StereoPilot.safetensors",
+              "sizeBytes": 2838114384,
+              "url": "https://huggingface.co/KlingTeam/StereoPilot/resolve/f589e22a5e75d9dc0ece1c2d431881f0fec14994/StereoPilot.safetensors",
+              "revision": "f589e22a5e75d9dc0ece1c2d431881f0fec14994",
+              "sha256": "3b4df7bed09845d11bb90177ed5aacebeb270081ffd42d27c1d583075a2699d0"
+            }
+          ],
+          "resourceRequirements": {
+            "vramBytes": {
+              "auto": 24696061952
+            }
+          }
+        },
+        {
+          "id": "wan21-t2v-1_3b",
+          "name": "Wan2.1 T2V 1.3B (base model used by StereoPilot)",
+          "version": "37ec512624d6",
+          "source": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B",
+          "license": "Apache-2.0",
+          "location": "Local",
+          "runsLocally": true,
+          "installed": false,
+          "downloadSize": 17567055052,
+          "computeBackends": [
+            "CUDA"
+          ],
+          "precisions": [
+            "fp16"
+          ],
+          "files": [
+            {
+              "path": "config.json",
+              "sizeBytes": 249,
+              "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B/resolve/37ec512624d61f7aa208f7ea8140a131f93afc9a/config.json",
+              "revision": "37ec512624d61f7aa208f7ea8140a131f93afc9a"
+            },
+            {
+              "path": "diffusion_pytorch_model.safetensors",
+              "sizeBytes": 5676070424,
+              "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B/resolve/37ec512624d61f7aa208f7ea8140a131f93afc9a/diffusion_pytorch_model.safetensors",
+              "revision": "37ec512624d61f7aa208f7ea8140a131f93afc9a",
+              "sha256": "96b6b242ca1c2f24e9d02cd6596066fab6d310e2d7538f33ae267cb18d957e8f"
+            },
+            {
+              "path": "models_t5_umt5-xxl-enc-bf16.pth",
+              "sizeBytes": 11361920418,
+              "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B/resolve/37ec512624d61f7aa208f7ea8140a131f93afc9a/models_t5_umt5-xxl-enc-bf16.pth",
+              "revision": "37ec512624d61f7aa208f7ea8140a131f93afc9a",
+              "sha256": "7cace0da2b446bbbbc57d031ab6cf163a3d59b366da94e5afe36745b746fd81d"
+            },
+            {
+              "path": "Wan2.1_VAE.pth",
+              "sizeBytes": 507609880,
+              "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B/resolve/37ec512624d61f7aa208f7ea8140a131f93afc9a/Wan2.1_VAE.pth",
+              "revision": "37ec512624d61f7aa208f7ea8140a131f93afc9a",
+              "sha256": "38071ab59bd94681c686fa51d75a1968f64e470262043be31f7a094e442fd981"
+            },
+            {
+              "path": "google/umt5-xxl/special_tokens_map.json",
+              "sizeBytes": 6623,
+              "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B/resolve/37ec512624d61f7aa208f7ea8140a131f93afc9a/google/umt5-xxl/special_tokens_map.json",
+              "revision": "37ec512624d61f7aa208f7ea8140a131f93afc9a"
+            },
+            {
+              "path": "google/umt5-xxl/spiece.model",
+              "sizeBytes": 4548313,
+              "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B/resolve/37ec512624d61f7aa208f7ea8140a131f93afc9a/google/umt5-xxl/spiece.model",
+              "revision": "37ec512624d61f7aa208f7ea8140a131f93afc9a",
+              "sha256": "e3909a67b780650b35cf529ac782ad2b6b26e6d1f849d3fbb6a872905f452458"
+            },
+            {
+              "path": "google/umt5-xxl/tokenizer.json",
+              "sizeBytes": 16837417,
+              "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B/resolve/37ec512624d61f7aa208f7ea8140a131f93afc9a/google/umt5-xxl/tokenizer.json",
+              "revision": "37ec512624d61f7aa208f7ea8140a131f93afc9a",
+              "sha256": "6e197b4d3dbd71da14b4eb255f4fa91c9c1f2068b20a2de2472967ca3d22602b"
+            },
+            {
+              "path": "google/umt5-xxl/tokenizer_config.json",
+              "sizeBytes": 61728,
+              "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B/resolve/37ec512624d61f7aa208f7ea8140a131f93afc9a/google/umt5-xxl/tokenizer_config.json",
+              "revision": "37ec512624d61f7aa208f7ea8140a131f93afc9a"
+            }
+          ],
+          "resourceRequirements": {
+            "vramBytes": {
+              "auto": 17179869184
+            }
+          }
+        }
+      ],
+      "threadSafe": false,
+      "shareableModelInstance": false,
+      "concurrentInference": false,
+      "platforms": [
+        {
+          "os": "Windows",
+          "architecture": "x64",
+          "status": "Experimental",
+          "computeBackends": [
+            "CUDA"
+          ],
+          "notes": "Implemented but not validated here: upstream requires flash-attn and about 23 GiB of VRAM, and fixes the clip to 81 frames of 832x480."
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "stereopilot",
+          "name": "StereoPilot checkout",
+          "required": true,
+          "path": "runtime/source/stereopilot/sample.py",
+          "source": "https://github.com/KlingAIResearch/StereoPilot"
+        },
+        {
+          "id": "flash-attn",
+          "name": "flash-attn required by upstream",
+          "required": false
+        }
+      ],
+      "resourceRequirements": {
+        "ramBytes": 25769803776,
+        "vramBytes": {
+          "auto": 24696061952
+        }
+      }
+    }
+  ],
+  "operations": [
+    {
+      "id": "convert_stereo3d",
+      "name": "Convert to stereoscopic 3D",
+      "description": "Convert a 2D video into a stereoscopic 3D video: temporally consistent depth, disparity, synthesis of the opposite view, disocclusion filling, optional upscaling and packing into a VR compatible file.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "video_file": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "x-cy-kind": "Video",
+            "description": "Source video. An absolute path anywhere the Tool process can read is accepted and copied into the private job workspace automatically; a relative name is resolved from CYTOOLS_STEREO3D_INPUT_ROOT (data/inputs by default). MP4, MKV, MOV, WEBM, AVI.",
+            "x-cy-ui": {
+              "filter": "Videos (*.mp4 *.mkv *.mov *.webm *.avi)"
+            }
+          },
+          "start_seconds": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 86400,
+            "default": 0.0,
+            "x-cy-kind": "Float",
+            "description": "Skip this many seconds of the source before converting.",
+            "x-cy-ui": {
+              "step": 0.5
+            }
+          },
+          "duration_seconds": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0.04,
+            "maximum": 86400,
+            "default": null,
+            "x-cy-kind": "Float",
+            "description": "Length to convert, in seconds. Null converts to the end of the source."
+          },
+          "frame_limit": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "default": 0,
+            "x-cy-kind": "Integer",
+            "description": "Hard stop after this many converted frames. 0 means no limit.",
+            "x-cy-ui": {
+              "advanced": true,
+              "unit": "frames"
+            }
+          },
+          "quality_preset": {
+            "enum": [
+              "fast",
+              "balanced",
+              "high",
+              "ultra"
+            ],
+            "default": "balanced",
+            "x-cy-kind": "Enum",
+            "description": "Fills every parameter left null with a coherent set of values. An explicit value is never overwritten."
+          },
+          "write_depth_preview": {
+            "type": "boolean",
+            "default": false,
+            "x-cy-kind": "Boolean",
+            "description": "Also write a grayscale depth video next to the result."
+          },
+          "write_anaglyph_preview": {
+            "type": "boolean",
+            "default": false,
+            "x-cy-kind": "Boolean",
+            "description": "Also write a short red/cyan preview, useful to check the depth without a headset."
+          },
+          "preview_seconds": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 60.0,
+            "default": 4.0,
+            "x-cy-kind": "Float",
+            "description": "Length of the previews, in seconds.",
+            "x-cy-ui": {
+              "step": 0.5,
+              "advanced": true
+            }
+          },
+          "keep_intermediate": {
+            "type": "boolean",
+            "default": false,
+            "x-cy-kind": "Boolean",
+            "description": "Keep the per-eye videos and the depth data in the job workspace instead of removing them after packing.",
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "output_format": {
+            "enum": [
+              "sbs_half",
+              "sbs_full",
+              "top_bottom_half",
+              "top_bottom_full",
+              "separate_eyes",
+              "anaglyph_red_cyan"
+            ],
+            "default": "sbs_half",
+            "x-cy-kind": "Enum",
+            "description": "Packing of the two eyes in the result.",
+            "x-cy-ui": {
+              "labels": {
+                "sbs_half": "Side-by-Side half width (most common for VR players)",
+                "sbs_full": "Side-by-Side full width (two full frames, widest file)",
+                "top_bottom_half": "Top-Bottom half height",
+                "top_bottom_full": "Top-Bottom full height",
+                "separate_eyes": "Two files, one per eye",
+                "anaglyph_red_cyan": "Single red/cyan file, for checking depth without a headset"
+              }
+            }
+          },
+          "eye_mode": {
+            "enum": [
+              "symmetric",
+              "right_only",
+              "left_only"
+            ],
+            "default": "symmetric",
+            "x-cy-kind": "Enum",
+            "description": "symmetric synthesises both eyes from the source and halves the size of the disoccluded areas, which is the cleanest result. right_only keeps the source as the left eye, which preserves it untouched."
+          },
+          "depth_strength": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 3.0,
+            "default": 1.0,
+            "x-cy-kind": "Float",
+            "description": "Multiplier on the whole disparity budget. 0 produces a flat image, 1 is the calibrated value.",
+            "x-cy-ui": {
+              "step": 0.05
+            }
+          },
+          "max_disparity_percent": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 8.0,
+            "default": 2.5,
+            "x-cy-kind": "Float",
+            "description": "Disparity budget as a percentage of the frame width, before the comfort cap. 2.5 percent of a 1920 wide frame is 48 pixels.",
+            "x-cy-ui": {
+              "step": 0.1,
+              "unit": "percent"
+            }
+          },
+          "convergence": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "default": 0.35,
+            "x-cy-kind": "Float",
+            "description": "Normalised depth placed on the screen plane. Everything nearer comes out of the screen, everything farther sits behind it.",
+            "x-cy-ui": {
+              "step": 0.05
+            }
+          },
+          "depth_floor": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 0.95,
+            "default": 0.0,
+            "x-cy-kind": "Float",
+            "description": "Normalised depth below which everything is flattened onto the far plane.",
+            "x-cy-ui": {
+              "step": 0.05,
+              "advanced": true
+            }
+          },
+          "depth_ceiling": {
+            "type": "number",
+            "minimum": 0.05,
+            "maximum": 1.0,
+            "default": 1.0,
+            "x-cy-kind": "Float",
+            "description": "Normalised depth above which everything is flattened onto the near plane.",
+            "x-cy-ui": {
+              "step": 0.05,
+              "advanced": true
+            }
+          },
+          "disparity_gamma": {
+            "type": "number",
+            "minimum": 0.3,
+            "maximum": 3.0,
+            "default": 1.0,
+            "x-cy-kind": "Float",
+            "description": "Shapes the depth-to-disparity curve. Below 1 gives more separation to distant planes, above 1 concentrates it on the foreground.",
+            "x-cy-ui": {
+              "step": 0.05,
+              "advanced": true
+            }
+          },
+          "comfort_mode": {
+            "enum": [
+              "off",
+              "standard",
+              "strict"
+            ],
+            "default": "standard",
+            "x-cy-kind": "Enum",
+            "description": "Hard cap applied to the disparity: standard caps it at 3 percent of the width, strict at 1.8 percent, off at 8 percent."
+          },
+          "supersample_factor": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 4,
+            "default": null,
+            "x-cy-kind": "Integer",
+            "description": "Horizontal subpixel factor used while splatting. Higher removes aliasing along vertical edges. Null follows quality_preset.",
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "depth_sharpness": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "default": 0.5,
+            "x-cy-kind": "Float",
+            "description": "Edge-aware sharpening of the depth map against the colour frame before warping. Higher keeps object borders crisp and reduces halos.",
+            "x-cy-ui": {
+              "step": 0.05,
+              "advanced": true
+            }
+          },
+          "splat_softness": {
+            "type": "number",
+            "minimum": 1.0,
+            "maximum": 32.0,
+            "default": 12.0,
+            "x-cy-kind": "Float",
+            "description": "How strongly a nearer sample wins over a farther one in the soft z-buffer. Higher is a harder occlusion decision.",
+            "x-cy-ui": {
+              "step": 0.5,
+              "advanced": true
+            }
+          },
+          "depth_encoder": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "vits",
+              "vitb",
+              "vitl",
+              null
+            ],
+            "default": null,
+            "x-cy-kind": "Enum",
+            "description": "Video Depth Anything backbone. vits is Apache-2.0 and fast; vitb and vitl are CC-BY-NC-4.0 and sharper. Null follows quality_preset.",
+            "x-cy-ui": {
+              "advanced": false
+            }
+          },
+          "depth_input_size": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 210,
+            "maximum": 1036,
+            "default": null,
+            "x-cy-kind": "Integer",
+            "description": "Shorter side fed to the depth network, on the 14 pixel patch grid. Larger recovers finer structure and costs VRAM. Null follows quality_preset.",
+            "x-cy-ui": {
+              "advanced": true
+            },
+            "multipleOf": 14
+          },
+          "depth_max_resolution": {
+            "type": "integer",
+            "minimum": 256,
+            "maximum": 4096,
+            "default": 1280,
+            "x-cy-kind": "Integer",
+            "description": "The depth network never sees a side longer than this; the depth map is then resampled to the working size.",
+            "x-cy-ui": {
+              "advanced": true,
+              "unit": "pixels"
+            }
+          },
+          "depth_window_frames": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 16,
+            "maximum": 64,
+            "default": null,
+            "x-cy-kind": "Integer",
+            "description": "Frames in one temporal window of the depth network. The upstream model is trained for 32. Null follows quality_preset.",
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "segment_frames": {
+            "type": "integer",
+            "minimum": 24,
+            "maximum": 512,
+            "default": 96,
+            "x-cy-kind": "Integer",
+            "description": "Frames processed per pipeline segment. Lower bounds the RAM used by decoding and by the temporal inpainting search.",
+            "x-cy-ui": {
+              "advanced": true,
+              "unit": "frames"
+            }
+          },
+          "segment_overlap": {
+            "type": "integer",
+            "minimum": 4,
+            "maximum": 64,
+            "default": 16,
+            "x-cy-kind": "Integer",
+            "description": "Frames shared by two consecutive segments, used to align their depth scale so the stereo does not jump.",
+            "x-cy-ui": {
+              "advanced": true,
+              "unit": "frames"
+            }
+          },
+          "temporal_strength": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "default": null,
+            "x-cy-kind": "Float",
+            "description": "Strength of the temporal filter applied to the depth sequence. Higher removes flicker, too high smears depth during fast motion. Null follows quality_preset.",
+            "x-cy-ui": {
+              "advanced": false,
+              "step": 0.05
+            }
+          },
+          "scene_cut_threshold": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "default": 0.35,
+            "x-cy-kind": "Float",
+            "description": "Mean absolute frame difference above which a cut is declared. A cut resets the temporal filter and the depth alignment. 0 disables cut detection.",
+            "x-cy-ui": {
+              "step": 0.05,
+              "advanced": true
+            }
+          },
+          "normalization": {
+            "enum": [
+              "auto",
+              "global",
+              "progressive"
+            ],
+            "default": "auto",
+            "x-cy-kind": "Enum",
+            "description": "How the relative depth is mapped to a fixed range. global reads the whole clip first and is the most stable; progressive freezes the range after a warm-up and suits long files; auto picks global for short clips.",
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "depth_percentile_low": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 20.0,
+            "default": 2.0,
+            "x-cy-kind": "Float",
+            "description": "Low percentile of the depth histogram mapped to the far plane, which rejects outliers.",
+            "x-cy-ui": {
+              "step": 0.5,
+              "advanced": true,
+              "unit": "percent"
+            }
+          },
+          "depth_percentile_high": {
+            "type": "number",
+            "minimum": 80.0,
+            "maximum": 100.0,
+            "default": 98.0,
+            "x-cy-kind": "Float",
+            "description": "High percentile mapped to the near plane.",
+            "x-cy-ui": {
+              "step": 0.5,
+              "advanced": true,
+              "unit": "percent"
+            }
+          },
+          "inpainting_backend": {
+            "enum": [
+              "classical",
+              "stereocrafter"
+            ],
+            "default": "classical",
+            "x-cy-kind": "Enum",
+            "description": "classical fills the disoccluded areas from real background pixels of neighbouring frames and then from the local background. stereocrafter hands the splatted frames to the StereoCrafter diffusion model, which must be installed."
+          },
+          "inpainting_quality": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fast",
+              "balanced",
+              "high",
+              null
+            ],
+            "default": null,
+            "x-cy-kind": "Enum",
+            "description": "fast fills from the nearest background edge; balanced adds a guided diffusion of the filled area; high first searches real background pixels in neighbouring frames. Null follows quality_preset.",
+            "x-cy-ui": {
+              "advanced": false
+            }
+          },
+          "background_search_frames": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 24,
+            "default": null,
+            "x-cy-kind": "Integer",
+            "description": "How many frames before and after are searched for the real background of a disoccluded area. 0 disables the search. Null follows quality_preset.",
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "occlusion_dilate": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 8,
+            "default": null,
+            "x-cy-kind": "Integer",
+            "description": "Pixels by which the hole mask is grown before filling, which removes the smeared border left by the warp. Null follows quality_preset.",
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "hole_feather": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 16,
+            "default": 3,
+            "x-cy-kind": "Integer",
+            "description": "Width of the blend between filled and original pixels.",
+            "x-cy-ui": {
+              "advanced": true,
+              "unit": "pixels"
+            }
+          },
+          "external_output_layout": {
+            "enum": [
+              "auto",
+              "right_eye",
+              "side_by_side",
+              "top_bottom"
+            ],
+            "default": "auto",
+            "x-cy-kind": "Enum",
+            "description": "How the result of an external backend is arranged. auto measures it against the source size. Ignored by the native backend.",
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "scene_prompt": {
+            "type": "string",
+            "maxLength": 2000,
+            "default": "",
+            "x-cy-kind": "MultilineString",
+            "description": "Short description of the scene. Only the StereoPilot backend uses it; upstream requires one text file per clip. Ignored by the native backend.",
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "consistency_threshold": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "default": 0.12,
+            "x-cy-kind": "Float",
+            "description": "Maximum photometric error accepted when a neighbouring frame is used as background. Lower refuses more candidates and falls back to the local fill.",
+            "x-cy-ui": {
+              "step": 0.01,
+              "advanced": true
+            }
+          },
+          "upscale_enabled": {
+            "type": "boolean",
+            "default": false,
+            "x-cy-kind": "Boolean",
+            "description": "Run the Real-ESRGAN upscaler inside the pipeline."
+          },
+          "upscale_model": {
+            "enum": [
+              "realesrgan_x2plus",
+              "realesrgan_x4plus",
+              "realesrgan_anime"
+            ],
+            "default": "realesrgan_x2plus",
+            "x-cy-kind": "Enum",
+            "description": "Upscaler weights. x2plus doubles, x4plus quadruples, anime is for drawn content. Each must be installed from the Models screen."
+          },
+          "upscale_stage": {
+            "enum": [
+              "before_stereo",
+              "after_stereo"
+            ],
+            "default": "after_stereo",
+            "x-cy-kind": "Enum",
+            "description": "before_stereo upscales the source so the depth network sees more detail and costs more VRAM; after_stereo upscales each finished eye, which is faster and never invents detail the depth used."
+          },
+          "upscale_tile": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1024,
+            "default": 384,
+            "x-cy-kind": "Integer",
+            "description": "Tile size used by the upscaler. 0 processes the whole frame at once and needs much more VRAM.",
+            "x-cy-ui": {
+              "advanced": true,
+              "unit": "pixels"
+            }
+          },
+          "upscale_tile_overlap": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 64,
+            "default": 16,
+            "x-cy-kind": "Integer",
+            "description": "Overlap between upscaler tiles, which removes their seams.",
+            "x-cy-ui": {
+              "advanced": true,
+              "unit": "pixels"
+            }
+          },
+          "target_resolution": {
+            "enum": [
+              "source",
+              "1280x720",
+              "1920x1080",
+              "2560x1440",
+              "3840x2160",
+              "custom"
+            ],
+            "default": "source",
+            "x-cy-kind": "Enum",
+            "description": "Final per-eye picture size. source keeps the source size, or the upscaled size when the upscaler is enabled."
+          },
+          "target_width": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8192,
+            "default": 0,
+            "x-cy-kind": "Integer",
+            "description": "Per-eye width used when target_resolution is custom.",
+            "x-cy-ui": {
+              "advanced": true,
+              "unit": "pixels"
+            }
+          },
+          "target_height": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8192,
+            "default": 0,
+            "x-cy-kind": "Integer",
+            "description": "Per-eye height used when target_resolution is custom.",
+            "x-cy-ui": {
+              "advanced": true,
+              "unit": "pixels"
+            }
+          },
+          "resize_mode": {
+            "enum": [
+              "fit",
+              "cover",
+              "stretch"
+            ],
+            "default": "fit",
+            "x-cy-kind": "Enum",
+            "description": "fit keeps the aspect ratio inside the target, cover fills it and crops, stretch ignores the ratio.",
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "container": {
+            "enum": [
+              "mp4",
+              "mkv"
+            ],
+            "default": "mp4",
+            "x-cy-kind": "Enum",
+            "description": "File container. mkv carries a real stereo layout tag; mp4 is the most widely accepted by headsets and players."
+          },
+          "video_codec": {
+            "enum": [
+              "h264",
+              "h265",
+              "h264_nvenc",
+              "hevc_nvenc",
+              "av1_nvenc",
+              "ffv1"
+            ],
+            "default": "h264",
+            "x-cy-kind": "Enum",
+            "description": "Video encoder. The NVENC entries need a supported NVIDIA GPU and an ffmpeg build that exposes them; diagnose_backend lists what is actually available. ffv1 is lossless and very large."
+          },
+          "quality_crf": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 51,
+            "default": 18,
+            "x-cy-kind": "Integer",
+            "description": "Quality for the software encoders (CRF): lower is better and larger. Used as CQ for the NVENC encoders and ignored by ffv1."
+          },
+          "encoder_preset": {
+            "enum": [
+              "ultrafast",
+              "veryfast",
+              "fast",
+              "medium",
+              "slow",
+              "slower"
+            ],
+            "default": "slow",
+            "x-cy-kind": "Enum",
+            "description": "Speed/size trade-off passed to the encoder."
+          },
+          "encoder_threads": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 64,
+            "default": 8,
+            "x-cy-kind": "Integer",
+            "description": "Frame threads of the software encoders. 0 lets ffmpeg choose from the core count, which at a large frame size makes one encoder hold several gigabytes of buffers. The default bounds that without slowing the pipeline, whose cost is the depth and the warp, not the encoding.",
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "pixel_format": {
+            "enum": [
+              "yuv420p",
+              "yuv444p",
+              "yuv420p10le"
+            ],
+            "default": "yuv420p",
+            "x-cy-kind": "Enum",
+            "description": "Chroma layout of the encoded file. yuv420p is the compatible choice for headsets.",
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "output_fps": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 240,
+            "default": null,
+            "x-cy-kind": "Float",
+            "description": "Frame rate of the output. Null keeps the source rate. Frames are not interpolated: a different rate only changes the timing metadata and frame selection.",
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "copy_audio": {
+            "type": "boolean",
+            "default": true,
+            "x-cy-kind": "Boolean",
+            "description": "Copy the first audio track of the source into the result when the container accepts it."
+          },
+          "vr_metadata": {
+            "type": "boolean",
+            "default": true,
+            "x-cy-kind": "Boolean",
+            "description": "Tag the stereo layout in the file: a real StereoMode element in Matroska, and an st3d box in MP4. The file name also carries the usual _SBS / _TB suffix that players recognise."
+          },
+          "device": {
+            "enum": [
+              "auto",
+              "cuda",
+              "cpu"
+            ],
+            "default": "auto",
+            "x-cy-kind": "Enum",
+            "description": "Where the models run. auto picks CUDA when a usable NVIDIA GPU is present, otherwise the CPU. cpu runs the same code without any VRAM reservation and is far slower."
+          },
+          "gpu_index": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 15,
+            "default": 0,
+            "x-cy-kind": "Integer",
+            "description": "Index of the CUDA device, used when device resolves to cuda."
+          },
+          "precision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fp16",
+              "fp32",
+              null
+            ],
+            "default": null,
+            "x-cy-kind": "Enum",
+            "description": "Numerical precision of the depth network. fp16 halves the VRAM, fp32 is the safest on unusual clips. Null follows quality_preset.",
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "model_profile": {
+            "type": "string",
+            "default": "",
+            "description": "ID from the local model library; empty uses the selected built-in model."
+          }
+        },
+        "required": [
+          "video_file"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "video_file": {
+            "type": "string",
+            "x-cy-kind": "File"
+          },
+          "mimeType": {
+            "type": "string"
+          },
+          "output_format": {
+            "type": "string"
+          },
+          "width": {
+            "type": "integer"
+          },
+          "height": {
+            "type": "integer"
+          },
+          "per_eye_width": {
+            "type": "integer"
+          },
+          "per_eye_height": {
+            "type": "integer"
+          },
+          "frames": {
+            "type": "integer"
+          },
+          "fps": {
+            "type": "number"
+          },
+          "duration_seconds": {
+            "type": "number"
+          },
+          "file_size_bytes": {
+            "type": "integer"
+          },
+          "left_file": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-cy-kind": "File"
+          },
+          "right_file": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-cy-kind": "File"
+          },
+          "depth_preview_file": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-cy-kind": "File"
+          },
+          "anaglyph_preview_file": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-cy-kind": "File"
+          },
+          "report_file": {
+            "type": "string",
+            "x-cy-kind": "File"
+          },
+          "quality": {
+            "type": "object"
+          },
+          "settings": {
+            "type": "object"
+          },
+          "stereo_metadata": {
+            "type": "object"
+          },
+          "peak_vram_bytes": {
+            "type": "integer"
+          },
+          "device_used": {
+            "type": "string"
+          },
+          "elapsed_seconds": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "video_file",
+          "mimeType",
+          "output_format",
+          "width",
+          "height",
+          "per_eye_width",
+          "per_eye_height",
+          "frames",
+          "fps",
+          "duration_seconds",
+          "file_size_bytes",
+          "report_file",
+          "quality",
+          "settings",
+          "stereo_metadata",
+          "device_used",
+          "elapsed_seconds"
+        ],
+        "additionalProperties": false
+      },
+      "outputs": [
+        {
+          "id": "video_file",
+          "type": "File",
+          "mimeType": "video/mp4",
+          "fileExtension": ".mp4",
+          "description": "Packed stereo video. The container and extension follow the container parameter; separate_eyes writes left_file and right_file instead."
+        },
+        {
+          "id": "left_file",
+          "type": "File",
+          "mimeType": "video/mp4",
+          "fileExtension": ".mp4",
+          "optional": true,
+          "description": "Left eye as its own file."
+        },
+        {
+          "id": "right_file",
+          "type": "File",
+          "mimeType": "video/mp4",
+          "fileExtension": ".mp4",
+          "optional": true,
+          "description": "Right eye as its own file."
+        },
+        {
+          "id": "depth_preview_file",
+          "type": "File",
+          "mimeType": "video/mp4",
+          "fileExtension": ".mp4",
+          "optional": true,
+          "description": "Grayscale depth preview."
+        },
+        {
+          "id": "anaglyph_preview_file",
+          "type": "File",
+          "mimeType": "video/mp4",
+          "fileExtension": ".mp4",
+          "optional": true,
+          "description": "Red/cyan preview."
+        },
+        {
+          "id": "report_file",
+          "type": "File",
+          "mimeType": "application/json",
+          "fileExtension": ".json",
+          "description": "Every resolved setting, the measured timings and the quality report."
+        },
+        {
+          "id": "quality",
+          "type": "Object",
+          "description": "Confidence, expected stereo quality and detected artifact risks."
+        },
+        {
+          "id": "stereo_metadata",
+          "type": "Object",
+          "description": "Stereo layout actually written into the file, and how it was tagged."
+        }
+      ],
+      "supportedBackends": [
+        "cystereo",
+        "stereocrafter",
+        "stereopilot"
+      ],
+      "resourceRequirements": {
+        "ramBytes": 8589934592,
+        "diskBytes": 8589934592,
+        "cpuThreads": 4,
+        "vramBytes": {
+          "auto": 6442450944
+        }
+      },
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "estimatedDurationSeconds": 600
+    },
+    {
+      "id": "analyze_video",
+      "name": "Analyse a source video",
+      "description": "Measure the source and report a confidence score, the stereo quality to expect and the artifact risks, with the parameters recommended for this clip. Runs the depth model on sampled frames only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "video_file": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "x-cy-kind": "Video",
+            "description": "Source video. An absolute path anywhere the Tool process can read is accepted and copied into the private job workspace automatically; a relative name is resolved from CYTOOLS_STEREO3D_INPUT_ROOT (data/inputs by default). MP4, MKV, MOV, WEBM, AVI.",
+            "x-cy-ui": {
+              "filter": "Videos (*.mp4 *.mkv *.mov *.webm *.avi)"
+            }
+          },
+          "start_seconds": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 86400,
+            "default": 0.0,
+            "x-cy-kind": "Float",
+            "description": "Skip this many seconds of the source before converting.",
+            "x-cy-ui": {
+              "step": 0.5
+            }
+          },
+          "duration_seconds": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0.04,
+            "maximum": 86400,
+            "default": null,
+            "x-cy-kind": "Float",
+            "description": "Length to convert, in seconds. Null converts to the end of the source."
+          },
+          "quality_preset": {
+            "enum": [
+              "fast",
+              "balanced",
+              "high",
+              "ultra"
+            ],
+            "default": "balanced",
+            "x-cy-kind": "Enum",
+            "description": "Fills every parameter left null with a coherent set of values. An explicit value is never overwritten."
+          },
+          "device": {
+            "enum": [
+              "auto",
+              "cuda",
+              "cpu"
+            ],
+            "default": "auto",
+            "x-cy-kind": "Enum",
+            "description": "Where the models run. auto picks CUDA when a usable NVIDIA GPU is present, otherwise the CPU. cpu runs the same code without any VRAM reservation and is far slower."
+          },
+          "gpu_index": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 15,
+            "default": 0,
+            "x-cy-kind": "Integer",
+            "description": "Index of the CUDA device, used when device resolves to cuda."
+          },
+          "sample_count": {
+            "type": "integer",
+            "minimum": 4,
+            "maximum": 64,
+            "default": 16,
+            "x-cy-kind": "Integer",
+            "description": "Frames sampled across the clip.",
+            "x-cy-ui": {
+              "unit": "frames"
+            }
+          },
+          "run_depth": {
+            "type": "boolean",
+            "default": true,
+            "x-cy-kind": "Boolean",
+            "description": "Also run the depth model on the sampled frames, which gives a far better estimate of the stereo quality."
+          },
+          "depth_encoder": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "vits",
+              "vitb",
+              "vitl",
+              null
+            ],
+            "default": null,
+            "x-cy-kind": "Enum",
+            "description": "Video Depth Anything backbone. vits is Apache-2.0 and fast; vitb and vitl are CC-BY-NC-4.0 and sharper. Null follows quality_preset.",
+            "x-cy-ui": {
+              "advanced": false
+            }
+          }
+        },
+        "required": [
+          "video_file"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "report_file": {
+            "type": "string",
+            "x-cy-kind": "File"
+          },
+          "confidence": {
+            "type": "number"
+          },
+          "expected_stereo_quality": {
+            "type": "string"
+          },
+          "risks": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "metrics": {
+            "type": "object"
+          },
+          "source": {
+            "type": "object"
+          },
+          "recommended_parameters": {
+            "type": "object"
+          },
+          "predicted_resolution": {
+            "type": "object"
+          },
+          "sampled_frames": {
+            "type": "integer"
+          },
+          "depth_window_frames": {
+            "type": "integer"
+          },
+          "device": {
+            "type": "object"
+          },
+          "elapsed_seconds": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "report_file",
+          "confidence",
+          "expected_stereo_quality",
+          "risks",
+          "metrics",
+          "source",
+          "recommended_parameters",
+          "sampled_frames"
+        ],
+        "additionalProperties": false
+      },
+      "outputs": [
+        {
+          "id": "report_file",
+          "type": "File",
+          "mimeType": "application/json",
+          "fileExtension": ".json",
+          "description": "Full analysis."
+        },
+        {
+          "id": "recommended_parameters",
+          "type": "Object",
+          "description": "Parameters ready to paste into convert_stereo3d."
+        }
+      ],
+      "supportedBackends": [
+        "cystereo"
+      ],
+      "resourceRequirements": {
+        "ramBytes": 4294967296,
+        "diskBytes": 536870912,
+        "cpuThreads": 2,
+        "vramBytes": {
+          "auto": 4294967296
+        }
+      },
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "estimatedDurationSeconds": 60
+    },
+    {
+      "id": "estimate_depth",
+      "name": "Estimate video depth",
+      "description": "Run only the temporally consistent depth stage and export the depth as a video and, optionally, as float16 arrays that another Tool can consume.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "video_file": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "x-cy-kind": "Video",
+            "description": "Source video. An absolute path anywhere the Tool process can read is accepted and copied into the private job workspace automatically; a relative name is resolved from CYTOOLS_STEREO3D_INPUT_ROOT (data/inputs by default). MP4, MKV, MOV, WEBM, AVI.",
+            "x-cy-ui": {
+              "filter": "Videos (*.mp4 *.mkv *.mov *.webm *.avi)"
+            }
+          },
+          "depth_encoder": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "vits",
+              "vitb",
+              "vitl",
+              null
+            ],
+            "default": null,
+            "x-cy-kind": "Enum",
+            "description": "Video Depth Anything backbone. vits is Apache-2.0 and fast; vitb and vitl are CC-BY-NC-4.0 and sharper. Null follows quality_preset.",
+            "x-cy-ui": {
+              "advanced": false
+            }
+          },
+          "depth_input_size": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 210,
+            "maximum": 1036,
+            "default": null,
+            "x-cy-kind": "Integer",
+            "description": "Shorter side fed to the depth network, on the 14 pixel patch grid. Larger recovers finer structure and costs VRAM. Null follows quality_preset.",
+            "x-cy-ui": {
+              "advanced": true
+            },
+            "multipleOf": 14
+          },
+          "depth_max_resolution": {
+            "type": "integer",
+            "minimum": 256,
+            "maximum": 4096,
+            "default": 1280,
+            "x-cy-kind": "Integer",
+            "description": "The depth network never sees a side longer than this; the depth map is then resampled to the working size.",
+            "x-cy-ui": {
+              "advanced": true,
+              "unit": "pixels"
+            }
+          },
+          "depth_window_frames": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 16,
+            "maximum": 64,
+            "default": null,
+            "x-cy-kind": "Integer",
+            "description": "Frames in one temporal window of the depth network. The upstream model is trained for 32. Null follows quality_preset.",
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "segment_frames": {
+            "type": "integer",
+            "minimum": 24,
+            "maximum": 512,
+            "default": 96,
+            "x-cy-kind": "Integer",
+            "description": "Frames processed per pipeline segment. Lower bounds the RAM used by decoding and by the temporal inpainting search.",
+            "x-cy-ui": {
+              "advanced": true,
+              "unit": "frames"
+            }
+          },
+          "segment_overlap": {
+            "type": "integer",
+            "minimum": 4,
+            "maximum": 64,
+            "default": 16,
+            "x-cy-kind": "Integer",
+            "description": "Frames shared by two consecutive segments, used to align their depth scale so the stereo does not jump.",
+            "x-cy-ui": {
+              "advanced": true,
+              "unit": "frames"
+            }
+          },
+          "temporal_strength": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "default": null,
+            "x-cy-kind": "Float",
+            "description": "Strength of the temporal filter applied to the depth sequence. Higher removes flicker, too high smears depth during fast motion. Null follows quality_preset.",
+            "x-cy-ui": {
+              "advanced": false,
+              "step": 0.05
+            }
+          },
+          "scene_cut_threshold": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "default": 0.35,
+            "x-cy-kind": "Float",
+            "description": "Mean absolute frame difference above which a cut is declared. A cut resets the temporal filter and the depth alignment. 0 disables cut detection.",
+            "x-cy-ui": {
+              "step": 0.05,
+              "advanced": true
+            }
+          },
+          "normalization": {
+            "enum": [
+              "auto",
+              "global",
+              "progressive"
+            ],
+            "default": "auto",
+            "x-cy-kind": "Enum",
+            "description": "How the relative depth is mapped to a fixed range. global reads the whole clip first and is the most stable; progressive freezes the range after a warm-up and suits long files; auto picks global for short clips.",
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "depth_percentile_low": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 20.0,
+            "default": 2.0,
+            "x-cy-kind": "Float",
+            "description": "Low percentile of the depth histogram mapped to the far plane, which rejects outliers.",
+            "x-cy-ui": {
+              "step": 0.5,
+              "advanced": true,
+              "unit": "percent"
+            }
+          },
+          "depth_percentile_high": {
+            "type": "number",
+            "minimum": 80.0,
+            "maximum": 100.0,
+            "default": 98.0,
+            "x-cy-kind": "Float",
+            "description": "High percentile mapped to the near plane.",
+            "x-cy-ui": {
+              "step": 0.5,
+              "advanced": true,
+              "unit": "percent"
+            }
+          },
+          "quality_preset": {
+            "enum": [
+              "fast",
+              "balanced",
+              "high",
+              "ultra"
+            ],
+            "default": "balanced",
+            "x-cy-kind": "Enum",
+            "description": "Fills every parameter left null with a coherent set of values. An explicit value is never overwritten."
+          },
+          "start_seconds": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 86400,
+            "default": 0.0,
+            "x-cy-kind": "Float",
+            "description": "Skip this many seconds of the source before converting.",
+            "x-cy-ui": {
+              "step": 0.5
+            }
+          },
+          "duration_seconds": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0.04,
+            "maximum": 86400,
+            "default": null,
+            "x-cy-kind": "Float",
+            "description": "Length to convert, in seconds. Null converts to the end of the source."
+          },
+          "frame_limit": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "default": 0,
+            "x-cy-kind": "Integer",
+            "description": "Hard stop after this many converted frames. 0 means no limit.",
+            "x-cy-ui": {
+              "advanced": true,
+              "unit": "frames"
+            }
+          },
+          "save_depth_arrays": {
+            "type": "boolean",
+            "default": false,
+            "x-cy-kind": "Boolean",
+            "description": "Also write the depth of every frame as float16 NPZ segments, reusable by another Tool."
+          },
+          "container": {
+            "enum": [
+              "mp4",
+              "mkv"
+            ],
+            "default": "mp4",
+            "x-cy-kind": "Enum",
+            "description": "File container. mkv carries a real stereo layout tag; mp4 is the most widely accepted by headsets and players."
+          },
+          "video_codec": {
+            "enum": [
+              "h264",
+              "h265",
+              "h264_nvenc",
+              "hevc_nvenc",
+              "av1_nvenc",
+              "ffv1"
+            ],
+            "default": "h264",
+            "x-cy-kind": "Enum",
+            "description": "Video encoder. The NVENC entries need a supported NVIDIA GPU and an ffmpeg build that exposes them; diagnose_backend lists what is actually available. ffv1 is lossless and very large."
+          },
+          "quality_crf": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 51,
+            "default": 18,
+            "x-cy-kind": "Integer",
+            "description": "Quality for the software encoders (CRF): lower is better and larger. Used as CQ for the NVENC encoders and ignored by ffv1."
+          },
+          "encoder_preset": {
+            "enum": [
+              "ultrafast",
+              "veryfast",
+              "fast",
+              "medium",
+              "slow",
+              "slower"
+            ],
+            "default": "slow",
+            "x-cy-kind": "Enum",
+            "description": "Speed/size trade-off passed to the encoder."
+          },
+          "output_fps": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 240,
+            "default": null,
+            "x-cy-kind": "Float",
+            "description": "Frame rate of the output. Null keeps the source rate. Frames are not interpolated: a different rate only changes the timing metadata and frame selection.",
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "device": {
+            "enum": [
+              "auto",
+              "cuda",
+              "cpu"
+            ],
+            "default": "auto",
+            "x-cy-kind": "Enum",
+            "description": "Where the models run. auto picks CUDA when a usable NVIDIA GPU is present, otherwise the CPU. cpu runs the same code without any VRAM reservation and is far slower."
+          },
+          "gpu_index": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 15,
+            "default": 0,
+            "x-cy-kind": "Integer",
+            "description": "Index of the CUDA device, used when device resolves to cuda."
+          },
+          "precision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fp16",
+              "fp32",
+              null
+            ],
+            "default": null,
+            "x-cy-kind": "Enum",
+            "description": "Numerical precision of the depth network. fp16 halves the VRAM, fp32 is the safest on unusual clips. Null follows quality_preset.",
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "model_profile": {
+            "type": "string",
+            "default": "",
+            "description": "ID from the local model library; empty uses the selected built-in model."
+          }
+        },
+        "required": [
+          "video_file"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "depth_video_file": {
+            "type": "string",
+            "x-cy-kind": "File"
+          },
+          "depth_arrays_dir": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-cy-kind": "File"
+          },
+          "report_file": {
+            "type": "string",
+            "x-cy-kind": "File"
+          },
+          "mimeType": {
+            "type": "string"
+          },
+          "frames": {
+            "type": "integer"
+          },
+          "width": {
+            "type": "integer"
+          },
+          "height": {
+            "type": "integer"
+          },
+          "fps": {
+            "type": "number"
+          },
+          "device_used": {
+            "type": "string"
+          },
+          "depth_range": {
+            "type": "object"
+          },
+          "scene_cuts": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "elapsed_seconds": {
+            "type": "number"
+          },
+          "peak_vram_bytes": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "depth_video_file",
+          "report_file",
+          "mimeType",
+          "frames",
+          "width",
+          "height",
+          "fps",
+          "device_used",
+          "depth_range",
+          "elapsed_seconds"
+        ],
+        "additionalProperties": false
+      },
+      "outputs": [
+        {
+          "id": "depth_video_file",
+          "type": "File",
+          "mimeType": "video/mp4",
+          "fileExtension": ".mp4",
+          "description": "Grayscale depth video, white is nearest."
+        },
+        {
+          "id": "depth_arrays_dir",
+          "type": "File",
+          "optional": true,
+          "description": "Directory of NPZ segments holding float16 normalised depth."
+        }
+      ],
+      "supportedBackends": [
+        "cystereo"
+      ],
+      "resourceRequirements": {
+        "ramBytes": 6442450944,
+        "diskBytes": 4294967296,
+        "cpuThreads": 2,
+        "vramBytes": {
+          "auto": 6442450944
+        }
+      },
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "estimatedDurationSeconds": 180
+    },
+    {
+      "id": "upscale_video",
+      "name": "Upscale a video",
+      "description": "Run the Real-ESRGAN upscaler alone on any video, before or after a stereo conversion. Accepts a packed stereo file as well.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "video_file": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "x-cy-kind": "Video",
+            "description": "Source video. An absolute path anywhere the Tool process can read is accepted and copied into the private job workspace automatically; a relative name is resolved from CYTOOLS_STEREO3D_INPUT_ROOT (data/inputs by default). MP4, MKV, MOV, WEBM, AVI.",
+            "x-cy-ui": {
+              "filter": "Videos (*.mp4 *.mkv *.mov *.webm *.avi)"
+            }
+          },
+          "upscale_model": {
+            "enum": [
+              "realesrgan_x2plus",
+              "realesrgan_x4plus",
+              "realesrgan_anime"
+            ],
+            "default": "realesrgan_x2plus",
+            "x-cy-kind": "Enum",
+            "description": "Upscaler weights. x2plus doubles, x4plus quadruples, anime is for drawn content. Each must be installed from the Models screen."
+          },
+          "upscale_tile": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1024,
+            "default": 384,
+            "x-cy-kind": "Integer",
+            "description": "Tile size used by the upscaler. 0 processes the whole frame at once and needs much more VRAM.",
+            "x-cy-ui": {
+              "advanced": true,
+              "unit": "pixels"
+            }
+          },
+          "upscale_tile_overlap": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 64,
+            "default": 16,
+            "x-cy-kind": "Integer",
+            "description": "Overlap between upscaler tiles, which removes their seams.",
+            "x-cy-ui": {
+              "advanced": true,
+              "unit": "pixels"
+            }
+          },
+          "target_resolution": {
+            "enum": [
+              "source",
+              "1280x720",
+              "1920x1080",
+              "2560x1440",
+              "3840x2160",
+              "custom"
+            ],
+            "default": "source",
+            "x-cy-kind": "Enum",
+            "description": "Final per-eye picture size. source keeps the source size, or the upscaled size when the upscaler is enabled."
+          },
+          "target_width": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8192,
+            "default": 0,
+            "x-cy-kind": "Integer",
+            "description": "Per-eye width used when target_resolution is custom.",
+            "x-cy-ui": {
+              "advanced": true,
+              "unit": "pixels"
+            }
+          },
+          "target_height": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8192,
+            "default": 0,
+            "x-cy-kind": "Integer",
+            "description": "Per-eye height used when target_resolution is custom.",
+            "x-cy-ui": {
+              "advanced": true,
+              "unit": "pixels"
+            }
+          },
+          "resize_mode": {
+            "enum": [
+              "fit",
+              "cover",
+              "stretch"
+            ],
+            "default": "fit",
+            "x-cy-kind": "Enum",
+            "description": "fit keeps the aspect ratio inside the target, cover fills it and crops, stretch ignores the ratio.",
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "start_seconds": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 86400,
+            "default": 0.0,
+            "x-cy-kind": "Float",
+            "description": "Skip this many seconds of the source before converting.",
+            "x-cy-ui": {
+              "step": 0.5
+            }
+          },
+          "duration_seconds": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0.04,
+            "maximum": 86400,
+            "default": null,
+            "x-cy-kind": "Float",
+            "description": "Length to convert, in seconds. Null converts to the end of the source."
+          },
+          "frame_limit": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000,
+            "default": 0,
+            "x-cy-kind": "Integer",
+            "description": "Hard stop after this many converted frames. 0 means no limit.",
+            "x-cy-ui": {
+              "advanced": true,
+              "unit": "frames"
+            }
+          },
+          "container": {
+            "enum": [
+              "mp4",
+              "mkv"
+            ],
+            "default": "mp4",
+            "x-cy-kind": "Enum",
+            "description": "File container. mkv carries a real stereo layout tag; mp4 is the most widely accepted by headsets and players."
+          },
+          "video_codec": {
+            "enum": [
+              "h264",
+              "h265",
+              "h264_nvenc",
+              "hevc_nvenc",
+              "av1_nvenc",
+              "ffv1"
+            ],
+            "default": "h264",
+            "x-cy-kind": "Enum",
+            "description": "Video encoder. The NVENC entries need a supported NVIDIA GPU and an ffmpeg build that exposes them; diagnose_backend lists what is actually available. ffv1 is lossless and very large."
+          },
+          "quality_crf": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 51,
+            "default": 18,
+            "x-cy-kind": "Integer",
+            "description": "Quality for the software encoders (CRF): lower is better and larger. Used as CQ for the NVENC encoders and ignored by ffv1."
+          },
+          "encoder_preset": {
+            "enum": [
+              "ultrafast",
+              "veryfast",
+              "fast",
+              "medium",
+              "slow",
+              "slower"
+            ],
+            "default": "slow",
+            "x-cy-kind": "Enum",
+            "description": "Speed/size trade-off passed to the encoder."
+          },
+          "pixel_format": {
+            "enum": [
+              "yuv420p",
+              "yuv444p",
+              "yuv420p10le"
+            ],
+            "default": "yuv420p",
+            "x-cy-kind": "Enum",
+            "description": "Chroma layout of the encoded file. yuv420p is the compatible choice for headsets.",
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "output_fps": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 240,
+            "default": null,
+            "x-cy-kind": "Float",
+            "description": "Frame rate of the output. Null keeps the source rate. Frames are not interpolated: a different rate only changes the timing metadata and frame selection.",
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "copy_audio": {
+            "type": "boolean",
+            "default": true,
+            "x-cy-kind": "Boolean",
+            "description": "Copy the first audio track of the source into the result when the container accepts it."
+          },
+          "device": {
+            "enum": [
+              "auto",
+              "cuda",
+              "cpu"
+            ],
+            "default": "auto",
+            "x-cy-kind": "Enum",
+            "description": "Where the models run. auto picks CUDA when a usable NVIDIA GPU is present, otherwise the CPU. cpu runs the same code without any VRAM reservation and is far slower."
+          },
+          "gpu_index": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 15,
+            "default": 0,
+            "x-cy-kind": "Integer",
+            "description": "Index of the CUDA device, used when device resolves to cuda."
+          },
+          "precision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "fp16",
+              "fp32",
+              null
+            ],
+            "default": null,
+            "x-cy-kind": "Enum",
+            "description": "Numerical precision of the depth network. fp16 halves the VRAM, fp32 is the safest on unusual clips. Null follows quality_preset.",
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "model_profile": {
+            "type": "string",
+            "default": "",
+            "description": "ID from the local model library; empty uses the selected built-in model."
+          }
+        },
+        "required": [
+          "video_file"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "video_file": {
+            "type": "string",
+            "x-cy-kind": "File"
+          },
+          "mimeType": {
+            "type": "string"
+          },
+          "width": {
+            "type": "integer"
+          },
+          "height": {
+            "type": "integer"
+          },
+          "frames": {
+            "type": "integer"
+          },
+          "fps": {
+            "type": "number"
+          },
+          "file_size_bytes": {
+            "type": "integer"
+          },
+          "report_file": {
+            "type": "string",
+            "x-cy-kind": "File"
+          },
+          "device_used": {
+            "type": "string"
+          },
+          "elapsed_seconds": {
+            "type": "number"
+          },
+          "peak_vram_bytes": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "video_file",
+          "mimeType",
+          "width",
+          "height",
+          "frames",
+          "fps",
+          "file_size_bytes",
+          "report_file",
+          "device_used",
+          "elapsed_seconds"
+        ],
+        "additionalProperties": false
+      },
+      "outputs": [
+        {
+          "id": "video_file",
+          "type": "File",
+          "mimeType": "video/mp4",
+          "fileExtension": ".mp4",
+          "description": "Upscaled video."
+        }
+      ],
+      "supportedBackends": [
+        "cystereo"
+      ],
+      "resourceRequirements": {
+        "ramBytes": 4294967296,
+        "diskBytes": 8589934592,
+        "cpuThreads": 2,
+        "vramBytes": {
+          "auto": 4294967296
+        }
+      },
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "estimatedDurationSeconds": 300
+    },
+    {
+      "id": "package_stereo",
+      "name": "Package two eyes into a stereo file",
+      "description": "Pack an existing left/right pair into Side-by-Side, Top-Bottom or anaglyph, with the stereo layout tagged for VR players. No model is loaded.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "left_video": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "x-cy-kind": "Video",
+            "description": "Left eye video.",
+            "x-cy-ui": {
+              "filter": "Videos (*.mp4 *.mkv *.mov *.webm *.avi)"
+            }
+          },
+          "right_video": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "x-cy-kind": "Video",
+            "description": "Right eye video. It must have the same frame count and frame rate as the left eye.",
+            "x-cy-ui": {
+              "filter": "Videos (*.mp4 *.mkv *.mov *.webm *.avi)"
+            }
+          },
+          "output_format": {
+            "enum": [
+              "sbs_half",
+              "sbs_full",
+              "top_bottom_half",
+              "top_bottom_full",
+              "separate_eyes",
+              "anaglyph_red_cyan"
+            ],
+            "default": "sbs_half",
+            "x-cy-kind": "Enum",
+            "description": "Packing of the two eyes in the result.",
+            "x-cy-ui": {
+              "labels": {
+                "sbs_half": "Side-by-Side half width (most common for VR players)",
+                "sbs_full": "Side-by-Side full width (two full frames, widest file)",
+                "top_bottom_half": "Top-Bottom half height",
+                "top_bottom_full": "Top-Bottom full height",
+                "separate_eyes": "Two files, one per eye",
+                "anaglyph_red_cyan": "Single red/cyan file, for checking depth without a headset"
+              }
+            }
+          },
+          "container": {
+            "enum": [
+              "mp4",
+              "mkv"
+            ],
+            "default": "mp4",
+            "x-cy-kind": "Enum",
+            "description": "File container. mkv carries a real stereo layout tag; mp4 is the most widely accepted by headsets and players."
+          },
+          "video_codec": {
+            "enum": [
+              "h264",
+              "h265",
+              "h264_nvenc",
+              "hevc_nvenc",
+              "av1_nvenc",
+              "ffv1"
+            ],
+            "default": "h264",
+            "x-cy-kind": "Enum",
+            "description": "Video encoder. The NVENC entries need a supported NVIDIA GPU and an ffmpeg build that exposes them; diagnose_backend lists what is actually available. ffv1 is lossless and very large."
+          },
+          "quality_crf": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 51,
+            "default": 18,
+            "x-cy-kind": "Integer",
+            "description": "Quality for the software encoders (CRF): lower is better and larger. Used as CQ for the NVENC encoders and ignored by ffv1."
+          },
+          "encoder_preset": {
+            "enum": [
+              "ultrafast",
+              "veryfast",
+              "fast",
+              "medium",
+              "slow",
+              "slower"
+            ],
+            "default": "slow",
+            "x-cy-kind": "Enum",
+            "description": "Speed/size trade-off passed to the encoder."
+          },
+          "pixel_format": {
+            "enum": [
+              "yuv420p",
+              "yuv444p",
+              "yuv420p10le"
+            ],
+            "default": "yuv420p",
+            "x-cy-kind": "Enum",
+            "description": "Chroma layout of the encoded file. yuv420p is the compatible choice for headsets.",
+            "x-cy-ui": {
+              "advanced": true
+            }
+          },
+          "copy_audio": {
+            "type": "boolean",
+            "default": true,
+            "x-cy-kind": "Boolean",
+            "description": "Copy the audio of the left eye file into the result."
+          },
+          "vr_metadata": {
+            "type": "boolean",
+            "default": true,
+            "x-cy-kind": "Boolean",
+            "description": "Tag the stereo layout in the file: a real StereoMode element in Matroska, and an st3d box in MP4. The file name also carries the usual _SBS / _TB suffix that players recognise."
+          },
+          "swap_eyes": {
+            "type": "boolean",
+            "default": false,
+            "x-cy-kind": "Boolean",
+            "description": "Write the right eye on the left side, for sources whose eyes are inverted."
+          }
+        },
+        "required": [
+          "left_video",
+          "right_video"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "video_file": {
+            "type": "string",
+            "x-cy-kind": "File"
+          },
+          "mimeType": {
+            "type": "string"
+          },
+          "output_format": {
+            "type": "string"
+          },
+          "width": {
+            "type": "integer"
+          },
+          "height": {
+            "type": "integer"
+          },
+          "per_eye_width": {
+            "type": "integer"
+          },
+          "per_eye_height": {
+            "type": "integer"
+          },
+          "frames": {
+            "type": "integer"
+          },
+          "fps": {
+            "type": "number"
+          },
+          "file_size_bytes": {
+            "type": "integer"
+          },
+          "stereo_metadata": {
+            "type": "object"
+          },
+          "report_file": {
+            "type": "string",
+            "x-cy-kind": "File"
+          },
+          "elapsed_seconds": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "video_file",
+          "mimeType",
+          "output_format",
+          "width",
+          "height",
+          "per_eye_width",
+          "per_eye_height",
+          "frames",
+          "fps",
+          "file_size_bytes",
+          "stereo_metadata",
+          "report_file",
+          "elapsed_seconds"
+        ],
+        "additionalProperties": false
+      },
+      "outputs": [
+        {
+          "id": "video_file",
+          "type": "File",
+          "mimeType": "video/mp4",
+          "fileExtension": ".mp4",
+          "description": "Packed stereo video."
+        }
+      ],
+      "supportedBackends": [],
+      "resourceRequirements": {
+        "ramBytes": 2147483648,
+        "diskBytes": 8589934592,
+        "cpuThreads": 4
+      },
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "estimatedDurationSeconds": 120
+    },
+    {
+      "id": "diagnose_backend",
+      "name": "Diagnose the installation",
+      "description": "Report the private interpreter, torch and CUDA, the ffmpeg build and its encoders, the engine checkouts, the installed model packs and the visible GPUs. Loads no model weights.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "device": {
+            "enum": [
+              "auto",
+              "cuda",
+              "cpu"
+            ],
+            "default": "auto",
+            "x-cy-kind": "Enum",
+            "description": "Where the models run. auto picks CUDA when a usable NVIDIA GPU is present, otherwise the CPU. cpu runs the same code without any VRAM reservation and is far slower."
+          },
+          "gpu_index": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 15,
+            "default": 0,
+            "x-cy-kind": "Integer",
+            "description": "Index of the CUDA device, used when device resolves to cuda."
+          },
+          "probe_engine": {
+            "type": "boolean",
+            "default": true,
+            "x-cy-kind": "Boolean",
+            "description": "Also start the private interpreter to read the real torch and CUDA versions."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "report_file": {
+            "type": "string",
+            "x-cy-kind": "File"
+          },
+          "engine": {
+            "type": "object"
+          },
+          "ffmpeg": {
+            "type": "object"
+          },
+          "models": {
+            "type": "object"
+          },
+          "devices": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "backends": {
+            "type": "object"
+          },
+          "ready": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "report_file",
+          "engine",
+          "ffmpeg",
+          "models",
+          "devices",
+          "backends",
+          "ready"
+        ],
+        "additionalProperties": false
+      },
+      "outputs": [
+        {
+          "id": "report_file",
+          "type": "File",
+          "mimeType": "application/json",
+          "fileExtension": ".json",
+          "description": "Full diagnostic."
+        }
+      ],
+      "supportedBackends": [],
+      "resourceRequirements": {
+        "ramBytes": 536870912,
+        "cpuThreads": 1
+      },
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": false,
+      "estimatedDurationSeconds": 20
+    },
+    {
+      "id": "model_library_list",
+      "name": "model_library_list",
+      "description": "List compatible model formats, device capabilities and registered local model/LoRA references.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "capabilities": {
+            "type": "object"
+          },
+          "library": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": "urn:cytools:v1:model-library",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "schemaVersion",
+              "models"
+            ],
+            "properties": {
+              "schemaVersion": {
+                "const": 1
+              },
+              "models": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "name",
+                    "path",
+                    "format",
+                    "kind",
+                    "base",
+                    "license",
+                    "source",
+                    "validation"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "name": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "path": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "format": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "kind": {
+                      "enum": [
+                        "model",
+                        "lora"
+                      ]
+                    },
+                    "base": {
+                      "type": "string"
+                    },
+                    "license": {
+                      "type": "string"
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "validation": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "capabilities",
+          "library"
+        ],
+        "additionalProperties": false
+      },
+      "outputs": [
+        {
+          "id": "capabilities",
+          "type": "Object",
+          "description": "capabilities"
+        },
+        {
+          "id": "library",
+          "type": "Object",
+          "description": "library"
+        }
+      ],
+      "platforms": [
+        {
+          "os": "Windows",
+          "architecture": "x64",
+          "status": "Supported",
+          "computeBackends": [
+            "CUDA",
+            "CPU"
+          ],
+          "notes": "Developed and executed on Windows 10 x64 with an NVIDIA RTX 3090."
+        },
+        {
+          "os": "Linux",
+          "architecture": "x64",
+          "status": "Experimental",
+          "computeBackends": [
+            "CUDA",
+            "CPU"
+          ],
+          "notes": "The launcher and the installer exist but no run has been executed on Linux for this Tool."
+        },
+        {
+          "os": "macOS",
+          "architecture": "ARM64",
+          "status": "Unknown",
+          "computeBackends": [
+            "CPU"
+          ],
+          "notes": "Not implemented and not tested: no Metal path is provided."
+        }
+      ],
+      "canRunAsync": true,
+      "canCancel": false,
+      "supportsProgress": false,
+      "supportedBackends": [],
+      "permissions": [],
+      "resourceRequirements": {
+        "ramBytes": 67108864,
+        "cpuThreads": 1
+      }
+    },
+    {
+      "id": "model_library_register",
+      "name": "model_library_register",
+      "description": "Register an existing compatible local model or LoRA by reference; does not download or copy weights. Registration is shared by clients of this local Tool.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Display name"
+          },
+          "path": {
+            "type": "string",
+            "description": "Absolute local path visible on the Tool host"
+          },
+          "format": {
+            "type": "string",
+            "description": "Format ID from model_library_list"
+          },
+          "base": {
+            "type": "string",
+            "description": "Compatible base variant ID"
+          },
+          "license": {
+            "type": "string",
+            "description": "License identifier or terms"
+          },
+          "source": {
+            "type": "string",
+            "description": "Original source URL or repository"
+          }
+        },
+        "required": [
+          "name",
+          "path",
+          "format"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "name",
+              "path",
+              "format",
+              "kind",
+              "base",
+              "license",
+              "source",
+              "validation"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "format": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "enum": [
+                  "model",
+                  "lora"
+                ]
+              },
+              "base": {
+                "type": "string"
+              },
+              "license": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              },
+              "validation": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "required": [
+          "model"
+        ],
+        "additionalProperties": false
+      },
+      "outputs": [
+        {
+          "id": "model",
+          "type": "Object",
+          "description": "model"
+        }
+      ],
+      "platforms": [
+        {
+          "os": "Windows",
+          "architecture": "x64",
+          "status": "Supported",
+          "computeBackends": [
+            "CUDA",
+            "CPU"
+          ],
+          "notes": "Developed and executed on Windows 10 x64 with an NVIDIA RTX 3090."
+        },
+        {
+          "os": "Linux",
+          "architecture": "x64",
+          "status": "Experimental",
+          "computeBackends": [
+            "CUDA",
+            "CPU"
+          ],
+          "notes": "The launcher and the installer exist but no run has been executed on Linux for this Tool."
+        },
+        {
+          "os": "macOS",
+          "architecture": "ARM64",
+          "status": "Unknown",
+          "computeBackends": [
+            "CPU"
+          ],
+          "notes": "Not implemented and not tested: no Metal path is provided."
+        }
+      ],
+      "canRunAsync": true,
+      "canCancel": false,
+      "supportsProgress": false,
+      "supportedBackends": [],
+      "permissions": [],
+      "resourceRequirements": {
+        "ramBytes": 67108864,
+        "cpuThreads": 1
+      }
+    }
+  ],
+  "standaloneExecutable": "CyTools_VideoToStereo3D.exe"
+}

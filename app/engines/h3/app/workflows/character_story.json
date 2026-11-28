@@ -1,0 +1,49 @@
+{
+  "schema": "cytools.minimax_h3.workflow/1",
+  "name": "Character story (reference image, 2 shots)",
+  "description": "One character image as <Picture 1>, two chained shots, the second with a line of dialogue.",
+  "inputs": {
+    "character": {
+      "type": "file",
+      "default": "",
+      "required": true
+    },
+    "line": {
+      "type": "string",
+      "default": "We made it."
+    }
+  },
+  "defaults": {
+    "duration": 7,
+    "aspect": "16:9",
+    "seed": 42,
+    "seed_policy": "increment"
+  },
+  "steps": [
+    {
+      "id": "story",
+      "type": "sequence",
+      "chain": "last_frame",
+      "transition": "cut",
+      "shots": [
+        {
+          "prompt": "subject_definitions:\n<Subject 1> is the character in <Picture 1>.\n\nsummary:\n<Subject 1> arrives on a rooftop at sunset.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - identity and clothing.\n\ndetailed_description:\n[Shot 1] Cinematic, live-action, <Subject 1> climbs the last steps onto a rooftop at sunset. The camera pulls out with small amplitude at slow speed.\n\noverall_soundscape:\nCity traffic far below, wind.\n\nnon_diegetic_music:\nN/A",
+          "references": {
+            "images": [
+              "${inputs.character}"
+            ]
+          }
+        },
+        {
+          "prompt": "subject_definitions:\n<Subject 1> is the character in <Picture 1>.\n\nsummary:\n<Subject 1> looks at the city and speaks.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - identity and clothing.\n\ndetailed_description:\n[Shot 1] Cinematic, live-action, close-up of <Subject 1> facing the skyline. <Subject 1> (S1) says: <d>[English] ${inputs.line}</d>\n\noverall_soundscape:\nWind.\n\nnon_diegetic_music:\nWarm piano chords.",
+          "references": {
+            "images": [
+              "${inputs.character}"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "output": "story"
+}

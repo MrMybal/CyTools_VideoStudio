@@ -1,0 +1,38 @@
+{
+  "schema": "cytools.minimax_h3.workflow/1",
+  "name": "First frame to last frame",
+  "description": "Interpolate between two images (FL2VA).",
+  "inputs": {
+    "first": {
+      "type": "file",
+      "default": "",
+      "required": true
+    },
+    "last": {
+      "type": "file",
+      "default": "",
+      "required": true
+    },
+    "action": {
+      "type": "string",
+      "default": "The scene transforms smoothly from the first composition to the last."
+    }
+  },
+  "defaults": {
+    "duration": 6,
+    "aspect": "auto",
+    "seed": 7,
+    "seed_policy": "fixed"
+  },
+  "steps": [
+    {
+      "id": "morph",
+      "type": "generate",
+      "params": {
+        "first_frame": "${inputs.first}",
+        "last_frame": "${inputs.last}",
+        "prompt": "For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\nHow the reference pictures align with the target video — <Picture 2> (from [Shot 1]) aligns with the 6.00-second mark of the target video.\n\nintegrated_multimodal_description: [Shot 1] ${inputs.action}\n\noverall_soundscape: N/A\n\nnon_diegetic_music: N/A"
+      }
+    }
+  ]
+}

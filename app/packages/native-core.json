@@ -1,0 +1,8 @@
+{
+  "version": "0.14.2",
+  "wheel": "cytools_core-0.14.2-py3-none-win_amd64.whl",
+  "sha256": "015286af52f7bf7bb6184a3eb1cdad40e2b18abfc0dd43390e78625ffad58a24",
+  "cymcp": "0.7.5",
+  "cymcpRevision": "35d2d4fd85982d3d0ba278594e85fa37f325b4f2",
+  "modelHubClientRevision": "3c69e5fd0b87d1e4640a6147d0120ff8c0d6a32e"
+}

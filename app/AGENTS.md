@@ -15,6 +15,9 @@ to locate the Docs/ references used below.
 Read Docs/Localization.md. English is the default UI language; French is selectable
 and persisted. Options includes language, theme, text scale and component licenses.
 Add every new visible string to app/locales/ui.json (en/fr); never translate user data.
+VideoStudio keeps its own strings in app/locales/studio.json (option values use 'enum:<value>' keys)
+and error messages in app/locales/errors.json ({} placeholders in English, {0}, {1}... in French).
+Errors are raised in English; only error_text.translate() localizes them for display.
 Read Docs/GenerationConfigurations.md. Save/load configuration and optional generation
 autosave are mandatory. Use explicit configure_generation callbacks; exclude secrets.
 For desktop layout these files are inside app/. Read Docs/StandaloneDelivery.md too.

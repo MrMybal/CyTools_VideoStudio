@@ -18,7 +18,19 @@ ROOT = APP.parent
 from standalone_log import install as install_standalone_log
 journal = install_standalone_log(ROOT)
 PREFERENCES = ROOT / 'data/settings/ui-preferences.json'
-DEFAULTS = {'language': 'en', 'theme': 'dark', 'font_scale': 1.0, 'autosave_generation': False}
+DEFAULTS = {'language': 'en', 'theme': 'navy', 'density': 'comfortable', 'font_scale': 1.0, 'autosave_generation': False}
+# CyUI theme keys, then the names stored by earlier versions.
+THEMES = ('navy', 'mid-grey', 'amber-night', 'violet', 'light-grey')
+THEME_NAMES = ('Navy', 'Mid grey', 'Amber night', 'Violet', 'Light grey')
+LEGACY_THEMES = {'dark': 'navy', 'light': 'light-grey', 'classic': 'mid-grey'}
+# Operations that describe, install or maintain: never autosaved as generation recipes.
+NON_GENERATION = ('inspect', 'diagnos', 'install', 'update', 'list', 'scan', 'register', 'remove', 'enable',
+                  'export', 'launch', 'save_', 'preview_', 't_')
+NON_GENERATION_PARTS = ('_status', '_list_', '_inspect_', '_diagnose_', '_validate_', '_catalog', '_list',
+                        '_register', '_remove_', '_export_', '_import_')
+
+def is_generation(operation_id):
+    return not (operation_id.startswith(NON_GENERATION) or any(part in operation_id for part in NON_GENERATION_PARTS))
 
 def read(path, default):
     try: return json.loads(path.read_text(encoding='utf-8-sig'))
@@ -30,7 +42,9 @@ class Preferences:
         stored = read(self.path, {})
         self.values = {**DEFAULTS, **(stored if isinstance(stored, dict) else {})}
         if self.values['language'] not in ('en', 'fr'): self.values['language'] = 'en'
-        if self.values['theme'] not in ('dark', 'light', 'classic'): self.values['theme'] = 'dark'
+        theme = LEGACY_THEMES.get(self.values['theme'], self.values['theme'])
+        self.values['theme'] = theme if theme in THEMES else 'navy'
+        if self.values.get('density') not in ('compact', 'comfortable'): self.values['density'] = 'comfortable'
         if not isinstance(self.values.get('autosave_generation'),bool): self.values['autosave_generation']=False
         try: self.values['font_scale'] = min(1.6, max(.8, float(self.values['font_scale'])))
         except (TypeError, ValueError): self.values['font_scale'] = 1.0
@@ -186,7 +200,7 @@ def bind_runtime(callback, desktop_actor=None):
         global _last_recipe,_configuration_message
         job=original(principal,session_id,operation_id,parameters,**kwargs)
         is_desktop = desktop_actor is None or principal.client_id == desktop_actor.client_id
-        if is_desktop and not operation_id.startswith(('inspect','diagnos','install','update','list','scan','register','remove','enable','export','launch','save_','preview_')):
+        if is_desktop and is_generation(operation_id):
             try:
                 from generation_config import recipe,save
                 _last_recipe=recipe(_runtime.descriptor,operation_id,job.get('parameters',parameters),
@@ -207,7 +221,7 @@ def configuration_panel():
     if changed: preferences.values['autosave_generation']=enabled; preferences.save()
     native.text_wrapped(tr('Save current settings as versioned JSON. Loading never starts generation. Autosaves contain the exact submitted parameters and can be replayed by an AI.'))
     if _runtime is not None:
-        candidates=[o['id'] for o in _runtime.descriptor['operations'] if not o['id'].startswith(('inspect','diagnos','install','update','list','scan','register','remove','enable','export','launch','save_','preview_','t_'))]
+        candidates=[o['id'] for o in _runtime.descriptor['operations'] if is_generation(o['id'])]
         choices=['Automatic']+candidates
         index=choices.index(_configuration_operation) if _configuration_operation in choices else 0
         changed,index=native.combo(label('Configuration operation'),index,[tr(x) for x in choices])
@@ -355,8 +369,9 @@ imgui = ImGuiFacade()
 
 def apply_style():
     native = raw()
-    {'dark': native.style_colors_dark, 'light': native.style_colors_light,
-     'classic': native.style_colors_classic}[preferences.values['theme']]()
+    theme = preferences.values['theme']
+    (native.style_colors_light if theme == 'light-grey' else native.style_colors_classic if theme == 'mid-grey'
+     else native.style_colors_dark)()
     style = native.get_style()
     if hasattr(style, 'font_scale_main'): style.font_scale_main = preferences.values['font_scale']
     else: native.get_io().font_global_scale = preferences.values['font_scale']
@@ -395,8 +410,8 @@ def options_panel():
     native.text(tr('Interface preferences'))
     changed,index=native.combo(label('Language'),('en','fr').index(preferences.values['language']),['English','Français'])
     if changed: preferences.values['language']=('en','fr')[index]; preferences.save()
-    changed,index=native.combo(label('Theme'),('dark','light','classic').index(preferences.values['theme']),[tr('Dark'),tr('Light'),tr('Classic')])
-    if changed: preferences.values['theme']=('dark','light','classic')[index]; preferences.save(); apply_style()
+    changed,index=native.combo(label('Theme'),THEMES.index(preferences.values['theme']),[tr(x) for x in THEME_NAMES])
+    if changed: preferences.values['theme']=THEMES[index]; preferences.save(); apply_style()
     changed,scale=native.slider_float(label('Text size'),preferences.values['font_scale'],.8,1.6,'%.2fx')
     if changed: preferences.values['font_scale']=scale; preferences.save(); apply_style()
     if native.button(label('Reset interface preferences')):

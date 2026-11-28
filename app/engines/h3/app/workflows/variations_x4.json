@@ -1,0 +1,33 @@
+{
+  "schema": "cytools.minimax_h3.workflow/1",
+  "name": "Four variations (turbo draft)",
+  "description": "The same prompt with four seeds, 4-step turbo LoRA at 544 px, to choose a direction quickly.",
+  "inputs": {
+    "prompt": {
+      "type": "string",
+      "default": "integrated_multimodal_description: [Shot 1] Cinematic, a red fox trots through fresh snow. The camera tracks the fox.\n\noverall_soundscape: Snow crunching.\n\nnon_diegetic_music: N/A"
+    }
+  },
+  "defaults": {
+    "duration": 5,
+    "aspect": "16:9",
+    "short_edge": 544,
+    "acceleration": "turbo4",
+    "seed": 100,
+    "seed_policy": "fixed"
+  },
+  "steps": [
+    {
+      "id": "variant",
+      "type": "repeat",
+      "count": 4,
+      "step": {
+        "type": "generate",
+        "params": {
+          "prompt": "${inputs.prompt}",
+          "seed": "${index}"
+        }
+      }
+    }
+  ]
+}

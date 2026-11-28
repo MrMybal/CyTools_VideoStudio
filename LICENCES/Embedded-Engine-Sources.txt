@@ -1,0 +1,17 @@
+CyTools VideoStudio assembled product
+Copyright (c) 2026 Cyberalien. See the root AGPL-3.0-only license.
+
+Project source provenance
+MiniMax H3 orchestration: https://github.com/MrMybal/CyTools_MiniMaxH3
+Gaussian scene engines: https://github.com/MrMybal/CyTools_VideoToGaussian
+Depth and stereoscopy: https://github.com/MrMybal/CyTools_VideoToStereo3D
+Workflow library: https://github.com/MrMybal/CyTools_ComfyFlow
+NVIDIA enhancement integration: https://github.com/MrMybal/CyVR_VideoEnhancer
+
+The NVIDIA enhancement integration retains its Apache-2.0 license and notice
+in app/engines/nvidia. Its native helpers retain the corresponding C++ source
+and the notices under app/engines/nvidia/native.
+
+Independent tools, compute libraries and model files obtained at installation
+time remain subject to the terms published by their providers. See
+app/licenses.json and the provider links in the installation controls.

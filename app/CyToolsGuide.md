@@ -216,7 +216,7 @@ MCP catalogues are paginated: follow `nextCursor` to inspect every operation.
 ## Profils MCP locaux — SDK 0.12.0
 
 Lire [LocalAccess.md](Docs/LocalAccess.md). Intégrer CyMCPSDK au commit
-`34d4bcae126bc83d1a2925b5047dac36e3d09d92` ou un descendant compatible vérifié.
+`35d2d4fd85982d3d0ba278594e85fa37f325b4f2` ou un descendant compatible vérifié.
 Free est le choix initial sans jeton sur 127.0.0.1, avec toutes les opérations
 enregistrées et validation conservée. Migrer les choix absents vers Free ; garder
 les profils explicites Local contrôlé, Jeton seul et Protégé. Ne pas augmenter les

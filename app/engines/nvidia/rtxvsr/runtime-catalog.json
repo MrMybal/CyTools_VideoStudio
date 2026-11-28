@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "abi": "cp311-win_amd64",
+  "components": [
+    {
+      "id": "cupy",
+      "kind": "wheel",
+      "label": "cupy-cuda12x",
+      "version": "14.2.0",
+      "url": "https://files.pythonhosted.org/packages/a0/d0/a3f4c7b7c4d642c7c8cf8ae6128ccd70cb05592f35b89d76281456e3de00/cupy_cuda12x-14.2.0-cp311-cp311-win_amd64.whl",
+      "sha256": "eceffbf02a5833c8ba1c94615da07c374284db76a60f8c8b217b0d9d2667162a",
+      "bytes": 98876640,
+      "required_files": [
+        "cupy/__init__.py"
+      ],
+      "license_url": "https://github.com/cupy/cupy/blob/main/LICENSE"
+    },
+    {
+      "id": "cuda-pathfinder",
+      "kind": "wheel",
+      "label": "cuda-pathfinder",
+      "version": "1.8.5",
+      "url": "https://files.pythonhosted.org/packages/3d/b1/88f9aa5052f6d69afc4507763517b84872a76d3f7644edddca8bb4e3729a/cuda_pathfinder-1.8.5-py3-none-any.whl",
+      "sha256": "16d1026fdd78ac0222b966441de53dec3f0dbe6b1e2c43d19d92eb29bfd81e67",
+      "bytes": 62595,
+      "required_files": [
+        "cuda/pathfinder/__init__.py"
+      ],
+      "license_url": "https://pypi.org/project/cuda-pathfinder/"
+    },
+    {
+      "id": "video-codec",
+      "kind": "wheel",
+      "label": "PyNvVideoCodec",
+      "version": "2.2.3",
+      "url": "https://files.pythonhosted.org/packages/74/79/267bd233b93812b34afb10d322652faa3fcbaefa6c420d09178c8a4a4d24/pynvvideocodec-2.2.3-cp311-cp311-win_amd64.whl",
+      "sha256": "cc1a1eaaed591f98a1e96bb5d28caeb5f47157682c3c8981316dc44450529015",
+      "bytes": 20589486,
+      "required_files": [
+        "PyNvVideoCodec/__init__.py"
+      ],
+      "license_url": "https://pypi.org/project/PyNvVideoCodec/"
+    },
+    {
+      "id": "cuda-runtime",
+      "kind": "wheel",
+      "label": "nvidia-cuda-runtime-cu12",
+      "version": "12.9.79",
+      "url": "https://files.pythonhosted.org/packages/59/df/e7c3a360be4f7b93cee39271b792669baeb3846c58a4df6dfcf187a7ffab/nvidia_cuda_runtime_cu12-12.9.79-py3-none-win_amd64.whl",
+      "sha256": "8e018af8fa02363876860388bd10ccb89eb9ab8fb0aa749aaf58430a9f7c4891",
+      "bytes": 3591604,
+      "required_files": [
+        "nvidia/cuda_runtime/bin/cudart64_12.dll"
+      ],
+      "license_url": "https://docs.nvidia.com/cuda/eula/index.html"
+    },
+    {
+      "id": "cuda-nvrtc",
+      "kind": "wheel",
+      "label": "nvidia-cuda-nvrtc-cu12",
+      "version": "12.9.86",
+      "url": "https://files.pythonhosted.org/packages/52/de/823919be3b9d0ccbf1f784035423c5f18f4267fb0123558d58b813c6ec86/nvidia_cuda_nvrtc_cu12-12.9.86-py3-none-win_amd64.whl",
+      "sha256": "72972ebdcf504d69462d3bcd67e7b81edd25d0fb85a2c46d3ea3517666636349",
+      "bytes": 76408187,
+      "required_files": [
+        "nvidia/cuda_nvrtc/bin/nvrtc64_120_0.dll"
+      ],
+      "license_url": "https://docs.nvidia.com/cuda/eula/index.html"
+    },
+    {
+      "id": "cuda-curand",
+      "kind": "wheel",
+      "label": "nvidia-curand-cu12",
+      "version": "10.3.10.19",
+      "url": "https://files.pythonhosted.org/packages/e5/98/1bd66fd09cbe1a5920cb36ba87029d511db7cca93979e635fd431ad3b6c0/nvidia_curand_cu12-10.3.10.19-py3-none-win_amd64.whl",
+      "sha256": "e8129e6ac40dc123bd948e33d3e11b4aa617d87a583fa2f21b3210e90c743cde",
+      "bytes": 68774847,
+      "required_files": [
+        "nvidia/curand/bin/curand64_10.dll"
+      ],
+      "license_url": "https://docs.nvidia.com/cuda/eula/index.html"
+    },
+    {
+      "id": "cuda-jitlink",
+      "kind": "wheel",
+      "label": "nvidia-nvjitlink-cu12",
+      "version": "12.9.86",
+      "url": "https://files.pythonhosted.org/packages/dd/7e/2eecb277d8a98184d881fb98a738363fd4f14577a4d2d7f8264266e82623/nvidia_nvjitlink_cu12-12.9.86-py3-none-win_amd64.whl",
+      "sha256": "cc6fcec260ca843c10e34c936921a1c426b351753587fdd638e8cff7b16bb9db",
+      "bytes": 35584936,
+      "required_files": [
+        "nvidia/nvjitlink/bin/nvJitLink_120_0.dll"
+      ],
+      "license_url": "https://docs.nvidia.com/cuda/eula/index.html"
+    },
+    {
+      "id": "vfx",
+      "kind": "wheel",
+      "label": "NVIDIA RTX VSR et mod\u00e8les",
+      "version": "0.2.0.0",
+      "url": "https://pypi.nvidia.com/nvidia-vfx/nvidia_vfx-0.2.0.0-cp311-cp311-win_amd64.whl",
+      "sha256": "5aaf6a42bc6b6dbbf52fcb714194c994a6893cbbf7ada38bc2165a1f83e4a6fc",
+      "bytes": 435809365,
+      "required_files": [
+        "nvvfx/__init__.py",
+        "nvvfx/_ext.cp311-win_amd64.pyd"
+      ],
+      "license_url": "https://docs.nvidia.com/maxine/vfx-python/latest/index.html"
+    },
+    {
+      "id": "ffmpeg",
+      "kind": "zip",
+      "label": "FFmpeg et FFprobe",
+      "version": "9.1",
+      "url": "https://github.com/GyanD/codexffmpeg/releases/download/9.1/ffmpeg-9.1-full_build-shared.zip",
+      "sha256": "d010a19b78d5eae62dca8d4c7f195acd56dae8ed6fb85f72821edd9437da2898",
+      "bytes": 104990867,
+      "strip_prefix": "ffmpeg-9.1-full_build-shared",
+      "required_files": [
+        "bin/ffmpeg.exe",
+        "bin/ffprobe.exe",
+        "bin/avcodec-63.dll"
+      ],
+      "license_url": "https://ffmpeg.org/legal.html"
+    },
+    {
+      "id": "visual-enhancer",
+      "kind": "zip",
+      "label": "DLSS SR / DLSS 5 NR / ReShade",
+      "version": "24.0",
+      "url": "https://github.com/Merserk/dlss5-visual-enhancer/releases/download/v24.0/Visual.Enhancer.v24.0.zip",
+      "sha256": "95310038912af1a243925a1c53dee717c93a682f0f04b692533566cdb5270d18",
+      "bytes": 772750937,
+      "required_files": [
+        "VE_CLI.exe",
+        "Visual Enhancer.exe"
+      ],
+      "license_url": "https://github.com/Merserk/dlss5-visual-enhancer"
+    }
+  ]
+}

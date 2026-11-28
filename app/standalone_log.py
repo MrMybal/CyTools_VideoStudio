@@ -132,6 +132,51 @@ class Journal:
                     text=self.read(full=True);old=ui.get_clipboard_text();ui.set_clipboard_text(text);assert ui.get_clipboard_text()==text;ui.set_clipboard_text(old)
         finally:ui.end_tab_item()
 
+    def draw_page(self):
+        """The Application log page of the CyUI desktop: a toolbar and the selectable log text."""
+        import cyui
+        from imgui_bundle import imgui
+        import studio_ui as sui
+        from ui_common import tr
+        sui.page_header(tr('Application log'),tr('Select text and press Ctrl+C. Ctrl+A selects all. Refresh pauses while selecting.'),
+                        cyui.icon.document if cyui.icons_available() else '')
+        choices=sorted(set((self.root/'data/logs').glob('*.log*'))|self.files,key=str)
+        if self.selected not in choices:choices.insert(0,self.selected)
+        names=[str(p.relative_to(self.root)) if p.is_relative_to(self.root) else str(p) for p in choices]
+        if cyui.begin_toolbar('##log-toolbar'):
+            imgui.align_text_to_frame_padding();cyui.text_dim(tr('Log file'));imgui.same_line()
+            changed,index=cyui.combo('##log-file',choices.index(self.selected),names,cyui.dp(360.0))
+            if changed:self.selected=choices[index];self.text=self.read()
+            cyui.toolbar_separator()
+            _,self.paused=cyui.toggle_switch(tr('Pause log refresh')+'##pause',self.paused)
+            cyui.toolbar_separator()
+            if cyui.icon_button(cyui.icon.refresh if cyui.icons_available() else 'R',tr('Refresh log')):self.text=self.read()
+            imgui.same_line()
+            copying=bool(self.copy_thread and self.copy_thread.is_alive())
+            if cyui.icon_button(cyui.icon.copy if cyui.icons_available() else 'C',tr('Copy entire log')) and not copying:
+                selected=self.selected
+                def copy():self.copy_result=self.read(selected,full=True)
+                self.copy_thread=threading.Thread(target=copy,daemon=True);self.copy_thread.start()
+            imgui.same_line()
+            if cyui.icon_button(chr(0xED25) if cyui.icons_available() else 'D',tr('Open the logs folder')):
+                import os,subprocess
+                folder=str(self.root/'data/logs')
+                if os.name=='nt':os.startfile(folder)
+                else:subprocess.Popen(['xdg-open',folder],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        cyui.end_toolbar()
+        if self.copy_result is not None:
+            imgui.set_clipboard_text(self.copy_result);self.copy_result=None;cyui.notify(tr('Log copied'),'success')
+        cyui.space(6.0)
+        if not self.paused and not self.focus:self.text=self.read()
+        with cyui.scoped_font(cyui.mono_font(),0.92):
+            imgui.input_text_multiline('##standalone-log',self.text,imgui.ImVec2(-1,max(180,imgui.get_content_region_avail().y)),
+                                       flags=imgui.InputTextFlags_.read_only)
+        self.focus=imgui.is_item_active()
+        if self.test:
+            self.frames+=1
+            if self.frames==3:
+                text=self.read(full=True);old=imgui.get_clipboard_text();imgui.set_clipboard_text(text);assert imgui.get_clipboard_text()==text;imgui.set_clipboard_text(old)
+
 _journal=None
 def install(root):
     global _journal

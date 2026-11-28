@@ -5,10 +5,16 @@
   {"kind":"Engine","name":"FFmpeg","license":"LGPL-2.1-or-later / GPL depending on the selected build","url":"https://ffmpeg.org/legal.html"},
   {"kind":"Engine","name":"ComfyUI","license":"GPL-3.0","url":"https://github.com/Comfy-Org/ComfyUI"},
   {"kind":"Engine","name":"PyTorch","license":"BSD-3-Clause","url":"https://github.com/pytorch/pytorch"},
+  {"kind":"Library","name":"Spandrel","license":"MIT","url":"https://github.com/chaiNNer-org/spandrel"},
+  {"kind":"Model","name":"SwinIR Color JPEG","license":"See the publisher's license","url":"https://github.com/JingyunLiang/SwinIR/blob/main/LICENSE"},
+  {"kind":"Model","name":"Real-ESRGAN General 4×","license":"See the publisher's license","url":"https://github.com/xinntao/Real-ESRGAN/blob/master/LICENSE"},
   {"kind":"Engine","name":"NVIDIA RTX Video and DLSS","license":"NVIDIA Software License Agreements","url":"https://developer.nvidia.com/rtx-video-sdk"},
-  {"kind":"Engine","name":"CyVR Video Enhancer","license":"Apache-2.0","url":"https://github.com/MrMybal/CyVR_VideoEnhancer"},
-  {"kind":"Engine","name":"MiniMax H3 bridge","license":"See the linked installation","url":"https://github.com/MrMybal/CyTools_MiniMaxH3"},
-  {"kind":"Engine","name":"VideoToGaussian","license":"See the linked installation","url":"https://github.com/MrMybal/CyTools_VideoToGaussian"},
-  {"kind":"Engine","name":"VideoToStereo3D","license":"See the linked installation","url":"https://github.com/MrMybal/CyTools_VideoToStereo3D"},
-  {"kind":"Engine","name":"ComfyFlow","license":"See the linked installation","url":"https://github.com/MrMybal/CyTools_ComfyFlow"}
+  {"kind":"Library","name":"Native enhancement engine","license":"Apache-2.0 with third-party notices","url":"https://www.apache.org/licenses/LICENSE-2.0"},
+  {"kind":"Engine","name":"DLSS effects provider","license":"Publisher license and NVIDIA terms","url":"https://github.com/Merserk/dlss5-visual-enhancer"},
+  {"kind":"Model","name":"MiniMax H3","license":"MiniMax H3 Community License Agreement","url":"https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE"},
+  {"kind":"Model","name":"Video Depth Anything","license":"See the selected checkpoint's model card","url":"https://github.com/DepthAnything/Video-Depth-Anything"},
+  {"kind":"Library","name":"gsplat","license":"Apache-2.0","url":"https://github.com/nerfstudio-project/gsplat"},
+  {"kind":"Model","name":"SHARP","license":"Apple ML Research Model License","url":"https://github.com/apple/ml-sharp"},
+  {"kind":"Model","name":"C4G","license":"CC-BY-NC-4.0 for the model weights","url":"https://huggingface.co/mungyeom011/T4GS"},
+  {"kind":"Model","name":"4DAnyone","license":"See the provider's component license table","url":"https://github.com/ant-research/4DAnyone"}
 ]

@@ -1,0 +1,799 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "1.0",
+  "id": "cy.tool.comfyflow",
+  "name": "CyTools_ComfyFlow",
+  "displayName": "CyTools ComfyFlow",
+  "version": "0.1.0",
+  "description": "Import ComfyUI workflows, resolve their node packs and models, and run them as typed operations on an embedded or external ComfyUI server.",
+  "vendor": "Cyberalien",
+  "author": "Cyberalien",
+  "executable": "runtime/python/Scripts/python.exe app/tool.py",
+  "categories": [
+    "image",
+    "video",
+    "audio",
+    "utility"
+  ],
+  "tags": [
+    "comfyui",
+    "workflow",
+    "diffusion"
+  ],
+  "capabilities": [
+    "jobs",
+    "cancellation",
+    "progress",
+    "events"
+  ],
+  "backends": [
+    {
+      "id": "external",
+      "name": "External ComfyUI server",
+      "models": [],
+      "shareableModelInstance": false,
+      "threadSafe": false,
+      "concurrentInference": false,
+      "maxConcurrentInference": 1,
+      "source": "https://github.com/Comfy-Org/ComfyUI",
+      "license": "GPL-3.0 (ComfyUI)",
+      "licenseUrl": "https://github.com/Comfy-Org/ComfyUI/blob/master/LICENSE"
+    },
+    {
+      "id": "embedded",
+      "name": "Embedded ComfyUI engine (runtime/ComfyUI)",
+      "models": [],
+      "shareableModelInstance": true,
+      "threadSafe": false,
+      "concurrentInference": false,
+      "maxConcurrentInference": 1,
+      "source": "https://github.com/Comfy-Org/ComfyUI",
+      "license": "GPL-3.0 (ComfyUI)",
+      "licenseUrl": "https://github.com/Comfy-Org/ComfyUI/blob/master/LICENSE"
+    }
+  ],
+  "platforms": [
+    {
+      "os": "Windows",
+      "architecture": "x64",
+      "status": "Experimental",
+      "computeBackends": [
+        "CUDA",
+        "CPU"
+      ]
+    },
+    {
+      "os": "Linux",
+      "architecture": "x64",
+      "status": "Experimental",
+      "computeBackends": [
+        "CUDA",
+        "CPU"
+      ]
+    }
+  ],
+  "interfaces": [
+    "Native",
+    "CLI",
+    "JSONL",
+    "HTTP",
+    "MCP",
+    "ImGui"
+  ],
+  "runtimeRequirements": [],
+  "concurrency": {
+    "policy": "Sequential",
+    "maxWorkers": 1
+  },
+  "operations": [
+    {
+      "id": "import_workflow",
+      "name": "Import workflow",
+      "description": "Import a ComfyUI workflow (graph saved by the editor, API prompt, or a .cyflow bundle). Analyses node packs, model files and exposable inputs; optionally installs missing node packs and downloads missing models.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "x-cy-kind": "File",
+            "description": "Workflow JSON, or .cyflow folder / .cyflow.zip bundle"
+          },
+          "name": {
+            "type": "string",
+            "default": "",
+            "description": "Display name; defaults to the file name"
+          },
+          "install_node_packs": {
+            "type": "boolean",
+            "default": false,
+            "x-cy-kind": "Boolean",
+            "description": "Install missing node packs into the configured ComfyUI"
+          },
+          "accept_third_party_code": {
+            "type": "boolean",
+            "default": false,
+            "x-cy-kind": "Boolean",
+            "description": "Required to install node packs unless autoInstallNodePacks is enabled in the settings"
+          },
+          "download_models": {
+            "type": "boolean",
+            "default": false,
+            "x-cy-kind": "Boolean",
+            "description": "Download missing models with a known URL into the models folder"
+          },
+          "refresh_catalogs": {
+            "type": "boolean",
+            "default": false,
+            "x-cy-kind": "Boolean",
+            "x-cy-ui": {
+              "advanced": true
+            }
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "estimatedDurationSeconds": 60
+    },
+    {
+      "id": "extract_workflow",
+      "name": "Extract workflow from media",
+      "description": "Read the ComfyUI workflow and/or API prompt embedded in an image (PNG text chunks, WebP/JPEG EXIF) or a video (VHS metadata comment). Writes them as JSON files and optionally imports the workflow.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "x-cy-kind": "File",
+            "description": "Image or video produced by ComfyUI"
+          },
+          "import": {
+            "type": "boolean",
+            "default": true,
+            "x-cy-kind": "Boolean",
+            "description": "Import the extracted workflow (editor graph preferred, else API prompt)"
+          },
+          "name": {
+            "type": "string",
+            "default": "",
+            "description": "Display name; defaults to the media file name"
+          },
+          "destination": {
+            "type": "string",
+            "default": "",
+            "x-cy-kind": "Directory",
+            "description": "Also copy the extracted JSON files there"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "estimatedDurationSeconds": 30
+    },
+    {
+      "id": "list_workflows",
+      "name": "List workflows",
+      "description": "List imported workflows with their dependency summary.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": false,
+      "supportsProgress": false
+    },
+    {
+      "id": "inspect_workflow",
+      "name": "Inspect workflow",
+      "description": "Full analysis of an imported workflow: node packs, models, inputs, outputs and current installation status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workflowId": {
+            "type": "string",
+            "description": "Imported workflow id (see list_workflows)"
+          },
+          "refresh_catalogs": {
+            "type": "boolean",
+            "default": false,
+            "x-cy-kind": "Boolean",
+            "x-cy-ui": {
+              "advanced": true
+            }
+          }
+        },
+        "required": [
+          "workflowId"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": false
+    },
+    {
+      "id": "remove_workflow",
+      "name": "Remove workflow",
+      "description": "Move an imported workflow to data/workflows/.trash (never deleted).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workflowId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "workflowId"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": false,
+      "supportsProgress": false
+    },
+    {
+      "id": "run_workflow",
+      "name": "Run workflow",
+      "description": "Execute an imported workflow on the configured ComfyUI server. Inputs are keyed as in inspect_workflow (n<node>_<input>); file inputs accept absolute local paths.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workflowId": {
+            "type": "string"
+          },
+          "inputs": {
+            "type": "object",
+            "additionalProperties": true,
+            "default": {},
+            "x-cy-kind": "Object",
+            "description": "Values for exposed inputs (see inspect_workflow.inputs)"
+          },
+          "randomize_seeds": {
+            "type": "boolean",
+            "default": false,
+            "x-cy-kind": "Boolean",
+            "description": "Draw new random seeds for every seed input not explicitly set"
+          },
+          "bypass_nodes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [],
+            "x-cy-kind": "Array",
+            "x-cy-ui": {
+              "advanced": true
+            },
+            "description": "Node ids to bypass at run time (like Ctrl+B in ComfyUI), e.g. TorchCompile or SageAttention patch nodes whose dependencies are absent on this server"
+          },
+          "timeout_seconds": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 86400,
+            "default": 7200,
+            "x-cy-ui": {
+              "advanced": true
+            }
+          }
+        },
+        "required": [
+          "workflowId"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "resourceRequirements": {
+        "ramBytes": 1073741824
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "estimatedDurationSeconds": 300
+    },
+    {
+      "id": "install_node_packs",
+      "name": "Install node packs",
+      "description": "Install custom node packs (registry version or git commit) into the ComfyUI custom_nodes folder and their pip requirements into the engine environment. Third-party code: requires accept_third_party_code or the autoInstallNodePacks setting.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workflowId": {
+            "type": "string",
+            "default": "",
+            "description": "Install every missing pack of this workflow"
+          },
+          "packs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "source": {
+                  "enum": [
+                    "cnr",
+                    "git"
+                  ]
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": true
+            },
+            "default": [],
+            "x-cy-kind": "Array",
+            "description": "Explicit packs instead of a workflow"
+          },
+          "accept_third_party_code": {
+            "type": "boolean",
+            "default": false,
+            "x-cy-kind": "Boolean"
+          },
+          "restart_server": {
+            "type": "boolean",
+            "default": true,
+            "x-cy-kind": "Boolean",
+            "description": "Restart the embedded server so new nodes load"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "estimatedDurationSeconds": 300
+    },
+    {
+      "id": "install_models",
+      "name": "Install models",
+      "description": "Download missing model files (https, resumable, verified when a SHA256 is known) into the models folder or a chosen destination.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workflowId": {
+            "type": "string",
+            "default": ""
+          },
+          "models": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string"
+                },
+                "sizeBytes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "additionalProperties": true
+            },
+            "default": [],
+            "x-cy-kind": "Array"
+          },
+          "destination": {
+            "type": "string",
+            "default": "",
+            "x-cy-kind": "Directory",
+            "description": "Root models folder; empty = the configured models folder"
+          },
+          "urls": {
+            "type": "object",
+            "additionalProperties": true,
+            "default": {},
+            "x-cy-kind": "Object",
+            "description": "Manual URL per model name for files without a known source"
+          },
+          "categories": {
+            "type": "object",
+            "additionalProperties": true,
+            "default": {},
+            "x-cy-kind": "Object",
+            "description": "Manual folder (category) per model name"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912,
+        "diskBytes": 10737418240
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "estimatedDurationSeconds": 1800
+    },
+    {
+      "id": "export_bundle",
+      "name": "Export bundle",
+      "description": "Export a workflow with everything needed to reproduce it elsewhere: graph, API prompt, node pack pins (version/commit/url), model list with SHA256 and URLs, engine revision. Optionally copies the model files.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workflowId": {
+            "type": "string"
+          },
+          "destination": {
+            "type": "string",
+            "default": "",
+            "x-cy-kind": "Directory"
+          },
+          "include_models": {
+            "type": "boolean",
+            "default": false,
+            "x-cy-kind": "Boolean"
+          },
+          "zip": {
+            "type": "boolean",
+            "default": false,
+            "x-cy-kind": "Boolean"
+          }
+        },
+        "required": [
+          "workflowId"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "estimatedDurationSeconds": 120
+    },
+    {
+      "id": "server_status",
+      "name": "Server status",
+      "description": "State of the configured ComfyUI backend: reachability, version, embedded engine installation, installed node packs and model folders.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "probe": {
+            "type": "boolean",
+            "default": true,
+            "x-cy-kind": "Boolean"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": false,
+      "supportsProgress": false
+    },
+    {
+      "id": "install_engine",
+      "name": "Install embedded engine",
+      "description": "Clone ComfyUI into runtime/ComfyUI at a release tag and build its private Python environment (PyTorch from the configured index). Several GB; resumable by re-running.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string",
+            "default": "",
+            "description": "Git tag/branch/commit; empty = latest GitHub release"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912,
+        "diskBytes": 12884901888
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "estimatedDurationSeconds": 1800
+    },
+    {
+      "id": "rollback_engine",
+      "name": "Rollback embedded engine",
+      "description": "Check out the previously installed engine revision recorded in runtime/engine.json.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "estimatedDurationSeconds": 60
+    },
+    {
+      "id": "verify_models",
+      "name": "Verify downloaded models",
+      "description": "Re-verify size/SHA256 of every model downloaded by this Tool against its installation receipt.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "estimatedDurationSeconds": 300
+    },
+    {
+      "id": "start_server",
+      "name": "Start embedded server",
+      "description": "Start (or restart) the embedded ComfyUI server.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "restart": {
+            "type": "boolean",
+            "default": false,
+            "x-cy-kind": "Boolean"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "estimatedDurationSeconds": 120
+    },
+    {
+      "id": "stop_server",
+      "name": "Stop embedded server",
+      "description": "Stop the embedded ComfyUI server and free its GPU memory.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": false,
+      "supportsProgress": false
+    },
+    {
+      "id": "refresh_catalogs",
+      "name": "Refresh catalogues",
+      "description": "Download the node pack and model catalogues used to resolve dependencies.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": false,
+      "estimatedDurationSeconds": 60
+    },
+    {
+      "id": "get_settings",
+      "name": "Get settings",
+      "description": "Current Tool settings (no secrets).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": false,
+      "supportsProgress": false
+    },
+    {
+      "id": "update_settings",
+      "name": "Update settings",
+      "description": "Merge settings: backend (external|embedded), externalUrl, sharedModelDirs, modelsDir, autoInstallNodePacks, autoInstallModels, runInstallScripts, embedded.*",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "settings": {
+            "type": "object",
+            "additionalProperties": true,
+            "x-cy-kind": "Object"
+          }
+        },
+        "required": [
+          "settings"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": false,
+      "supportsProgress": false
+    }
+  ],
+  "idleUnloadPolicy": "Custom",
+  "standaloneExecutable": "CyTools_ComfyFlow.exe",
+  "license": "Not declared",
+  "repository": "",
+  "extensions": {
+    "cyflow": {
+      "dynamicOperations": "wf_<workflowId> operations are generated from data/workflows at runtime start; restart after importing to expose them to MCP. run_workflow works without restart."
+    }
+  }
+}

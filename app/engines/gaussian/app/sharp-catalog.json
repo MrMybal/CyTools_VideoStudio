@@ -1,0 +1,11 @@
+{
+  "source_revision": "aed6527499ef91cba3b54c18d49a870f25947190",
+  "model": {
+    "url": "https://ml-site.cdn-apple.com/models/sharp/sharp_2572gikvuh.pt",
+    "size": 2809738232,
+    "sha256": "94211a75198c47f61fca7d739ba08a215418d8d398d48fddf023baccc24f073d",
+    "hash_provenance": "computed from official download used for validation",
+    "license": "Apple ML Research Model License"
+  },
+  "requirements": "requirements-sharp-lock.txt"
+}

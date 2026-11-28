@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 2,
+  "legacyPaths": {
+    "README.md": "overview",
+    "README.fr.md": "overview",
+    "LISEZ-MOI.md": "guide-lisez-moi",
+    "app/README.md": "operations",
+    "app/Docs/EnginePeer.md": "installation",
+    "app/Docs/EnginePeer.fr.md": "installation"
+  },
+  "aliases": {
+    "home": "overview",
+    "help": "overview",
+    "readme": "overview",
+    "user-guide": "guide-lisez-moi",
+    "api": "operations"
+  },
+  "pages": {
+    "guide-lisez-moi": {
+      "headings": [
+        "video",
+        "workflows",
+        "restoration",
+        "colab"
+      ],
+      "locale": "fr"
+    },
+    "installation": {
+      "headings": [
+        "start",
+        "cyinstaller-releases",
+        "models"
+      ],
+      "locale": "fr"
+    },
+    "operations": {
+      "headings": [
+        "mcp",
+        "cli"
+      ],
+      "locale": "fr"
+    },
+    "overview": {
+      "headings": [
+        "getting-started",
+        "topics"
+      ],
+      "locale": "fr"
+    },
+    "troubleshooting": {
+      "headings": [
+        "first-check",
+        "jobs"
+      ],
+      "locale": "fr"
+    }
+  },
+  "modules": [
+    "image"
+  ]
+}

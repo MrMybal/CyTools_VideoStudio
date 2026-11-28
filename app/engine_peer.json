@@ -1,0 +1,17 @@
+{
+  "transcode_video": {
+    "files": [
+      "source"
+    ]
+  },
+  "restore_video_gpu": {
+    "files": [
+      "source"
+    ],
+    "modelReferences": [
+      "artifact_model",
+      "upscale_model",
+      "detail_model"
+    ]
+  }
+}

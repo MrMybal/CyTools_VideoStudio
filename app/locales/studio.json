@@ -1,144 +1,4370 @@
 {
-  "Video": {"en":"Video","fr":"Vidéo"},
-  "Generation": {"en":"Generation","fr":"Génération"},
-  "Motion": {"en":"Motion","fr":"Animation"},
-  "Stereo": {"en":"Stereo","fr":"Stéréo"},
-  "Enhance": {"en":"Enhance","fr":"Amélioration"},
-  "Gaussian": {"en":"Gaussian","fr":"Gaussiennes"},
-  "Components": {"en":"Components","fr":"Composants"},
-  "Local MCP and SDK": {"en":"Local MCP and SDK","fr":"MCP et SDK locaux"},
-  "MCP address": {"en":"MCP address","fr":"Adresse MCP"},
-  "Copy MCP address": {"en":"Copy MCP address","fr":"Copier l’adresse MCP"},
-  "Stop local server": {"en":"Stop local server","fr":"Arrêter le serveur local"},
-  "Start local MCP server": {"en":"Start local MCP server","fr":"Démarrer le serveur MCP local"},
-  "Loopback port": {"en":"Loopback port","fr":"Port local"},
-  "Access profile": {"en":"Access profile","fr":"Profil d’accès"},
-  "free": {"en":"Free","fr":"Libre"},
-  "local_controlled": {"en":"Local controlled","fr":"Local contrôlé"},
-  "token_only": {"en":"Token only","fr":"Jeton seul"},
-  "protected_access": {"en":"Protected","fr":"Protégé"},
-  "Browse": {"en":"Browse","fr":"Parcourir"},
-  "Select media or workflow": {"en":"Select media or workflow","fr":"Choisir un média ou un workflow"},
-  "Backend": {"en":"Backend","fr":"Moteur"},
-  "Default": {"en":"Default","fr":"Par défaut"},
-  "Advanced settings": {"en":"Advanced settings","fr":"Réglages avancés"},
-  "Queue job": {"en":"Queue job","fr":"Ajouter à la file"},
-  "Job queue": {"en":"Job queue","fr":"File de tâches"},
-  "Queue an operation to see its progress here.": {"en":"Queue an operation to see its progress here.","fr":"Ajoutez une opération pour suivre sa progression ici."},
-  "Job": {"en":"Job","fr":"Tâche"},
-  "Cancel job": {"en":"Cancel job","fr":"Annuler la tâche"},
-  "Actual video": {"en":"Actual video","fr":"Résolution réelle"},
-  "Open video": {"en":"Open video","fr":"Ouvrir la vidéo"},
-  "Open Gaussian Player": {"en":"Open Gaussian Player","fr":"Ouvrir le lecteur de gaussiennes"},
-  "Open job folder": {"en":"Open job folder","fr":"Ouvrir le dossier de la tâche"},
-  "Output details": {"en":"Output details","fr":"Détails du résultat"},
-  "Frame comparison": {"en":"Frame comparison","fr":"Comparaison des images"},
-  "Time (seconds)": {"en":"Time (seconds)","fr":"Temps (secondes)"},
-  "Decode frames": {"en":"Decode frames","fr":"Afficher les images"},
-  "Source frame": {"en":"Source frame","fr":"Image source"},
-  "Result frame": {"en":"Result frame","fr":"Image du résultat"},
-  "Points": {"en":"Points","fr":"Points"},
-  "ComfyUI connection": {"en":"ComfyUI connection","fr":"Connexion ComfyUI"},
-  "Mode": {"en":"Mode","fr":"Mode"},
-  "installed": {"en":"installed","fr":"Installation existante"},
-  "network": {"en":"network","fr":"Serveur réseau"},
-  "managed": {"en":"managed","fr":"Instance privée"},
-  "ComfyUI checkout": {"en":"ComfyUI checkout","fr":"Dossier source de ComfyUI"},
-  "Private Python executable": {"en":"Private Python executable","fr":"Exécutable Python privé"},
-  "Compute device": {"en":"Compute device","fr":"Périphérique de calcul"},
-  "VRAM policy": {"en":"VRAM policy","fr":"Politique de VRAM"},
-  "Load installed custom nodes": {"en":"Load installed custom nodes","fr":"Charger les nœuds personnalisés installés"},
-  "GPU index": {"en":"GPU index","fr":"Index du GPU"},
-  "RAM budget (GiB)": {"en":"RAM budget (GiB)","fr":"Budget RAM (Gio)"},
-  "VRAM budget (GiB)": {"en":"VRAM budget (GiB)","fr":"Budget VRAM (Gio)"},
-  "Server address": {"en":"Server address","fr":"Adresse du serveur"},
-  "Save connection": {"en":"Save connection","fr":"Enregistrer la connexion"},
-  "Open ComfyUI editor": {"en":"Open ComfyUI editor","fr":"Ouvrir l’éditeur ComfyUI"},
-  "Install private ComfyUI": {"en":"Install private ComfyUI","fr":"Installer un ComfyUI privé"},
-  "Release tag": {"en":"Release tag","fr":"Version à installer"},
-  "PyTorch build": {"en":"PyTorch build","fr":"Version de PyTorch"},
-  "I accept the engine and dependency licenses": {"en":"I accept the engine and dependency licenses","fr":"J’accepte les licences du moteur et de ses dépendances"},
-  "Official ComfyUI releases": {"en":"Official ComfyUI releases","fr":"Versions officielles de ComfyUI"},
-  "Download and install ComfyUI": {"en":"Download and install ComfyUI","fr":"Télécharger et installer ComfyUI"},
-  "Model locations": {"en":"Model locations","fr":"Emplacements des modèles"},
-  "Managed ComfyUI searches these locations when it starts. External servers use their own model libraries.": {"en":"Managed ComfyUI searches these locations when it starts. External servers use their own model libraries.","fr":"L’instance privée de ComfyUI consulte ces emplacements au démarrage. Les serveurs externes utilisent leurs propres bibliothèques."},
-  "Model category": {"en":"Model category","fr":"Catégorie du modèle"},
-  "Existing model or folder": {"en":"Existing model or folder","fr":"Modèle ou dossier existant"},
-  "Select folder": {"en":"Select folder","fr":"Choisir un dossier"},
-  "Register location": {"en":"Register location","fr":"Enregistrer l’emplacement"},
-  "Unlink": {"en":"Unlink","fr":"Dissocier"},
-  "Download model": {"en":"Download model","fr":"Télécharger un modèle"},
-  "Direct HTTPS URL": {"en":"Direct HTTPS URL","fr":"URL HTTPS directe"},
-  "Model filename": {"en":"Model filename","fr":"Nom du fichier modèle"},
-  "SHA-256 (optional)": {"en":"SHA-256 (optional)","fr":"SHA-256 (facultatif)"},
-  "Download folder (optional)": {"en":"Download folder (optional)","fr":"Dossier de téléchargement (facultatif)"},
-  "I accept the model license": {"en":"I accept the model license","fr":"J’accepte la licence du modèle"},
-  "Download and register": {"en":"Download and register","fr":"Télécharger et référencer"},
-  "Wan video workflows": {"en":"Wan video workflows","fr":"Workflows vidéo Wan"},
-  "LTX video workflows": {"en":"LTX video workflows","fr":"Workflows vidéo LTX"},
-  "Video engines": {"en":"Video engines","fr":"Moteurs vidéo"},
-  "GitHub and installer": {"en":"GitHub and installer","fr":"GitHub et installation"},
-  "Linked": {"en":"Linked","fr":"Associé"},
-  "Installation required": {"en":"Installation required","fr":"Installation requise"},
-  "Engine root": {"en":"Engine root","fr":"Dossier du moteur"},
-  "FFmpeg binaries folder": {"en":"FFmpeg binaries folder","fr":"Dossier des exécutables FFmpeg"},
-  "Official FFmpeg downloads": {"en":"Official FFmpeg downloads","fr":"Téléchargements officiels de FFmpeg"},
-  "Save engine locations": {"en":"Save engine locations","fr":"Enregistrer les emplacements"},
-  "Application updates": {"en":"Application updates","fr":"Mises à jour de l’application"},
-  "GitHub release ZIP URL": {"en":"GitHub release ZIP URL","fr":"URL du ZIP de la version GitHub"},
-  "Published SHA-256": {"en":"Published SHA-256","fr":"SHA-256 publié"},
-  "Download and verify update": {"en":"Download and verify update","fr":"Télécharger et vérifier la mise à jour"},
-  "Apply update and close": {"en":"Apply update and close","fr":"Appliquer et fermer"},
-  "Restore previous version and close": {"en":"Restore previous version and close","fr":"Restaurer la version précédente et fermer"},
-  "Wait for running jobs to finish before switching versions.": {"en":"Wait for running jobs to finish before switching versions.","fr":"Attendez la fin des tâches avant de changer de version."},
-  "Update staged": {"en":"Update staged","fr":"Mise à jour prête"},
-  "Model location saved": {"en":"Model location saved","fr":"Emplacement enregistré"},
-  "ComfyUI installation ready": {"en":"ComfyUI installation ready","fr":"ComfyUI est installé"},
-  "Settings saved": {"en":"Settings saved","fr":"Réglages enregistrés"},
-  "Cancel transfer": {"en":"Cancel transfer","fr":"Annuler le transfert"},
-  "Studio diagnostics": {"en":"Studio diagnostics","fr":"Diagnostic du studio"},
-  "Inspect video": {"en":"Inspect video","fr":"Inspecter la vidéo"},
-  "Preview frame": {"en":"Preview frame","fr":"Afficher une image"},
-  "Resize, trim and encode": {"en":"Resize, trim and encode","fr":"Redimensionner, couper et encoder"},
-  "Animate a still image": {"en":"Animate a still image","fr":"Animer une image fixe"},
-  "ComfyUI nodes and models": {"en":"ComfyUI nodes and models","fr":"Nœuds et modèles ComfyUI"},
-  "Run ComfyUI API workflow": {"en":"Run ComfyUI API workflow","fr":"Exécuter un workflow ComfyUI (API)"},
-  "RTX Video / DLSS (CyVR)": {"en":"RTX Video / DLSS (CyVR)","fr":"RTX Video / DLSS (CyVR)"},
-  "Read video and stream metadata without decoding the entire file.": {"en":"Read video and stream metadata without decoding the entire file.","fr":"Lit les métadonnées vidéo et des pistes sans décoder le fichier entier."},
-  "Decode a bounded-resolution preview at the requested timestamp.": {"en":"Decode a bounded-resolution preview at the requested timestamp.","fr":"Décode un aperçu à résolution limitée au temps demandé."},
-  "Resize, trim or transcode mono or packed stereo video with bounded FFmpeg workers.": {"en":"Resize, trim or transcode mono or packed stereo video with bounded FFmpeg workers.","fr":"Redimensionne, découpe ou transcode une vidéo mono ou stéréo en limitant les ressources de FFmpeg."},
-  "Create a keyframed camera move with pan, zoom and easing.": {"en":"Create a keyframed camera move with pan, zoom and easing.","fr":"Anime la caméra avec une position, un zoom et une interpolation."},
-  "Run a ComfyUI API workflow and collect the generated video, audio, images and text.": {"en":"Run a ComfyUI API workflow and collect the generated video, audio, images and text.","fr":"Exécute un workflow ComfyUI au format API et récupère les vidéos, sons, images et textes générés."},
-  "Width": {"en":"Width","fr":"Largeur"},
-  "Height": {"en":"Height","fr":"Hauteur"},
-  "Start": {"en":"Start","fr":"Début"},
-  "End": {"en":"End","fr":"Fin"},
-  "Fit": {"en":"Fit","fr":"Ajustement"},
-  "Filter": {"en":"Filter","fr":"Filtre"},
-  "Layout": {"en":"Layout","fr":"Disposition"},
-  "Swap eyes": {"en":"Swap eyes","fr":"Permuter les yeux"},
-  "Quality": {"en":"Quality","fr":"Qualité"},
-  "Speed": {"en":"Speed","fr":"Vitesse"},
-  "Source": {"en":"Source","fr":"Source"},
-  "Image": {"en":"Image","fr":"Image"},
-  "Seconds": {"en":"Seconds","fr":"Secondes"},
-  "Threads": {"en":"Threads","fr":"Threads"},
-  "Fps": {"en":"Fps","fr":"Images/s"},
-  "Easing": {"en":"Easing","fr":"Interpolation"},
-  "To zoom": {"en":"To zoom","fr":"Zoom final"},
-  "From zoom": {"en":"From zoom","fr":"Zoom initial"},
-  "From x": {"en":"From x","fr":"X initial"},
-  "From y": {"en":"From y","fr":"Y initial"},
-  "To x": {"en":"To x","fr":"X final"},
-  "To y": {"en":"To y","fr":"Y final"},
-  "Workflow": {"en":"Workflow","fr":"Workflow"},
-  "Completed": {"en":"Completed","fr":"Terminée"},
-  "Failed": {"en":"Failed","fr":"Échec"},
-  "Cancelled": {"en":"Cancelled","fr":"Annulée"},
-  "Running": {"en":"Running","fr":"En cours"},
-  "Cancelling": {"en":"Cancelling","fr":"Annulation en cours"},
-  "Queued": {"en":"Queued","fr":"En attente"},
-  "Planned video": {"en":"Planned video","fr":"Résolution prévue"},
-  "Waiting for ComfyUI": {"en":"Waiting for ComfyUI","fr":"ComfyUI en cours"},
-  "Collecting workflow outputs": {"en":"Collecting workflow outputs","fr":"Récupération des résultats"}
+  "Video": {
+    "en": "Video",
+    "fr": "Vidéo"
+  },
+  "Generation": {
+    "en": "Generation",
+    "fr": "Génération"
+  },
+  "Motion": {
+    "en": "Motion",
+    "fr": "Animation"
+  },
+  "Stereo": {
+    "en": "Stereo",
+    "fr": "Stéréo"
+  },
+  "Enhance": {
+    "en": "Enhance",
+    "fr": "Amélioration"
+  },
+  "GPU restoration": {
+    "en": "GPU restoration",
+    "fr": "Restauration GPU"
+  },
+  "Restore and upscale video": {
+    "en": "Restore and upscale video",
+    "fr": "Restaurer et agrandir une vidéo"
+  },
+  "Inspect restoration devices": {
+    "en": "Inspect restoration devices",
+    "fr": "Détecter les processeurs de restauration"
+  },
+  "Reduce compression artifacts, upscale and enhance SDR frames with selectable models and adaptive PyTorch compute.": {
+    "en": "Reduce compression artifacts, upscale and enhance SDR frames with selectable models and adaptive PyTorch compute.",
+    "fr": "Corrige les artefacts de compression, agrandit et affine la vidéo SDR avec des modèles au choix et un calcul PyTorch adaptatif."
+  },
+  "List available CPU and GPU backends and their current device memory.": {
+    "en": "List available CPU and GPU backends and their current device memory.",
+    "fr": "Liste les processeurs CPU et GPU disponibles et leur mémoire actuelle."
+  },
+  "Restoration Python executable": {
+    "en": "Restoration Python executable",
+    "fr": "Python du moteur de restauration"
+  },
+  "Save restoration environment": {
+    "en": "Save restoration environment",
+    "fr": "Enregistrer le moteur de restauration"
+  },
+  "Install GPU restoration engine": {
+    "en": "Install GPU restoration engine",
+    "fr": "Installer le moteur de restauration GPU"
+  },
+  "GPU restoration environment ready": {
+    "en": "GPU restoration environment ready",
+    "fr": "Moteur de restauration GPU prêt"
+  },
+  "Restoration checkpoints": {
+    "en": "Restoration checkpoints",
+    "fr": "Poids de restauration"
+  },
+  "Checkpoint": {
+    "en": "Checkpoint",
+    "fr": "Poids du modèle"
+  },
+  "Registered model": {
+    "en": "Registered model",
+    "fr": "Modèle référencé"
+  },
+  "Choose model": {
+    "en": "Choose model",
+    "fr": "Choisir le modèle"
+  },
+  "Open Google Colab": {
+    "en": "Open Google Colab",
+    "fr": "Ouvrir Google Colab"
+  },
+  "Artifact model": {
+    "en": "Artifact model",
+    "fr": "Modèle anti-artefacts"
+  },
+  "Upscale model": {
+    "en": "Upscale model",
+    "fr": "Modèle d’agrandissement"
+  },
+  "Detail model": {
+    "en": "Detail model",
+    "fr": "Modèle de finition"
+  },
+  "Detail strength": {
+    "en": "Detail strength",
+    "fr": "Intensité des détails"
+  },
+  "Scale": {
+    "en": "Scale",
+    "fr": "Facteur d’agrandissement"
+  },
+  "Precision": {
+    "en": "Precision",
+    "fr": "Précision"
+  },
+  "Start seconds": {
+    "en": "Start seconds",
+    "fr": "Début en secondes"
+  },
+  "Encoder": {
+    "en": "Encoder",
+    "fr": "Encodeur"
+  },
+  "Device": {
+    "en": "Device",
+    "fr": "Périphérique"
+  },
+  "Gpu index": {
+    "en": "GPU index",
+    "fr": "Index du GPU"
+  },
+  "Vram fraction": {
+    "en": "VRAM fraction",
+    "fr": "Fraction de VRAM"
+  },
+  "Peak VRAM": {
+    "en": "Peak VRAM",
+    "fr": "Pic de VRAM"
+  },
+  "Batch size": {
+    "en": "Batch size",
+    "fr": "Taille du lot"
+  },
+  "Tile size": {
+    "en": "Tile size",
+    "fr": "Taille des tuiles"
+  },
+  "Tile overlap": {
+    "en": "Tile overlap",
+    "fr": "Recouvrement des tuiles"
+  },
+  "Frame limit": {
+    "en": "Frame limit",
+    "fr": "Limite d’images"
+  },
+  "Copy audio": {
+    "en": "Copy audio",
+    "fr": "Conserver l’audio"
+  },
+  "Gaussian": {
+    "en": "Gaussian",
+    "fr": "Gaussiennes"
+  },
+  "Components": {
+    "en": "Components",
+    "fr": "Composants"
+  },
+  "Local MCP and SDK": {
+    "en": "Local MCP and SDK",
+    "fr": "MCP et SDK locaux"
+  },
+  "MCP address": {
+    "en": "MCP address",
+    "fr": "Adresse MCP"
+  },
+  "Copy MCP address": {
+    "en": "Copy MCP address",
+    "fr": "Copier l’adresse MCP"
+  },
+  "Stop local server": {
+    "en": "Stop local server",
+    "fr": "Arrêter le serveur local"
+  },
+  "Start local MCP server": {
+    "en": "Start local MCP server",
+    "fr": "Démarrer le serveur MCP local"
+  },
+  "Loopback port": {
+    "en": "Loopback port",
+    "fr": "Port local"
+  },
+  "Access profile": {
+    "en": "Access profile",
+    "fr": "Profil d’accès"
+  },
+  "free": {
+    "en": "Free",
+    "fr": "Libre"
+  },
+  "local_controlled": {
+    "en": "Local controlled",
+    "fr": "Local contrôlé"
+  },
+  "token_only": {
+    "en": "Token only",
+    "fr": "Jeton seul"
+  },
+  "protected_access": {
+    "en": "Protected",
+    "fr": "Protégé"
+  },
+  "Browse": {
+    "en": "Browse",
+    "fr": "Parcourir"
+  },
+  "Select media or workflow": {
+    "en": "Select media or workflow",
+    "fr": "Choisir un média ou un workflow"
+  },
+  "Backend": {
+    "en": "Backend",
+    "fr": "Moteur"
+  },
+  "Default": {
+    "en": "Default",
+    "fr": "Par défaut"
+  },
+  "Advanced settings": {
+    "en": "Advanced settings",
+    "fr": "Réglages avancés"
+  },
+  "Queue job": {
+    "en": "Queue job",
+    "fr": "Ajouter à la file"
+  },
+  "Job queue": {
+    "en": "Job queue",
+    "fr": "File de tâches"
+  },
+  "Queue an operation to see its progress here.": {
+    "en": "Queue an operation to see its progress here.",
+    "fr": "Ajoutez une opération pour suivre sa progression ici."
+  },
+  "Job": {
+    "en": "Job",
+    "fr": "Tâche"
+  },
+  "Cancel job": {
+    "en": "Cancel job",
+    "fr": "Annuler la tâche"
+  },
+  "Actual video": {
+    "en": "Actual video",
+    "fr": "Résolution réelle"
+  },
+  "Open video": {
+    "en": "Open video",
+    "fr": "Ouvrir la vidéo"
+  },
+  "Open Gaussian Player": {
+    "en": "Open Gaussian Player",
+    "fr": "Ouvrir le lecteur de gaussiennes"
+  },
+  "Open job folder": {
+    "en": "Open job folder",
+    "fr": "Ouvrir le dossier de la tâche"
+  },
+  "Output details": {
+    "en": "Output details",
+    "fr": "Détails du résultat"
+  },
+  "Frame comparison": {
+    "en": "Frame comparison",
+    "fr": "Comparaison des images"
+  },
+  "Time (seconds)": {
+    "en": "Time (seconds)",
+    "fr": "Temps (secondes)"
+  },
+  "Decode frames": {
+    "en": "Decode frames",
+    "fr": "Afficher les images"
+  },
+  "Source frame": {
+    "en": "Source frame",
+    "fr": "Image source"
+  },
+  "Result frame": {
+    "en": "Result frame",
+    "fr": "Image du résultat"
+  },
+  "Points": {
+    "en": "Points",
+    "fr": "Points"
+  },
+  "ComfyUI connection": {
+    "en": "ComfyUI connection",
+    "fr": "Connexion ComfyUI"
+  },
+  "Mode": {
+    "en": "Mode",
+    "fr": "Mode"
+  },
+  "installed": {
+    "en": "installed",
+    "fr": "Installation existante"
+  },
+  "network": {
+    "en": "network",
+    "fr": "Serveur réseau"
+  },
+  "managed": {
+    "en": "managed",
+    "fr": "Instance privée"
+  },
+  "ComfyUI checkout": {
+    "en": "ComfyUI checkout",
+    "fr": "Dossier source de ComfyUI"
+  },
+  "Private Python executable": {
+    "en": "Private Python executable",
+    "fr": "Exécutable Python privé"
+  },
+  "Compute device": {
+    "en": "Compute device",
+    "fr": "Périphérique de calcul"
+  },
+  "VRAM policy": {
+    "en": "VRAM policy",
+    "fr": "Politique de VRAM"
+  },
+  "Load installed custom nodes": {
+    "en": "Load installed custom nodes",
+    "fr": "Charger les nœuds personnalisés installés"
+  },
+  "GPU index": {
+    "en": "GPU index",
+    "fr": "Index du GPU"
+  },
+  "RAM budget (GiB)": {
+    "en": "RAM budget (GiB)",
+    "fr": "Budget RAM (Gio)"
+  },
+  "VRAM budget (GiB)": {
+    "en": "VRAM budget (GiB)",
+    "fr": "Budget VRAM (Gio)"
+  },
+  "Server address": {
+    "en": "Server address",
+    "fr": "Adresse du serveur"
+  },
+  "Save connection": {
+    "en": "Save connection",
+    "fr": "Enregistrer la connexion"
+  },
+  "Open ComfyUI editor": {
+    "en": "Open ComfyUI editor",
+    "fr": "Ouvrir l’éditeur ComfyUI"
+  },
+  "Install private ComfyUI": {
+    "en": "Install private ComfyUI",
+    "fr": "Installer un ComfyUI privé"
+  },
+  "Release tag": {
+    "en": "Release tag",
+    "fr": "Version à installer"
+  },
+  "PyTorch build": {
+    "en": "PyTorch build",
+    "fr": "Version de PyTorch"
+  },
+  "I accept the engine and dependency licenses": {
+    "en": "I accept the engine and dependency licenses",
+    "fr": "J’accepte les licences du moteur et de ses dépendances"
+  },
+  "Official ComfyUI releases": {
+    "en": "Official ComfyUI releases",
+    "fr": "Versions officielles de ComfyUI"
+  },
+  "Download and install ComfyUI": {
+    "en": "Download and install ComfyUI",
+    "fr": "Télécharger et installer ComfyUI"
+  },
+  "Model locations": {
+    "en": "Model locations",
+    "fr": "Emplacements des modèles"
+  },
+  "Managed ComfyUI searches these locations when it starts. External servers use their own model libraries.": {
+    "en": "Managed ComfyUI searches these locations when it starts. External servers use their own model libraries.",
+    "fr": "L’instance privée de ComfyUI consulte ces emplacements au démarrage. Les serveurs externes utilisent leurs propres bibliothèques."
+  },
+  "Model category": {
+    "en": "Model category",
+    "fr": "Catégorie du modèle"
+  },
+  "Existing model or folder": {
+    "en": "Existing model or folder",
+    "fr": "Modèle ou dossier existant"
+  },
+  "Select folder": {
+    "en": "Select folder",
+    "fr": "Choisir un dossier"
+  },
+  "Register location": {
+    "en": "Register location",
+    "fr": "Enregistrer l’emplacement"
+  },
+  "Unlink": {
+    "en": "Unlink",
+    "fr": "Dissocier"
+  },
+  "Download model": {
+    "en": "Download model",
+    "fr": "Télécharger un modèle"
+  },
+  "Direct HTTPS URL": {
+    "en": "Direct HTTPS URL",
+    "fr": "URL HTTPS directe"
+  },
+  "Model filename": {
+    "en": "Model filename",
+    "fr": "Nom du fichier modèle"
+  },
+  "SHA-256 (optional)": {
+    "en": "SHA-256 (optional)",
+    "fr": "SHA-256 (facultatif)"
+  },
+  "Download folder (optional)": {
+    "en": "Download folder (optional)",
+    "fr": "Dossier de téléchargement (facultatif)"
+  },
+  "I accept the model license": {
+    "en": "I accept the model license",
+    "fr": "J’accepte la licence du modèle"
+  },
+  "Download and register": {
+    "en": "Download and register",
+    "fr": "Télécharger et référencer"
+  },
+  "Wan video workflows": {
+    "en": "Wan video workflows",
+    "fr": "Workflows vidéo Wan"
+  },
+  "LTX video workflows": {
+    "en": "LTX video workflows",
+    "fr": "Workflows vidéo LTX"
+  },
+  "Video engines": {
+    "en": "Video engines",
+    "fr": "Moteurs vidéo"
+  },
+  "GitHub and installer": {
+    "en": "GitHub and installer",
+    "fr": "GitHub et installation"
+  },
+  "Linked": {
+    "en": "Linked",
+    "fr": "Associé"
+  },
+  "Installation required": {
+    "en": "Installation required",
+    "fr": "Installation requise"
+  },
+  "Engine root": {
+    "en": "Engine root",
+    "fr": "Dossier du moteur"
+  },
+  "FFmpeg binaries folder": {
+    "en": "FFmpeg binaries folder",
+    "fr": "Dossier des exécutables FFmpeg"
+  },
+  "Official FFmpeg downloads": {
+    "en": "Official FFmpeg downloads",
+    "fr": "Téléchargements officiels de FFmpeg"
+  },
+  "Save engine locations": {
+    "en": "Save engine locations",
+    "fr": "Enregistrer les emplacements"
+  },
+  "Application updates": {
+    "en": "Application updates",
+    "fr": "Mises à jour de l’application"
+  },
+  "GitHub release ZIP URL": {
+    "en": "GitHub release ZIP URL",
+    "fr": "URL du ZIP de la version GitHub"
+  },
+  "Published SHA-256": {
+    "en": "Published SHA-256",
+    "fr": "SHA-256 publié"
+  },
+  "Download and verify update": {
+    "en": "Download and verify update",
+    "fr": "Télécharger et vérifier la mise à jour"
+  },
+  "Apply update and close": {
+    "en": "Apply update and close",
+    "fr": "Appliquer et fermer"
+  },
+  "Restore previous version and close": {
+    "en": "Restore previous version and close",
+    "fr": "Restaurer la version précédente et fermer"
+  },
+  "Wait for running jobs to finish before switching versions.": {
+    "en": "Wait for running jobs to finish before switching versions.",
+    "fr": "Attendez la fin des tâches avant de changer de version."
+  },
+  "Update staged": {
+    "en": "Update staged",
+    "fr": "Mise à jour prête"
+  },
+  "Model location saved": {
+    "en": "Model location saved",
+    "fr": "Emplacement enregistré"
+  },
+  "ComfyUI installation ready": {
+    "en": "ComfyUI installation ready",
+    "fr": "ComfyUI est installé"
+  },
+  "Settings saved": {
+    "en": "Settings saved",
+    "fr": "Réglages enregistrés"
+  },
+  "Cancel transfer": {
+    "en": "Cancel transfer",
+    "fr": "Annuler le transfert"
+  },
+  "Studio diagnostics": {
+    "en": "Studio diagnostics",
+    "fr": "Diagnostic du studio"
+  },
+  "Inspect video": {
+    "en": "Inspect video",
+    "fr": "Inspecter la vidéo"
+  },
+  "Preview frame": {
+    "en": "Preview frame",
+    "fr": "Afficher une image"
+  },
+  "Resize, trim and encode": {
+    "en": "Resize, trim and encode",
+    "fr": "Redimensionner, couper et encoder"
+  },
+  "Animate a still image": {
+    "en": "Animate a still image",
+    "fr": "Animer une image fixe"
+  },
+  "ComfyUI nodes and models": {
+    "en": "ComfyUI nodes and models",
+    "fr": "Nœuds et modèles ComfyUI"
+  },
+  "Run ComfyUI API workflow": {
+    "en": "Run ComfyUI API workflow",
+    "fr": "Exécuter un workflow ComfyUI (API)"
+  },
+  "RTX Video / DLSS": {
+    "en": "RTX Video / DLSS",
+    "fr": "RTX Video / DLSS"
+  },
+  "Enhance standard video with RTX Video, DLSS and ordered effects. Stereo packing and VR projections are selectable for matching footage.": {
+    "en": "Enhance standard video with RTX Video, DLSS and ordered effects. Stereo packing and VR projections are selectable for matching footage.",
+    "fr": "Améliore la vidéo classique avec RTX Video, DLSS et des effets ordonnés. La disposition stéréo et la projection VR sont disponibles pour les contenus correspondants."
+  },
+  "Video layout": {
+    "en": "Video layout",
+    "fr": "Disposition vidéo"
+  },
+  "Use mono for standard single-view video. Choose stereo packing for footage with two eyes.": {
+    "en": "Use mono for standard single-view video. Choose stereo packing for footage with two eyes.",
+    "fr": "Utilise Mono pour une vidéo classique à une vue. Choisis une disposition stéréo pour une vidéo avec deux vues."
+  },
+  "Use flat for standard footage. Select a VR projection to match the source.": {
+    "en": "Use flat for standard footage. Select a VR projection to match the source.",
+    "fr": "Utilise Plane pour une vidéo classique. Pour la VR, choisis la projection correspondant à la source."
+  },
+  "Mono (standard video)": {
+    "en": "Mono (standard video)",
+    "fr": "Mono (vidéo classique)"
+  },
+  "Flat (standard video)": {
+    "en": "Flat (standard video)",
+    "fr": "Plane (vidéo classique)"
+  },
+  "Side by side": {
+    "en": "Side by side",
+    "fr": "Côte à côte"
+  },
+  "Half side by side": {
+    "en": "Half side by side",
+    "fr": "Côte à côte demi-largeur"
+  },
+  "Top and bottom": {
+    "en": "Top and bottom",
+    "fr": "Haut et bas"
+  },
+  "Half top and bottom": {
+    "en": "Half top and bottom",
+    "fr": "Haut et bas demi-hauteur"
+  },
+  "Fisheye 180°": {
+    "en": "Fisheye 180°",
+    "fr": "Fisheye 180°"
+  },
+  "Read video and stream metadata without decoding the entire file.": {
+    "en": "Read video and stream metadata without decoding the entire file.",
+    "fr": "Lit les métadonnées vidéo et des pistes sans décoder le fichier entier."
+  },
+  "Decode a bounded-resolution preview at the requested timestamp.": {
+    "en": "Decode a bounded-resolution preview at the requested timestamp.",
+    "fr": "Décode un aperçu à résolution limitée au temps demandé."
+  },
+  "Resize, trim or transcode mono or packed stereo video with bounded FFmpeg workers.": {
+    "en": "Resize, trim or transcode mono or packed stereo video with bounded FFmpeg workers.",
+    "fr": "Redimensionne, découpe ou transcode une vidéo mono ou stéréo en limitant les ressources de FFmpeg."
+  },
+  "Create a keyframed camera move with pan, zoom and easing.": {
+    "en": "Create a keyframed camera move with pan, zoom and easing.",
+    "fr": "Anime la caméra avec une position, un zoom et une interpolation."
+  },
+  "Run a ComfyUI API workflow and collect the generated video, audio, images and text.": {
+    "en": "Run a ComfyUI API workflow and collect the generated video, audio, images and text.",
+    "fr": "Exécute un workflow ComfyUI au format API et récupère les vidéos, sons, images et textes générés."
+  },
+  "Width": {
+    "en": "Width",
+    "fr": "Largeur"
+  },
+  "Height": {
+    "en": "Height",
+    "fr": "Hauteur"
+  },
+  "Start": {
+    "en": "Start",
+    "fr": "Début"
+  },
+  "End": {
+    "en": "End",
+    "fr": "Fin"
+  },
+  "Fit": {
+    "en": "Fit",
+    "fr": "Ajustement"
+  },
+  "Filter": {
+    "en": "Filter",
+    "fr": "Filtre"
+  },
+  "Layout": {
+    "en": "Layout",
+    "fr": "Disposition"
+  },
+  "Swap eyes": {
+    "en": "Swap eyes",
+    "fr": "Permuter les yeux"
+  },
+  "Quality": {
+    "en": "Quality",
+    "fr": "Qualité"
+  },
+  "Speed": {
+    "en": "Speed",
+    "fr": "Vitesse"
+  },
+  "Source": {
+    "en": "Source",
+    "fr": "Source"
+  },
+  "Image": {
+    "en": "Image",
+    "fr": "Image"
+  },
+  "Seconds": {
+    "en": "Seconds",
+    "fr": "Secondes"
+  },
+  "Threads": {
+    "en": "Threads",
+    "fr": "Threads"
+  },
+  "Fps": {
+    "en": "Fps",
+    "fr": "Images/s"
+  },
+  "Easing": {
+    "en": "Easing",
+    "fr": "Interpolation"
+  },
+  "To zoom": {
+    "en": "To zoom",
+    "fr": "Zoom final"
+  },
+  "From zoom": {
+    "en": "From zoom",
+    "fr": "Zoom initial"
+  },
+  "From x": {
+    "en": "From x",
+    "fr": "X initial"
+  },
+  "From y": {
+    "en": "From y",
+    "fr": "Y initial"
+  },
+  "To x": {
+    "en": "To x",
+    "fr": "X final"
+  },
+  "To y": {
+    "en": "To y",
+    "fr": "Y final"
+  },
+  "Workflow": {
+    "en": "Workflow",
+    "fr": "Workflow"
+  },
+  "Completed": {
+    "en": "Completed",
+    "fr": "Terminée"
+  },
+  "Failed": {
+    "en": "Failed",
+    "fr": "Échec"
+  },
+  "Cancelled": {
+    "en": "Cancelled",
+    "fr": "Annulée"
+  },
+  "Running": {
+    "en": "Running",
+    "fr": "En cours"
+  },
+  "Cancelling": {
+    "en": "Cancelling",
+    "fr": "Annulation en cours"
+  },
+  "Queued": {
+    "en": "Queued",
+    "fr": "En attente"
+  },
+  "Planned video": {
+    "en": "Planned video",
+    "fr": "Résolution prévue"
+  },
+  "Waiting for ComfyUI": {
+    "en": "Waiting for ComfyUI",
+    "fr": "ComfyUI en cours"
+  },
+  "Collecting workflow outputs": {
+    "en": "Collecting workflow outputs",
+    "fr": "Récupération des résultats"
+  },
+  "Install FFmpeg or select its existing binaries folder.": {
+    "en": "Install FFmpeg or select its existing binaries folder.",
+    "fr": "Installez FFmpeg ou sélectionnez le dossier qui contient déjà ses exécutables."
+  },
+  "Save video component settings": {
+    "en": "Save video component settings",
+    "fr": "Enregistrer les réglages des composants vidéo"
+  },
+  "I accept the licenses for the component I install": {
+    "en": "I accept the licenses for the component I install",
+    "fr": "J’accepte les licences du composant que j’installe"
+  },
+  "RTX Video / DLSS and FFmpeg": {
+    "en": "RTX Video / DLSS and FFmpeg",
+    "fr": "RTX Video, DLSS et FFmpeg"
+  },
+  "FFmpeg license": {
+    "en": "FFmpeg license",
+    "fr": "Licence FFmpeg"
+  },
+  "Install FFmpeg": {
+    "en": "Install FFmpeg",
+    "fr": "Installer FFmpeg"
+  },
+  "Install RTX Video and CUDA libraries": {
+    "en": "Install RTX Video and CUDA libraries",
+    "fr": "Installer RTX Video et les bibliothèques CUDA"
+  },
+  "Install DLSS and effects": {
+    "en": "Install DLSS and effects",
+    "fr": "Installer DLSS et les effets"
+  },
+  "DLSS effects source": {
+    "en": "DLSS effects source",
+    "fr": "Source des effets DLSS"
+  },
+  "Depth and stereoscopy": {
+    "en": "Depth and stereoscopy",
+    "fr": "Profondeur et stéréoscopie"
+  },
+  "Depth and stereo model folder": {
+    "en": "Depth and stereo model folder",
+    "fr": "Dossier des modèles de profondeur et de stéréoscopie"
+  },
+  "Save model folders": {
+    "en": "Save model folders",
+    "fr": "Enregistrer les dossiers de modèles"
+  },
+  "Depth engine": {
+    "en": "Depth engine",
+    "fr": "Moteur de profondeur"
+  },
+  "Model pack": {
+    "en": "Model pack",
+    "fr": "Ensemble de modèles"
+  },
+  "Selected model license": {
+    "en": "Selected model license",
+    "fr": "Licence du modèle sélectionné"
+  },
+  "Depth and stereo source licenses": {
+    "en": "Depth and stereo source licenses",
+    "fr": "Licences des moteurs de profondeur et de stéréoscopie"
+  },
+  "Install depth and stereo runtime": {
+    "en": "Install depth and stereo runtime",
+    "fr": "Installer le moteur de profondeur et de stéréoscopie"
+  },
+  "Download selected model pack": {
+    "en": "Download selected model pack",
+    "fr": "Télécharger les modèles sélectionnés"
+  },
+  "Gaussian scenes": {
+    "en": "Gaussian scenes",
+    "fr": "Scènes gaussiennes"
+  },
+  "Gaussian model folder": {
+    "en": "Gaussian model folder",
+    "fr": "Dossier des modèles gaussiens"
+  },
+  "Reconstruction runtime": {
+    "en": "Reconstruction runtime",
+    "fr": "Moteur de reconstruction"
+  },
+  "Temporal depth": {
+    "en": "Temporal depth",
+    "fr": "Profondeur temporelle"
+  },
+  "Inpainting models": {
+    "en": "Inpainting models",
+    "fr": "Modèles de remplissage"
+  },
+  "SHARP runtime": {
+    "en": "SHARP runtime",
+    "fr": "Moteur SHARP"
+  },
+  "SHARP checkpoint": {
+    "en": "SHARP checkpoint",
+    "fr": "Poids SHARP"
+  },
+  "C4G runtime": {
+    "en": "C4G runtime",
+    "fr": "Moteur C4G"
+  },
+  "C4G checkpoint": {
+    "en": "C4G checkpoint",
+    "fr": "Poids C4G"
+  },
+  "4DAnyone runtime": {
+    "en": "4DAnyone runtime",
+    "fr": "Moteur 4DAnyone"
+  },
+  "4DAnyone checkpoints": {
+    "en": "4DAnyone checkpoints",
+    "fr": "Poids 4DAnyone"
+  },
+  "Register SMPL-X file": {
+    "en": "Register SMPL-X file",
+    "fr": "Référencer le fichier SMPL-X"
+  },
+  "Gaussian component": {
+    "en": "Gaussian component",
+    "fr": "Composant gaussien"
+  },
+  "SMPL-X model file": {
+    "en": "SMPL-X model file",
+    "fr": "Fichier du modèle SMPL-X"
+  },
+  "Install selected Gaussian component": {
+    "en": "Install selected Gaussian component",
+    "fr": "Installer le composant gaussien sélectionné"
+  },
+  "Notebook export folder": {
+    "en": "Notebook export folder",
+    "fr": "Dossier d’export du notebook"
+  },
+  "Export compute notebook": {
+    "en": "Export compute notebook",
+    "fr": "Exporter le notebook de calcul"
+  },
+  "MiniMax H3 license": {
+    "en": "MiniMax H3 license",
+    "fr": "Licence MiniMax H3"
+  },
+  "Bridge connection": {
+    "en": "Bridge connection",
+    "fr": "Chaîne de connexion au service GPU"
+  },
+  "Save bridge connection": {
+    "en": "Save bridge connection",
+    "fr": "Enregistrer la connexion au service GPU"
+  },
+  "License basis": {
+    "en": "License basis",
+    "fr": "Fondement de la licence"
+  },
+  "Separate MiniMax license covering both locations": {
+    "en": "Separate MiniMax license covering both locations",
+    "fr": "Licence spécifique MiniMax couvrant les deux emplacements"
+  },
+  "User and GPU are in the licensed territory": {
+    "en": "User and GPU are in the licensed territory",
+    "fr": "L’utilisateur et le GPU se trouvent dans le territoire couvert"
+  },
+  "I confirm that the selected license basis applies": {
+    "en": "I confirm that the selected license basis applies",
+    "fr": "Je confirme que le fondement de licence sélectionné s’applique"
+  },
+  "Save license confirmation": {
+    "en": "Save license confirmation",
+    "fr": "Enregistrer la confirmation de licence"
+  },
+  "Revoke license confirmation": {
+    "en": "Revoke license confirmation",
+    "fr": "Retirer la confirmation de licence"
+  },
+  "Prompt rewriting credentials": {
+    "en": "Prompt rewriting credentials",
+    "fr": "Identifiants de réécriture des prompts"
+  },
+  "Prompt provider": {
+    "en": "Prompt provider",
+    "fr": "Fournisseur de réécriture"
+  },
+  "Provider API key": {
+    "en": "Provider API key",
+    "fr": "Clé API du fournisseur"
+  },
+  "Save provider credentials": {
+    "en": "Save provider credentials",
+    "fr": "Enregistrer la clé API"
+  },
+  "Clear provider credentials": {
+    "en": "Clear provider credentials",
+    "fr": "Retirer la clé API"
+  },
+  "Component installation ready": {
+    "en": "Component installation ready",
+    "fr": "Composant installé"
+  },
+  "MiniMax H3 settings saved": {
+    "en": "MiniMax H3 settings saved",
+    "fr": "Réglages MiniMax H3 enregistrés"
+  },
+  "Open Gaussian scene": {
+    "en": "Open Gaussian scene",
+    "fr": "Ouvrir la scène gaussienne"
+  },
+  "Open 3D file": {
+    "en": "Open 3D file",
+    "fr": "Ouvrir un fichier 3D"
+  },
+  "Meshes and Gaussian scenes": {
+    "en": "Meshes and Gaussian scenes",
+    "fr": "Maillages et scènes gaussiennes"
+  },
+  "Play": {
+    "en": "Play",
+    "fr": "Lire"
+  },
+  "Pause": {
+    "en": "Pause",
+    "fr": "Pause"
+  },
+  "Studio": {
+    "en": "Studio",
+    "fr": "Studio"
+  },
+  "Tools": {
+    "en": "Tools",
+    "fr": "Outils"
+  },
+  "System": {
+    "en": "System",
+    "fr": "Système"
+  },
+  "Ready": {
+    "en": "Ready",
+    "fr": "Prêt"
+  },
+  "running": {
+    "en": "running",
+    "fr": "en cours"
+  },
+  "queued": {
+    "en": "queued",
+    "fr": "en attente"
+  },
+  "completed": {
+    "en": "completed",
+    "fr": "terminées"
+  },
+  "failed": {
+    "en": "failed",
+    "fr": "en échec"
+  },
+  "available": {
+    "en": "available",
+    "fr": "disponible"
+  },
+  "not found": {
+    "en": "not found",
+    "fr": "introuvable"
+  },
+  "stopped": {
+    "en": "stopped",
+    "fr": "arrêté"
+  },
+  "No job running": {
+    "en": "No job running",
+    "fr": "Aucune tâche en cours"
+  },
+  "Open the jobs folder": {
+    "en": "Open the jobs folder",
+    "fr": "Ouvrir le dossier des tâches"
+  },
+  "existing installation": {
+    "en": "existing installation",
+    "fr": "installation existante"
+  },
+  "network server": {
+    "en": "network server",
+    "fr": "serveur réseau"
+  },
+  "private instance": {
+    "en": "private instance",
+    "fr": "instance privée"
+  },
+  "Inspect, preview, trim, resize and encode video files with FFmpeg.": {
+    "en": "Inspect, preview, trim, resize and encode video files with FFmpeg.",
+    "fr": "Analyser, prévisualiser, découper, redimensionner et encoder des vidéos avec FFmpeg."
+  },
+  "MiniMax H3 video generation, films, Unreal scenes and prompt tools.": {
+    "en": "MiniMax H3 video generation, films, Unreal scenes and prompt tools.",
+    "fr": "Génération vidéo MiniMax H3, films, scènes Unreal et outils de prompt."
+  },
+  "Animate still images and run motion graphs on ComfyUI.": {
+    "en": "Animate still images and run motion graphs on ComfyUI.",
+    "fr": "Animer des images fixes et exécuter des graphes de mouvement sur ComfyUI."
+  },
+  "Import, inspect and run ComfyUI workflows on the configured server.": {
+    "en": "Import, inspect and run ComfyUI workflows on the configured server.",
+    "fr": "Importer, inspecter et exécuter des workflows ComfyUI sur le serveur configuré."
+  },
+  "Depth estimation, stereoscopic 3D conversion and stereo packaging.": {
+    "en": "Depth estimation, stereoscopic 3D conversion and stereo packaging.",
+    "fr": "Estimation de profondeur, conversion en 3D stéréoscopique et assemblage stéréo."
+  },
+  "GPU restoration, RTX Video / DLSS effects and upscaling.": {
+    "en": "GPU restoration, RTX Video / DLSS effects and upscaling.",
+    "fr": "Restauration GPU, effets RTX Video / DLSS et agrandissement."
+  },
+  "Gaussian scenes: analysis, reconstruction, 4D views and temporal sequences.": {
+    "en": "Gaussian scenes: analysis, reconstruction, 4D views and temporal sequences.",
+    "fr": "Scènes gaussiennes : analyse, reconstruction, vues 4D et séquences temporelles."
+  },
+  "Processing": {
+    "en": "Processing",
+    "fr": "Traitements"
+  },
+  "Diagnostics and tools": {
+    "en": "Diagnostics and tools",
+    "fr": "Diagnostics et outils"
+  },
+  "Inputs": {
+    "en": "Inputs",
+    "fr": "Entrées"
+  },
+  "Settings": {
+    "en": "Settings",
+    "fr": "Réglages"
+  },
+  "Engine": {
+    "en": "Engine",
+    "fr": "Moteur"
+  },
+  "Reset values": {
+    "en": "Reset values",
+    "fr": "Réinitialiser"
+  },
+  "Copy parameters as JSON": {
+    "en": "Copy parameters as JSON",
+    "fr": "Copier les paramètres en JSON"
+  },
+  "Parameters copied": {
+    "en": "Parameters copied",
+    "fr": "Paramètres copiés"
+  },
+  "* required": {
+    "en": "* required",
+    "fr": "* obligatoire"
+  },
+  "Absolute path": {
+    "en": "Absolute path",
+    "fr": "Chemin absolu"
+  },
+  "Automatic": {
+    "en": "Automatic",
+    "fr": "Automatique"
+  },
+  "Choose a registered model": {
+    "en": "Choose a registered model",
+    "fr": "Choisir un modèle enregistré"
+  },
+  "No settings": {
+    "en": "No settings",
+    "fr": "Aucun réglage"
+  },
+  "This operation runs without parameters.": {
+    "en": "This operation runs without parameters.",
+    "fr": "Cette opération s’exécute sans paramètre."
+  },
+  "Job queued: ": {
+    "en": "Job queued: ",
+    "fr": "Tâche ajoutée : "
+  },
+  "DIAGNOSTIC": {
+    "en": "DIAGNOSTIC",
+    "fr": "DIAGNOSTIC"
+  },
+  "All files": {
+    "en": "All files",
+    "fr": "Tous les fichiers"
+  },
+  "Videos": {
+    "en": "Videos",
+    "fr": "Vidéos"
+  },
+  "Images": {
+    "en": "Images",
+    "fr": "Images"
+  },
+  "Select a file": {
+    "en": "Select a file",
+    "fr": "Choisir un fichier"
+  },
+  "Select a folder": {
+    "en": "Select a folder",
+    "fr": "Choisir un dossier"
+  },
+  "No jobs yet": {
+    "en": "No jobs yet",
+    "fr": "Aucune tâche"
+  },
+  "Clear finished jobs": {
+    "en": "Clear finished jobs",
+    "fr": "Retirer les tâches terminées"
+  },
+  "Compare frames": {
+    "en": "Compare frames",
+    "fr": "Comparer les images"
+  },
+  "Use as source": {
+    "en": "Use as source",
+    "fr": "Utiliser comme source"
+  },
+  "Decoding frames...": {
+    "en": "Decoding frames...",
+    "fr": "Décodage des images…"
+  },
+  "Choose a source file or finish a job to compare frames.": {
+    "en": "Choose a source file or finish a job to compare frames.",
+    "fr": "Choisissez un fichier source ou terminez une tâche pour comparer les images."
+  },
+  "Pending": {
+    "en": "Pending",
+    "fr": "En attente"
+  },
+  "State": {
+    "en": "State",
+    "fr": "État"
+  },
+  "3D viewer disabled": {
+    "en": "3D viewer disabled",
+    "fr": "Vue 3D désactivée"
+  },
+  "Enable it in app/mesh-viewer.json.": {
+    "en": "Enable it in app/mesh-viewer.json.",
+    "fr": "Activez-la dans app/mesh-viewer.json."
+  },
+  "Share this desktop queue with AI clients and SDK scripts through a loopback HTTP server.": {
+    "en": "Share this desktop queue with AI clients and SDK scripts through a loopback HTTP server.",
+    "fr": "Partagez la file de cette application avec des clients IA et des scripts SDK via un serveur HTTP local."
+  },
+  "MCP address copied": {
+    "en": "MCP address copied",
+    "fr": "Adresse MCP copiée"
+  },
+  "Local MCP server started": {
+    "en": "Local MCP server started",
+    "fr": "Serveur MCP local démarré"
+  },
+  "Connect servers, install optional engines and register model locations. Nothing is downloaded without your explicit action.": {
+    "en": "Connect servers, install optional engines and register model locations. Nothing is downloaded without your explicit action.",
+    "fr": "Connectez les serveurs, installez les moteurs optionnels et déclarez les emplacements des modèles. Rien n’est téléchargé sans votre action explicite."
+  },
+  "Connections": {
+    "en": "Connections",
+    "fr": "Connexions"
+  },
+  "Engines": {
+    "en": "Engines",
+    "fr": "Moteurs"
+  },
+  "Application": {
+    "en": "Application",
+    "fr": "Application"
+  },
+  "ON": {
+    "en": "ON",
+    "fr": "ACTIF"
+  },
+  "FFmpeg and RTX Video": {
+    "en": "FFmpeg and RTX Video",
+    "fr": "FFmpeg et RTX Video"
+  },
+  "Existing installation": {
+    "en": "Existing installation",
+    "fr": "Installation existante"
+  },
+  "Network server": {
+    "en": "Network server",
+    "fr": "Serveur réseau"
+  },
+  "Private instance": {
+    "en": "Private instance",
+    "fr": "Instance privée"
+  },
+  "Use an installed local server, a network endpoint or a private instance managed by VideoStudio.": {
+    "en": "Use an installed local server, a network endpoint or a private instance managed by VideoStudio.",
+    "fr": "Utilisez un serveur local installé, un serveur réseau ou une instance privée gérée par VideoStudio."
+  },
+  "Downloads an official tagged source release and creates a separate Python environment.": {
+    "en": "Downloads an official tagged source release and creates a separate Python environment.",
+    "fr": "Télécharge une version source officielle étiquetée et crée un environnement Python séparé."
+  },
+  "Transfers an HTTPS file into the selected folder, resumes interrupted transfers and registers the result.": {
+    "en": "Transfers an HTTPS file into the selected folder, resumes interrupted transfers and registers the result.",
+    "fr": "Transfère un fichier HTTPS dans le dossier choisi, reprend les transferts interrompus et enregistre le résultat."
+  },
+  "Availability depends on the GPU and the driver. Each package installs into the private runtime folder.": {
+    "en": "Availability depends on the GPU and the driver. Each package installs into the private runtime folder.",
+    "fr": "La disponibilité dépend du GPU et du pilote. Chaque paquet s’installe dans le dossier runtime privé."
+  },
+  "MiniMax H3 runs on a remote GPU through the bundled notebook. Export it, run it, then paste the bridge connection here.": {
+    "en": "MiniMax H3 runs on a remote GPU through the bundled notebook. Export it, run it, then paste the bridge connection here.",
+    "fr": "MiniMax H3 s’exécute sur un GPU distant via le notebook fourni. Exportez-le, lancez-le, puis collez ici la connexion du pont."
+  },
+  "Accepts a GitHub release ZIP and its published SHA-256. Data and the private runtime are preserved.": {
+    "en": "Accepts a GitHub release ZIP and its published SHA-256. Data and the private runtime are preserved.",
+    "fr": "Accepte un ZIP de version GitHub et son SHA-256 publié. Les données et le runtime privé sont conservés."
+  },
+  "Installation in progress": {
+    "en": "Installation in progress",
+    "fr": "Installation en cours"
+  },
+  "Registered locations": {
+    "en": "Registered locations",
+    "fr": "Emplacements enregistrés"
+  },
+  "No model location registered yet.": {
+    "en": "No model location registered yet.",
+    "fr": "Aucun emplacement de modèle enregistré."
+  },
+  "Choose a model category other than library to download a file.": {
+    "en": "Choose a model category other than library to download a file.",
+    "fr": "Choisissez une catégorie de modèle autre que « library » pour télécharger un fichier."
+  },
+  "Official workflows": {
+    "en": "Official workflows",
+    "fr": "Workflows officiels"
+  },
+  "Installation": {
+    "en": "Installation",
+    "fr": "Installation"
+  },
+  "Compute bridge": {
+    "en": "Compute bridge",
+    "fr": "Pont de calcul"
+  },
+  "License confirmation": {
+    "en": "License confirmation",
+    "fr": "Confirmation de licence"
+  },
+  "Switch version": {
+    "en": "Switch version",
+    "fr": "Changer de version"
+  },
+  "Detected executable": {
+    "en": "Detected executable",
+    "fr": "Exécutable détecté"
+  },
+  "Category": {
+    "en": "Category",
+    "fr": "Catégorie"
+  },
+  "Path": {
+    "en": "Path",
+    "fr": "Chemin"
+  },
+  "Interactive": {
+    "en": "Interactive",
+    "fr": "Interactive"
+  },
+  "Critical": {
+    "en": "Critical",
+    "fr": "Critique"
+  },
+  "High": {
+    "en": "High",
+    "fr": "Haute"
+  },
+  "Normal": {
+    "en": "Normal",
+    "fr": "Normale"
+  },
+  "Background": {
+    "en": "Background",
+    "fr": "Arrière-plan"
+  },
+  "Low": {
+    "en": "Low",
+    "fr": "Basse"
+  },
+  "Filter operations": {
+    "en": "Filter operations",
+    "fr": "Filtrer les opérations"
+  },
+  "Runtime unavailable": {
+    "en": "Runtime unavailable",
+    "fr": "Runtime indisponible"
+  },
+  "Operation contract copied": {
+    "en": "Operation contract copied",
+    "fr": "Contrat de l’opération copié"
+  },
+  "Invocation": {
+    "en": "Invocation",
+    "fr": "Exécution"
+  },
+  "Exact configuration": {
+    "en": "Exact configuration",
+    "fr": "Configuration exacte"
+  },
+  "Result": {
+    "en": "Result",
+    "fr": "Résultat"
+  },
+  "Interface, saved configurations, installation storage and licenses.": {
+    "en": "Interface, saved configurations, installation storage and licenses.",
+    "fr": "Interface, configurations enregistrées, stockage d’installation et licences."
+  },
+  "Interface": {
+    "en": "Interface",
+    "fr": "Interface"
+  },
+  "Configurations": {
+    "en": "Configurations",
+    "fr": "Configurations"
+  },
+  "Storage and CUDA": {
+    "en": "Storage and CUDA",
+    "fr": "Stockage et CUDA"
+  },
+  "Legal": {
+    "en": "Legal",
+    "fr": "Mentions légales"
+  },
+  "Density": {
+    "en": "Density",
+    "fr": "Densité"
+  },
+  "Compact": {
+    "en": "Compact",
+    "fr": "Compacte"
+  },
+  "Comfortable": {
+    "en": "Comfortable",
+    "fr": "Confortable"
+  },
+  "Configuration saved": {
+    "en": "Configuration saved",
+    "fr": "Configuration enregistrée"
+  },
+  "Filter licenses": {
+    "en": "Filter licenses",
+    "fr": "Filtrer les licences"
+  },
+  "Filter packages": {
+    "en": "Filter packages",
+    "fr": "Filtrer les paquets"
+  },
+  "No match": {
+    "en": "No match",
+    "fr": "Aucun résultat"
+  },
+  "Type": {
+    "en": "Type",
+    "fr": "Type"
+  },
+  "Name": {
+    "en": "Name",
+    "fr": "Nom"
+  },
+  "License": {
+    "en": "License",
+    "fr": "Licence"
+  },
+  "Package": {
+    "en": "Package",
+    "fr": "Paquet"
+  },
+  "Version": {
+    "en": "Version",
+    "fr": "Version"
+  },
+  "Navy": {
+    "en": "Navy",
+    "fr": "Marine"
+  },
+  "Mid grey": {
+    "en": "Mid grey",
+    "fr": "Gris moyen"
+  },
+  "Amber night": {
+    "en": "Amber night",
+    "fr": "Nuit ambrée"
+  },
+  "Violet": {
+    "en": "Violet",
+    "fr": "Violet"
+  },
+  "Light grey": {
+    "en": "Light grey",
+    "fr": "Gris clair"
+  },
+  "Cache location": {
+    "en": "Cache location",
+    "fr": "Emplacement du cache"
+  },
+  "CyModelHub is not available. Install it separately to share verified model weights between Tools.": {
+    "en": "CyModelHub is not available. Install it separately to share verified model weights between Tools.",
+    "fr": "CyModelHub n’est pas disponible. Installez-le séparément pour partager des poids vérifiés entre les Tools."
+  },
+  "Open the logs folder": {
+    "en": "Open the logs folder",
+    "fr": "Ouvrir le dossier des journaux"
+  },
+  "Log copied": {
+    "en": "Log copied",
+    "fr": "Journal copié"
+  },
+  "Inspect meshes and Gaussian scenes. Finished results open here automatically.": {
+    "en": "Inspect meshes and Gaussian scenes. Finished results open here automatically.",
+    "fr": "Inspectez les maillages et les scènes gaussiennes. Les résultats terminés s’ouvrent ici automatiquement."
+  },
+  "No 3D file open": {
+    "en": "No 3D file open",
+    "fr": "Aucun fichier 3D ouvert"
+  },
+  "MiniMax H3 - Generate video (MiniMax H3-Base)": {
+    "en": "MiniMax H3 - Generate video (MiniMax H3-Base)",
+    "fr": "MiniMax H3 - Générer une vidéo (MiniMax H3-Base)"
+  },
+  "MiniMax H3 - Run a workflow": {
+    "en": "MiniMax H3 - Run a workflow",
+    "fr": "MiniMax H3 - Exécuter un workflow"
+  },
+  "MiniMax H3 - Generate from an Unreal scene": {
+    "en": "MiniMax H3 - Generate from an Unreal scene",
+    "fr": "MiniMax H3 - Générer depuis une scène Unreal"
+  },
+  "MiniMax H3 - Generate a multi-segment film": {
+    "en": "MiniMax H3 - Generate a multi-segment film",
+    "fr": "MiniMax H3 - Générer un film multi-segments"
+  },
+  "MiniMax H3 - Check a multi-segment film": {
+    "en": "MiniMax H3 - Check a multi-segment film",
+    "fr": "MiniMax H3 - Vérifier un film multi-segments"
+  },
+  "MiniMax H3 - Check a generation request": {
+    "en": "MiniMax H3 - Check a generation request",
+    "fr": "MiniMax H3 - Vérifier une demande de génération"
+  },
+  "MiniMax H3 - Extract a frame": {
+    "en": "MiniMax H3 - Extract a frame",
+    "fr": "MiniMax H3 - Extraire une image"
+  },
+  "MiniMax H3 - Join videos": {
+    "en": "MiniMax H3 - Join videos",
+    "fr": "MiniMax H3 - Assembler des vidéos"
+  },
+  "MiniMax H3 - GPU bridge status": {
+    "en": "MiniMax H3 - GPU bridge status",
+    "fr": "MiniMax H3 - État du pont GPU"
+  },
+  "MiniMax H3 - List workflows": {
+    "en": "MiniMax H3 - List workflows",
+    "fr": "MiniMax H3 - Lister les workflows"
+  },
+  "MiniMax H3 - Inspect environment": {
+    "en": "MiniMax H3 - Inspect environment",
+    "fr": "MiniMax H3 - Inspecter l’environnement"
+  },
+  "MiniMax H3 - Interpret an Unreal blocking": {
+    "en": "MiniMax H3 - Interpret an Unreal blocking",
+    "fr": "MiniMax H3 - Interpréter un blocking Unreal"
+  },
+  "MiniMax H3 - Edit the prompt of an Unreal shot": {
+    "en": "MiniMax H3 - Edit the prompt of an Unreal shot",
+    "fr": "MiniMax H3 - Modifier le prompt d’un plan Unreal"
+  },
+  "MiniMax H3 - Spatial memory of a level": {
+    "en": "MiniMax H3 - Spatial memory of a level",
+    "fr": "MiniMax H3 - Mémoire spatiale d’un niveau"
+  },
+  "MiniMax H3 - List LLM providers": {
+    "en": "MiniMax H3 - List LLM providers",
+    "fr": "MiniMax H3 - Lister les fournisseurs LLM"
+  },
+  "Gaussian scenes - Legacy Gaussian preview (experimental)": {
+    "en": "Gaussian scenes - Legacy Gaussian preview (experimental)",
+    "fr": "Scènes gaussiennes - Aperçu gaussien historique (expérimental)"
+  },
+  "Gaussian scenes - Analyze video": {
+    "en": "Gaussian scenes - Analyze video",
+    "fr": "Scènes gaussiennes - Analyser une vidéo"
+  },
+  "Gaussian scenes - Backend status": {
+    "en": "Gaussian scenes - Backend status",
+    "fr": "Scènes gaussiennes - État du moteur"
+  },
+  "Gaussian scenes - 4DAnyone - generate synchronized views": {
+    "en": "Gaussian scenes - 4DAnyone - generate synchronized views",
+    "fr": "Scènes gaussiennes - 4DAnyone - générer des vues synchronisées"
+  },
+  "Gaussian scenes - 4DAnyone - installation diagnostics": {
+    "en": "Gaussian scenes - 4DAnyone - installation diagnostics",
+    "fr": "Scènes gaussiennes - 4DAnyone - diagnostic de l’installation"
+  },
+  "Gaussian scenes - SHARP video - navigable sequence": {
+    "en": "Gaussian scenes - SHARP video - navigable sequence",
+    "fr": "Scènes gaussiennes - Vidéo SHARP - séquence navigable"
+  },
+  "Gaussian scenes - SHARP installation status": {
+    "en": "Gaussian scenes - SHARP installation status",
+    "fr": "Scènes gaussiennes - État de l’installation SHARP"
+  },
+  "Gaussian scenes - C4G / T4GS - coherent 4D scene": {
+    "en": "Gaussian scenes - C4G / T4GS - coherent 4D scene",
+    "fr": "Scènes gaussiennes - C4G / T4GS - scène 4D cohérente"
+  },
+  "Gaussian scenes - C4G installation status": {
+    "en": "Gaussian scenes - C4G installation status",
+    "fr": "Scènes gaussiennes - État de l’installation C4G"
+  },
+  "Depth and stereoscopy - Convert to stereoscopic 3D": {
+    "en": "Depth and stereoscopy - Convert to stereoscopic 3D",
+    "fr": "Profondeur et stéréoscopie - Convertir en 3D stéréoscopique"
+  },
+  "Depth and stereoscopy - Analyse a source video": {
+    "en": "Depth and stereoscopy - Analyse a source video",
+    "fr": "Profondeur et stéréoscopie - Analyser une vidéo source"
+  },
+  "Depth and stereoscopy - Estimate video depth": {
+    "en": "Depth and stereoscopy - Estimate video depth",
+    "fr": "Profondeur et stéréoscopie - Estimer la profondeur"
+  },
+  "Depth and stereoscopy - Upscale a video": {
+    "en": "Depth and stereoscopy - Upscale a video",
+    "fr": "Profondeur et stéréoscopie - Agrandir une vidéo"
+  },
+  "Depth and stereoscopy - Package two eyes into a stereo file": {
+    "en": "Depth and stereoscopy - Package two eyes into a stereo file",
+    "fr": "Profondeur et stéréoscopie - Assembler deux yeux en fichier stéréo"
+  },
+  "Depth and stereoscopy - Diagnose the installation": {
+    "en": "Depth and stereoscopy - Diagnose the installation",
+    "fr": "Profondeur et stéréoscopie - Diagnostiquer l’installation"
+  },
+  "Depth and stereoscopy - model_library_list": {
+    "en": "Depth and stereoscopy - List the model library",
+    "fr": "Profondeur et stéréoscopie - Lister la bibliothèque de modèles"
+  },
+  "Depth and stereoscopy - model_library_register": {
+    "en": "Depth and stereoscopy - Register a model",
+    "fr": "Profondeur et stéréoscopie - Enregistrer un modèle"
+  },
+  "ComfyUI workflows - Import workflow": {
+    "en": "ComfyUI workflows - Import workflow",
+    "fr": "Workflows ComfyUI - Importer un workflow"
+  },
+  "ComfyUI workflows - List workflows": {
+    "en": "ComfyUI workflows - List workflows",
+    "fr": "Workflows ComfyUI - Lister les workflows"
+  },
+  "ComfyUI workflows - Inspect workflow": {
+    "en": "ComfyUI workflows - Inspect workflow",
+    "fr": "Workflows ComfyUI - Inspecter un workflow"
+  },
+  "ComfyUI workflows - Run workflow": {
+    "en": "ComfyUI workflows - Run workflow",
+    "fr": "Workflows ComfyUI - Exécuter un workflow"
+  },
+  "ComfyUI workflows - Extract workflow from media": {
+    "en": "ComfyUI workflows - Extract workflow from media",
+    "fr": "Workflows ComfyUI - Extraire le workflow d’un média"
+  },
+  "ComfyUI workflows - Export bundle": {
+    "en": "ComfyUI workflows - Export bundle",
+    "fr": "Workflows ComfyUI - Exporter un paquet"
+  },
+  "ComfyUI workflows - Remove workflow": {
+    "en": "ComfyUI workflows - Remove workflow",
+    "fr": "Workflows ComfyUI - Supprimer un workflow"
+  },
+  "ComfyUI workflows - Server status": {
+    "en": "ComfyUI workflows - Server status",
+    "fr": "Workflows ComfyUI - État du serveur"
+  },
+  "Time": {
+    "en": "Time",
+    "fr": "Instant"
+  },
+  "Max width": {
+    "en": "Maximum width",
+    "fr": "Largeur maximale"
+  },
+  "Codec": {
+    "en": "Codec",
+    "fr": "Codec"
+  },
+  "Audio": {
+    "en": "Audio",
+    "fr": "Audio"
+  },
+  "Node class": {
+    "en": "Node class",
+    "fr": "Classe de nœud"
+  },
+  "Bindings": {
+    "en": "Bindings",
+    "fr": "Liaisons"
+  },
+  "Timeout seconds": {
+    "en": "Timeout (seconds)",
+    "fr": "Délai maximal (secondes)"
+  },
+  "Size mode": {
+    "en": "Size mode",
+    "fr": "Mode de taille"
+  },
+  "Preset": {
+    "en": "Preset",
+    "fr": "Préréglage"
+  },
+  "Projection": {
+    "en": "Projection",
+    "fr": "Projection"
+  },
+  "Format": {
+    "en": "Format",
+    "fr": "Format"
+  },
+  "Encoder preset": {
+    "en": "Encoder preset",
+    "fr": "Préréglage de l’encodeur"
+  },
+  "Cq": {
+    "en": "Constant quality (CQ)",
+    "fr": "Qualité constante (CQ)"
+  },
+  "Bframes": {
+    "en": "B-frames",
+    "fr": "Images B"
+  },
+  "Segment frames": {
+    "en": "Segment frames",
+    "fr": "Images par segment"
+  },
+  "Hdr policy": {
+    "en": "HDR policy",
+    "fr": "Gestion du HDR"
+  },
+  "Copy subtitles": {
+    "en": "Copy subtitles",
+    "fr": "Copier les sous-titres"
+  },
+  "Rtx vsr": {
+    "en": "RTX Video Super Resolution",
+    "fr": "RTX Video Super Resolution"
+  },
+  "Dlss sr": {
+    "en": "DLSS Super Resolution",
+    "fr": "DLSS Super Resolution"
+  },
+  "Dlss5": {
+    "en": "DLSS 5 denoising",
+    "fr": "Débruitage DLSS 5"
+  },
+  "Dlss sr mode": {
+    "en": "DLSS SR mode",
+    "fr": "Mode DLSS SR"
+  },
+  "Dlss style": {
+    "en": "DLSS style",
+    "fr": "Style DLSS"
+  },
+  "Dlss strength": {
+    "en": "DLSS strength",
+    "fr": "Intensité DLSS"
+  },
+  "Nr flow quality": {
+    "en": "NR optical flow quality",
+    "fr": "Qualité du flux optique (NR)"
+  },
+  "Sr flow quality": {
+    "en": "SR optical flow quality",
+    "fr": "Qualité du flux optique (SR)"
+  },
+  "Chain order": {
+    "en": "Effect order",
+    "fr": "Ordre des effets"
+  },
+  "Denoise": {
+    "en": "Denoise",
+    "fr": "Débruitage"
+  },
+  "Sharpen": {
+    "en": "Sharpen",
+    "fr": "Netteté"
+  },
+  "Content preset": {
+    "en": "Content preset",
+    "fr": "Type de contenu"
+  },
+  "Scale filter": {
+    "en": "Scale filter",
+    "fr": "Filtre de redimensionnement"
+  },
+  "Reshade": {
+    "en": "ReShade",
+    "fr": "ReShade"
+  },
+  "Reshade mix": {
+    "en": "ReShade mix",
+    "fr": "Mélange ReShade"
+  },
+  "Reshade preset": {
+    "en": "ReShade preset",
+    "fr": "Préréglage ReShade"
+  },
+  "Reshade shaders": {
+    "en": "ReShade shaders folder",
+    "fr": "Dossier des shaders ReShade"
+  },
+  "Reshade textures": {
+    "en": "ReShade textures folder",
+    "fr": "Dossier des textures ReShade"
+  },
+  "Gpu backend": {
+    "en": "GPU backend",
+    "fr": "Moteur GPU"
+  },
+  "Vram gib": {
+    "en": "VRAM (GiB)",
+    "fr": "VRAM (Gio)"
+  },
+  "Task": {
+    "en": "Task",
+    "fr": "Tâche"
+  },
+  "Prompt": {
+    "en": "Prompt",
+    "fr": "Prompt"
+  },
+  "Aspect": {
+    "en": "Aspect ratio",
+    "fr": "Format d’image"
+  },
+  "Short edge": {
+    "en": "Short edge (pixels)",
+    "fr": "Petit côté (pixels)"
+  },
+  "Sampler": {
+    "en": "Sampler",
+    "fr": "Échantillonneur"
+  },
+  "Scheduler": {
+    "en": "Scheduler",
+    "fr": "Planificateur"
+  },
+  "Shift video": {
+    "en": "Video shift",
+    "fr": "Décalage vidéo"
+  },
+  "Shift audio": {
+    "en": "Audio shift",
+    "fr": "Décalage audio"
+  },
+  "First frame": {
+    "en": "First frame",
+    "fr": "Première image"
+  },
+  "Last frame": {
+    "en": "Last frame",
+    "fr": "Dernière image"
+  },
+  "Guides": {
+    "en": "Guides",
+    "fr": "Guides"
+  },
+  "References": {
+    "en": "References",
+    "fr": "Références"
+  },
+  "Ref image size": {
+    "en": "Reference image size",
+    "fr": "Taille des images de référence"
+  },
+  "Control": {
+    "en": "Control",
+    "fr": "Contrôle"
+  },
+  "Acceleration": {
+    "en": "Acceleration",
+    "fr": "Accélération"
+  },
+  "Loras": {
+    "en": "LoRAs",
+    "fr": "LoRA"
+  },
+  "Text encoder device": {
+    "en": "Text encoder device",
+    "fr": "Périphérique de l’encodeur de texte"
+  },
+  "Crf": {
+    "en": "Quality (CRF)",
+    "fr": "Qualité (CRF)"
+  },
+  "Connection": {
+    "en": "Connection",
+    "fr": "Connexion"
+  },
+  "Output name": {
+    "en": "Output name",
+    "fr": "Nom de sortie"
+  },
+  "Shots": {
+    "en": "Shots",
+    "fr": "Plans"
+  },
+  "Chain": {
+    "en": "Chain",
+    "fr": "Enchaînement"
+  },
+  "Transition": {
+    "en": "Transition",
+    "fr": "Transition"
+  },
+  "Use interpretation": {
+    "en": "Use interpretation",
+    "fr": "Utiliser l’interprétation"
+  },
+  "Rewrite": {
+    "en": "Rewrite",
+    "fr": "Réécriture"
+  },
+  "Provider": {
+    "en": "Provider",
+    "fr": "Fournisseur"
+  },
+  "Transport": {
+    "en": "Transport",
+    "fr": "Transport"
+  },
+  "Instructions": {
+    "en": "Instructions",
+    "fr": "Instructions"
+  },
+  "Memory max refs": {
+    "en": "Memory: maximum references",
+    "fr": "Mémoire : références maximum"
+  },
+  "Memory threshold": {
+    "en": "Memory: similarity threshold",
+    "fr": "Mémoire : seuil de similarité"
+  },
+  "Memory characters": {
+    "en": "Memory: characters",
+    "fr": "Mémoire : personnages"
+  },
+  "Memory interval": {
+    "en": "Memory: interval",
+    "fr": "Mémoire : intervalle"
+  },
+  "Film": {
+    "en": "Film",
+    "fr": "Film"
+  },
+  "Segment seeds": {
+    "en": "Segment seeds",
+    "fr": "Graines des segments"
+  },
+  "Second pass": {
+    "en": "Second pass",
+    "fr": "Seconde passe"
+  },
+  "Second pass high steps": {
+    "en": "Second pass: high-noise steps",
+    "fr": "Seconde passe : étapes à bruit élevé"
+  },
+  "Continue audio": {
+    "en": "Continue audio",
+    "fr": "Continuer l’audio"
+  },
+  "Reuse": {
+    "en": "Reuse",
+    "fr": "Réutiliser"
+  },
+  "Lossless": {
+    "en": "Lossless",
+    "fr": "Sans perte"
+  },
+  "Film name": {
+    "en": "Film name",
+    "fr": "Nom du film"
+  },
+  "Check bridge": {
+    "en": "Check the GPU bridge",
+    "fr": "Vérifier le pont GPU"
+  },
+  "Frame": {
+    "en": "Frame",
+    "fr": "Image"
+  },
+  "Crossfade": {
+    "en": "Crossfade",
+    "fr": "Fondu enchaîné"
+  },
+  "Reset edits": {
+    "en": "Reset edits",
+    "fr": "Annuler les modifications"
+  },
+  "Shot": {
+    "en": "Shot",
+    "fr": "Plan"
+  },
+  "Action": {
+    "en": "Action",
+    "fr": "Action"
+  },
+  "Entry": {
+    "en": "Entry",
+    "fr": "Entrée"
+  },
+  "Place": {
+    "en": "Place",
+    "fr": "Lieu"
+  },
+  "Detect": {
+    "en": "Detect",
+    "fr": "Détecter"
+  },
+  "Input video": {
+    "en": "Input video",
+    "fr": "Vidéo d’entrée"
+  },
+  "Frame selection": {
+    "en": "Frame selection",
+    "fr": "Sélection des images"
+  },
+  "Maximum frames": {
+    "en": "Maximum frames",
+    "fr": "Images maximum"
+  },
+  "Sampling FPS": {
+    "en": "Sampling FPS",
+    "fr": "Images/s d’échantillonnage"
+  },
+  "Frame skip": {
+    "en": "Frame skip",
+    "fr": "Saut d’images"
+  },
+  "Input resolution (long edge)": {
+    "en": "Input resolution (long edge)",
+    "fr": "Résolution d’entrée (grand côté)"
+  },
+  "Blur threshold": {
+    "en": "Blur threshold",
+    "fr": "Seuil de flou"
+  },
+  "Adaptive motion threshold": {
+    "en": "Adaptive motion threshold",
+    "fr": "Seuil de mouvement adaptatif"
+  },
+  "Dynamic detection threshold": {
+    "en": "Dynamic detection threshold",
+    "fr": "Seuil de détection dynamique"
+  },
+  "Duration limit (seconds)": {
+    "en": "Duration limit (seconds)",
+    "fr": "Durée maximale (secondes)"
+  },
+  "Temporal representation": {
+    "en": "Temporal representation",
+    "fr": "Représentation temporelle"
+  },
+  "Sequence FPS": {
+    "en": "Sequence FPS",
+    "fr": "Images/s de la séquence"
+  },
+  "Optimization steps per frame": {
+    "en": "Optimization steps per frame",
+    "fr": "Étapes d’optimisation par image"
+  },
+  "Sequence frame limit": {
+    "en": "Sequence frame limit",
+    "fr": "Limite d’images de la séquence"
+  },
+  "Camera reconstruction": {
+    "en": "Camera reconstruction",
+    "fr": "Reconstruction de la caméra"
+  },
+  "Scene mode": {
+    "en": "Scene mode",
+    "fr": "Mode de scène"
+  },
+  "Imagine unseen regions": {
+    "en": "Imagine unseen regions",
+    "fr": "Imaginer les zones non vues"
+  },
+  "Scene continuation description": {
+    "en": "Scene continuation description",
+    "fr": "Description de la suite de la scène"
+  },
+  "Completion steps": {
+    "en": "Completion steps",
+    "fr": "Étapes de complétion"
+  },
+  "Completion guidance": {
+    "en": "Completion guidance",
+    "fr": "Guidage de la complétion"
+  },
+  "Generated view size": {
+    "en": "Generated view size",
+    "fr": "Taille des vues générées"
+  },
+  "Assumed horizontal FOV": {
+    "en": "Assumed horizontal FOV",
+    "fr": "Champ de vision horizontal supposé"
+  },
+  "Assumed median depth": {
+    "en": "Assumed median depth",
+    "fr": "Profondeur médiane supposée"
+  },
+  "Fixed camera motion threshold": {
+    "en": "Fixed camera motion threshold",
+    "fr": "Seuil de mouvement pour caméra fixe"
+  },
+  "Allow static fallback": {
+    "en": "Allow static fallback",
+    "fr": "Autoriser le repli statique"
+  },
+  "Prioritize static background": {
+    "en": "Prioritize static background",
+    "fr": "Privilégier l’arrière-plan statique"
+  },
+  "Depth backend": {
+    "en": "Depth backend",
+    "fr": "Moteur de profondeur"
+  },
+  "Compatible local depth weights": {
+    "en": "Compatible local depth weights",
+    "fr": "Poids de profondeur locaux compatibles"
+  },
+  "Depth input size": {
+    "en": "Depth input size",
+    "fr": "Taille d’entrée de la profondeur"
+  },
+  "Depth constraint weight": {
+    "en": "Depth constraint weight",
+    "fr": "Poids de la contrainte de profondeur"
+  },
+  "Gaussian count": {
+    "en": "Gaussian count",
+    "fr": "Nombre de gaussiennes"
+  },
+  "SH degree": {
+    "en": "SH degree",
+    "fr": "Degré SH"
+  },
+  "Quality preset": {
+    "en": "Quality preset",
+    "fr": "Préréglage de qualité"
+  },
+  "Training iterations": {
+    "en": "Training iterations",
+    "fr": "Itérations d’entraînement"
+  },
+  "Position learning rate": {
+    "en": "Position learning rate",
+    "fr": "Taux d’apprentissage des positions"
+  },
+  "Motion learning rate": {
+    "en": "Motion learning rate",
+    "fr": "Taux d’apprentissage du mouvement"
+  },
+  "Motion regularization": {
+    "en": "Motion regularization",
+    "fr": "Régularisation du mouvement"
+  },
+  "Temporal window": {
+    "en": "Temporal window",
+    "fr": "Fenêtre temporelle"
+  },
+  "CUDA GPU index": {
+    "en": "CUDA GPU index",
+    "fr": "Index du GPU CUDA"
+  },
+  "CPU threads": {
+    "en": "CPU threads",
+    "fr": "Threads CPU"
+  },
+  "SIFT features": {
+    "en": "SIFT features",
+    "fr": "Points SIFT"
+  },
+  "Minimum registered cameras": {
+    "en": "Minimum registered cameras",
+    "fr": "Caméras enregistrées minimum"
+  },
+  "Export format": {
+    "en": "Export format",
+    "fr": "Format d’export"
+  },
+  "Build PC viewer": {
+    "en": "Build PC viewer",
+    "fr": "Créer la visionneuse PC"
+  },
+  "Build Quest viewer": {
+    "en": "Build Quest viewer",
+    "fr": "Créer la visionneuse Quest"
+  },
+  "Views per layer": {
+    "en": "Views per layer",
+    "fr": "Vues par couche"
+  },
+  "Pitch layers": {
+    "en": "Pitch layers",
+    "fr": "Couches d’inclinaison"
+  },
+  "Starting yaw": {
+    "en": "Starting yaw",
+    "fr": "Lacet de départ"
+  },
+  "Yaw coverage": {
+    "en": "Yaw coverage",
+    "fr": "Couverture en lacet"
+  },
+  "Reference context packing": {
+    "en": "Reference context packing",
+    "fr": "Regroupement du contexte de référence"
+  },
+  "Target context routing": {
+    "en": "Target context routing",
+    "fr": "Routage du contexte cible"
+  },
+  "Turbo model": {
+    "en": "Turbo model",
+    "fr": "Modèle turbo"
+  },
+  "CUDA devices": {
+    "en": "CUDA devices",
+    "fr": "Périphériques CUDA"
+  },
+  "Attention backend": {
+    "en": "Attention backend",
+    "fr": "Moteur d’attention"
+  },
+  "Preserve source cadence": {
+    "en": "Preserve source cadence",
+    "fr": "Conserver la cadence source"
+  },
+  "Target FPS": {
+    "en": "Target FPS",
+    "fr": "Images/s cible"
+  },
+  "Clip start (seconds)": {
+    "en": "Clip start (seconds)",
+    "fr": "Début de l’extrait (secondes)"
+  },
+  "Local 4DAnyone checkpoint": {
+    "en": "Local 4DAnyone checkpoint",
+    "fr": "Checkpoint 4DAnyone local"
+  },
+  "Local body regressor": {
+    "en": "Local body regressor",
+    "fr": "Régresseur corporel local"
+  },
+  "Start time (seconds)": {
+    "en": "Start time (seconds)",
+    "fr": "Début (secondes)"
+  },
+  "Excerpt duration (seconds)": {
+    "en": "Excerpt duration (seconds)",
+    "fr": "Durée de l’extrait (secondes)"
+  },
+  "SHARP sampling FPS": {
+    "en": "SHARP sampling FPS",
+    "fr": "Images/s d’échantillonnage SHARP"
+  },
+  "Assumed focal length (35 mm equivalent)": {
+    "en": "Assumed focal length (35 mm equivalent)",
+    "fr": "Focale supposée (équivalent 35 mm)"
+  },
+  "Local SHARP checkpoint": {
+    "en": "Local SHARP checkpoint",
+    "fr": "Checkpoint SHARP local"
+  },
+  "Export each frame as PLY": {
+    "en": "Export each frame as PLY",
+    "fr": "Exporter chaque image en PLY"
+  },
+  "Temporal context frames": {
+    "en": "Temporal context frames",
+    "fr": "Images de contexte temporel"
+  },
+  "Animation FPS": {
+    "en": "Animation FPS",
+    "fr": "Images/s de l’animation"
+  },
+  "Video file": {
+    "en": "Video file",
+    "fr": "Fichier vidéo"
+  },
+  "Duration seconds": {
+    "en": "Duration (seconds)",
+    "fr": "Durée (secondes)"
+  },
+  "Write depth preview": {
+    "en": "Write depth preview",
+    "fr": "Écrire un aperçu de profondeur"
+  },
+  "Write anaglyph preview": {
+    "en": "Write anaglyph preview",
+    "fr": "Écrire un aperçu anaglyphe"
+  },
+  "Preview seconds": {
+    "en": "Preview duration (seconds)",
+    "fr": "Durée de l’aperçu (secondes)"
+  },
+  "Keep intermediate": {
+    "en": "Keep intermediate files",
+    "fr": "Conserver les fichiers intermédiaires"
+  },
+  "Output format": {
+    "en": "Output format",
+    "fr": "Format de sortie"
+  },
+  "Eye mode": {
+    "en": "Eye mode",
+    "fr": "Mode des yeux"
+  },
+  "Depth strength": {
+    "en": "Depth strength",
+    "fr": "Intensité de la profondeur"
+  },
+  "Max disparity percent": {
+    "en": "Maximum disparity (%)",
+    "fr": "Disparité maximale (%)"
+  },
+  "Convergence": {
+    "en": "Convergence",
+    "fr": "Convergence"
+  },
+  "Depth floor": {
+    "en": "Depth floor",
+    "fr": "Plancher de profondeur"
+  },
+  "Depth ceiling": {
+    "en": "Depth ceiling",
+    "fr": "Plafond de profondeur"
+  },
+  "Disparity gamma": {
+    "en": "Disparity gamma",
+    "fr": "Gamma de disparité"
+  },
+  "Comfort mode": {
+    "en": "Comfort mode",
+    "fr": "Mode confort"
+  },
+  "Supersample factor": {
+    "en": "Supersample factor",
+    "fr": "Facteur de suréchantillonnage"
+  },
+  "Depth sharpness": {
+    "en": "Depth sharpness",
+    "fr": "Netteté de la profondeur"
+  },
+  "Splat softness": {
+    "en": "Splat softness",
+    "fr": "Douceur des splats"
+  },
+  "Depth encoder": {
+    "en": "Depth encoder",
+    "fr": "Encodeur de profondeur"
+  },
+  "Depth max resolution": {
+    "en": "Depth maximum resolution",
+    "fr": "Résolution maximale de la profondeur"
+  },
+  "Depth window frames": {
+    "en": "Depth window (frames)",
+    "fr": "Fenêtre de profondeur (images)"
+  },
+  "Segment overlap": {
+    "en": "Segment overlap",
+    "fr": "Chevauchement des segments"
+  },
+  "Temporal strength": {
+    "en": "Temporal strength",
+    "fr": "Intensité temporelle"
+  },
+  "Scene cut threshold": {
+    "en": "Scene cut threshold",
+    "fr": "Seuil de changement de plan"
+  },
+  "Normalization": {
+    "en": "Normalization",
+    "fr": "Normalisation"
+  },
+  "Depth percentile low": {
+    "en": "Depth low percentile",
+    "fr": "Percentile bas de profondeur"
+  },
+  "Depth percentile high": {
+    "en": "Depth high percentile",
+    "fr": "Percentile haut de profondeur"
+  },
+  "Inpainting backend": {
+    "en": "Inpainting backend",
+    "fr": "Moteur de remplissage"
+  },
+  "Inpainting quality": {
+    "en": "Inpainting quality",
+    "fr": "Qualité du remplissage"
+  },
+  "Background search frames": {
+    "en": "Background search frames",
+    "fr": "Images de recherche d’arrière-plan"
+  },
+  "Occlusion dilate": {
+    "en": "Occlusion dilation",
+    "fr": "Dilatation des occlusions"
+  },
+  "Hole feather": {
+    "en": "Hole feathering",
+    "fr": "Adoucissement des trous"
+  },
+  "External output layout": {
+    "en": "External output layout",
+    "fr": "Disposition de sortie externe"
+  },
+  "Scene prompt": {
+    "en": "Scene prompt",
+    "fr": "Prompt de scène"
+  },
+  "Consistency threshold": {
+    "en": "Consistency threshold",
+    "fr": "Seuil de cohérence"
+  },
+  "Upscale enabled": {
+    "en": "Upscaling",
+    "fr": "Agrandissement"
+  },
+  "Upscale stage": {
+    "en": "Upscaling stage",
+    "fr": "Étape d’agrandissement"
+  },
+  "Upscale tile": {
+    "en": "Upscaling tile",
+    "fr": "Tuile d’agrandissement"
+  },
+  "Upscale tile overlap": {
+    "en": "Upscaling tile overlap",
+    "fr": "Chevauchement des tuiles d’agrandissement"
+  },
+  "Target width": {
+    "en": "Target width",
+    "fr": "Largeur cible"
+  },
+  "Target height": {
+    "en": "Target height",
+    "fr": "Hauteur cible"
+  },
+  "Resize mode": {
+    "en": "Resize mode",
+    "fr": "Mode de redimensionnement"
+  },
+  "Container": {
+    "en": "Container",
+    "fr": "Conteneur"
+  },
+  "Video codec": {
+    "en": "Video codec",
+    "fr": "Codec vidéo"
+  },
+  "Quality crf": {
+    "en": "Quality (CRF)",
+    "fr": "Qualité (CRF)"
+  },
+  "Encoder threads": {
+    "en": "Encoder threads",
+    "fr": "Threads de l’encodeur"
+  },
+  "Pixel format": {
+    "en": "Pixel format",
+    "fr": "Format de pixel"
+  },
+  "Output fps": {
+    "en": "Output FPS",
+    "fr": "Images/s de sortie"
+  },
+  "Vr metadata": {
+    "en": "VR metadata",
+    "fr": "Métadonnées VR"
+  },
+  "Sample count": {
+    "en": "Sample count",
+    "fr": "Nombre d’échantillons"
+  },
+  "Run depth": {
+    "en": "Run the depth model",
+    "fr": "Exécuter le modèle de profondeur"
+  },
+  "Save depth arrays": {
+    "en": "Save depth arrays",
+    "fr": "Enregistrer les tableaux de profondeur"
+  },
+  "Left video": {
+    "en": "Left video",
+    "fr": "Vidéo gauche"
+  },
+  "Right video": {
+    "en": "Right video",
+    "fr": "Vidéo droite"
+  },
+  "Probe engine": {
+    "en": "Probe engine",
+    "fr": "Tester le moteur"
+  },
+  "Base": {
+    "en": "Base",
+    "fr": "Base"
+  },
+  "Install node packs": {
+    "en": "Install node packs",
+    "fr": "Installer les paquets de nœuds"
+  },
+  "Accept third party code": {
+    "en": "Accept third-party code",
+    "fr": "Accepter le code tiers"
+  },
+  "Download models": {
+    "en": "Download models",
+    "fr": "Télécharger les modèles"
+  },
+  "Refresh catalogs": {
+    "en": "Refresh catalogs",
+    "fr": "Actualiser les catalogues"
+  },
+  "Workflowid": {
+    "en": "Workflow ID",
+    "fr": "Identifiant du workflow"
+  },
+  "Randomize seeds": {
+    "en": "Randomize seeds",
+    "fr": "Graines aléatoires"
+  },
+  "Bypass nodes": {
+    "en": "Bypass nodes",
+    "fr": "Nœuds ignorés"
+  },
+  "Import": {
+    "en": "Import",
+    "fr": "Importer"
+  },
+  "Include models": {
+    "en": "Include models",
+    "fr": "Inclure les modèles"
+  },
+  "Zip": {
+    "en": "ZIP",
+    "fr": "ZIP"
+  },
+  "Probe": {
+    "en": "Probe",
+    "fr": "Tester"
+  },
+  "VR 180°": {
+    "en": "VR 180°",
+    "fr": "VR 180°"
+  },
+  "VR 360°": {
+    "en": "VR 360°",
+    "fr": "VR 360°"
+  },
+  "Side-by-Side half width (most common for VR players)": {
+    "en": "Side-by-Side half width (most common for VR players)",
+    "fr": "Côte à côte, demi-largeur (le plus courant pour les lecteurs VR)"
+  },
+  "Side-by-Side full width (two full frames, widest file)": {
+    "en": "Side-by-Side full width (two full frames, widest file)",
+    "fr": "Côte à côte, pleine largeur (deux images complètes, fichier le plus large)"
+  },
+  "Top-Bottom half height": {
+    "en": "Top-Bottom half height",
+    "fr": "Haut-bas, demi-hauteur"
+  },
+  "Top-Bottom full height": {
+    "en": "Top-Bottom full height",
+    "fr": "Haut-bas, pleine hauteur"
+  },
+  "Two files, one per eye": {
+    "en": "Two files, one per eye",
+    "fr": "Deux fichiers, un par œil"
+  },
+  "Single red/cyan file, for checking depth without a headset": {
+    "en": "Single red/cyan file, for checking depth without a headset",
+    "fr": "Un fichier rouge/cyan, pour vérifier la profondeur sans casque"
+  },
+  "Report configured engines, local model references and available media binaries.": {
+    "en": "Report configured engines, local model references and available media binaries.",
+    "fr": "Indique les moteurs configurés, les références de modèles locaux et les binaires multimédias disponibles."
+  },
+  "Query the configured ComfyUI server for node schemas and model choices.": {
+    "en": "Query the configured ComfyUI server for node schemas and model choices.",
+    "fr": "Interroge le serveur ComfyUI configuré sur les schémas de nœuds et les modèles disponibles."
+  },
+  "Generate a 4-15 s video with its stereo sound on the GPU bridge: text only (T2VA), from a first and/or last frame (FL2VA), from references (Ref2VA), with timed guides and an optional ControlNet video. Local files are uploaded automatically; the result MP4 and its last frame are returned.": {
+    "en": "Generate a 4-15 s video with its stereo sound on the GPU bridge: text only (T2VA), from a first and/or last frame (FL2VA), from references (Ref2VA), with timed guides and an optional ControlNet video. Local files are uploaded automatically; the result MP4 and its last frame are returned.",
+    "fr": "Génère une vidéo de 4 à 15 s avec son son stéréo sur le pont GPU : texte seul (T2VA), depuis une première et/ou dernière image (FL2VA), depuis des références (Ref2VA), avec des guides minutés et une vidéo ControlNet facultative. Les fichiers locaux sont envoyés automatiquement ; le MP4 obtenu et sa dernière image sont renvoyés."
+  },
+  "Run a workflow (JSON file path, a name from data/workflows, or an inline object): chained generations, frame extraction, trims and concatenation, as one job.": {
+    "en": "Run a workflow (JSON file path, a name from data/workflows, or an inline object): chained generations, frame extraction, trims and concatenation, as one job.",
+    "fr": "Exécute un workflow (chemin d’un fichier JSON, nom dans data/workflows ou objet en ligne) : générations enchaînées, extraction d’images, découpes et assemblage, en une seule tâche."
+  },
+  "Turn a scene package exported by the CyMiniMaxH3 Unreal plugin (scene.json + renders) into a workflow and run it: one generation per shot, camera path and dialogue written into the prompts, keyframes and control passes from the scene, then one film.": {
+    "en": "Turn a scene package exported by the CyMiniMaxH3 Unreal plugin (scene.json + renders) into a workflow and run it: one generation per shot, camera path and dialogue written into the prompts, keyframes and control passes from the scene, then one film.",
+    "fr": "Transforme un paquet de scène exporté par le plugin Unreal CyMiniMaxH3 (scene.json + rendus) en workflow et l’exécute : une génération par plan, trajectoire de caméra et dialogues écrits dans les prompts, images clés et passes de contrôle issues de la scène, puis un film."
+  },
+  "Generate a whole film planned by CyTools Storyboard (film.json): one MiniMax H3 segment per panel, each starting on the previous segment's last frames so places, characters, light and sound continue across cuts (Timeline Director Drift-Control), rendered segment by segment to disk on the GPU. Unchanged segments of earlier runs of the same film are reused: an interrupted film resumes, an edited segment re-samples only itself and what follows.": {
+    "en": "Generate a whole film planned by CyTools Storyboard (film.json): one MiniMax H3 segment per panel, each starting on the previous segment's last frames so places, characters, light and sound continue across cuts (Timeline Director Drift-Control), rendered segment by segment to disk on the GPU. Unchanged segments of earlier runs of the same film are reused: an interrupted film resumes, an edited segment re-samples only itself and what follows.",
+    "fr": "Génère un film complet planifié par CyTools Storyboard (film.json) : un segment MiniMax H3 par case, chacun partant des dernières images du précédent pour que lieux, personnages, lumière et son se poursuivent d’un plan à l’autre (Timeline Director Drift-Control), rendu segment par segment sur disque côté GPU. Les segments inchangés des exécutions précédentes du même film sont réutilisés : un film interrompu reprend, un segment modifié ne recalcule que lui-même et la suite."
+  },
+  "Check a film.json with the same rules as the GPU side (segment windows on the 5 + 17n grid, overlaps, pictures) and summarise it: segments, real durations, prompts, estimated time. Uploads nothing.": {
+    "en": "Check a film.json with the same rules as the GPU side (segment windows on the 5 + 17n grid, overlaps, pictures) and summarise it: segments, real durations, prompts, estimated time. Uploads nothing.",
+    "fr": "Vérifie un film.json avec les mêmes règles que le côté GPU (fenêtres de segments sur la grille 5 + 17n, chevauchements, images) et le résume : segments, durées réelles, prompts, temps estimé. N’envoie rien."
+  },
+  "Normalise a generation request exactly as the GPU side will (canvas, frame count, task), and, when a bridge is reachable, list missing model files and an estimated duration. Uploads nothing.": {
+    "en": "Normalise a generation request exactly as the GPU side will (canvas, frame count, task), and, when a bridge is reachable, list missing model files and an estimated duration. Uploads nothing.",
+    "fr": "Normalise une demande de génération exactement comme le côté GPU (cadre, nombre d’images, tâche) et, si un pont est joignable, liste les fichiers de modèles manquants et une durée estimée. N’envoie rien."
+  },
+  "Save one frame of a video as PNG (negative time or frame -1 = from the end).": {
+    "en": "Save one frame of a video as PNG (negative time or frame -1 = from the end).",
+    "fr": "Enregistre une image d’une vidéo en PNG (temps négatif ou image -1 = depuis la fin)."
+  },
+  "Concatenate clips (picture and sound) with cuts or crossfades.": {
+    "en": "Concatenate clips (picture and sound) with cuts or crossfades.",
+    "fr": "Assemble des clips (image et son) avec des coupes franches ou des fondus enchaînés."
+  },
+  "State of the configured GPU bridge: GPU, profile, engine, installed model files, disk, queue. Model installation itself is done by the user in the application (licence confirmation).": {
+    "en": "State of the configured GPU bridge: GPU, profile, engine, installed model files, disk, queue. Model installation itself is done by the user in the application (licence confirmation).",
+    "fr": "État du pont GPU configuré : GPU, profil, moteur, fichiers de modèles installés, disque, file d’attente. L’installation des modèles se fait par l’utilisateur dans l’application (confirmation de licence)."
+  },
+  "Workflows shipped with the Tool and saved by the user.": {
+    "en": "Workflows shipped with the Tool and saved by the user.",
+    "fr": "Workflows fournis avec le Tool et enregistrés par l’utilisateur."
+  },
+  "Licence confirmation, configured connections, local ffmpeg and versions. No network call.": {
+    "en": "Licence confirmation, configured connections, local ffmpeg and versions. No network call.",
+    "fr": "Confirmation de licence, connexions configurées, ffmpeg local et versions. Aucun appel réseau."
+  },
+  "Read a scene package and write, per shot, what the schematic blocking means: layout (where set pieces and characters are in the frame, how far) and a timeline of events (enters, walks towards/away/across, stops, turns, leaves), the camera motion, dialogue, in the MiniMax H3 prompt layout. Rules first; rewrite=\"llm\" asks an LLM to turn it into fluent prose, then checks that sections, dialogue, labels and cut times are intact (falls back to the rules text otherwise). Saves interpretation.json next to scene.json; prompts edited by the user are kept. No generation.": {
+    "en": "Read a scene package and write, per shot, what the schematic blocking means: layout (where set pieces and characters are in the frame, how far) and a timeline of events (enters, walks towards/away/across, stops, turns, leaves), the camera motion, dialogue, in the MiniMax H3 prompt layout. Rules first; rewrite=\"llm\" asks an LLM to turn it into fluent prose, then checks that sections, dialogue, labels and cut times are intact (falls back to the rules text otherwise). Saves interpretation.json next to scene.json; prompts edited by the user are kept. No generation.",
+    "fr": "Lit un paquet de scène et décrit, plan par plan, ce que signifie le blocking schématique : disposition (où se trouvent décors et personnages dans le cadre, à quelle distance) et chronologie des événements (entre, s’approche/s’éloigne/traverse, s’arrête, se retourne, sort), mouvement de caméra et dialogues, au format de prompt MiniMax H3. Règles d’abord ; rewrite=\"llm\" demande à un LLM d’en faire une prose fluide, puis vérifie que sections, dialogues, étiquettes et temps de coupe sont intacts (sinon retour au texte des règles). Enregistre interpretation.json à côté de scene.json ; les prompts modifiés par l’utilisateur sont conservés. Aucune génération."
+  },
+  "Replace the prompt that will be used for one shot of a scene package; later interpretations keep it.": {
+    "en": "Replace the prompt that will be used for one shot of a scene package; later interpretations keep it.",
+    "fr": "Remplace le prompt utilisé pour un plan d’un paquet de scène ; les interprétations suivantes le conservent."
+  },
+  "List, pin, unpin, delete or clear the frames and character views remembered for a project and level. Remembered frames are reused as references when a later shot sees the same place.": {
+    "en": "List, pin, unpin, delete or clear the frames and character views remembered for a project and level. Remembered frames are reused as references when a later shot sees the same place.",
+    "fr": "Liste, épingle, désépingle, supprime ou vide les images et vues de personnages mémorisées pour un projet et un niveau. Les images mémorisées servent de références quand un plan ultérieur montre le même lieu."
+  },
+  "Providers available for the prompt rewrite, with their availability on this machine.": {
+    "en": "Providers available for the prompt rewrite, with their availability on this machine.",
+    "fr": "Fournisseurs disponibles pour la réécriture des prompts, avec leur disponibilité sur cette machine."
+  },
+  "Reconstruct Gaussian scene": {
+    "en": "Reconstruct Gaussian scene",
+    "fr": "Reconstruire une scène gaussienne"
+  },
+  "Analyze video": {
+    "en": "Analyze video",
+    "fr": "Analyser la vidéo"
+  },
+  "Backend status": {
+    "en": "Backend status",
+    "fr": "État du moteur"
+  },
+  "4DAnyone - generate synchronized views": {
+    "en": "4DAnyone - generate synchronized views",
+    "fr": "4DAnyone - générer des vues synchronisées"
+  },
+  "4DAnyone - installation diagnostics": {
+    "en": "4DAnyone - installation diagnostics",
+    "fr": "4DAnyone - diagnostic de l’installation"
+  },
+  "Predict one Gaussian scene per selected video frame. No camera tracking, hidden completion or temporal training.": {
+    "en": "Predict one Gaussian scene per selected video frame. No camera tracking, hidden completion or temporal training.",
+    "fr": "Prédit une scène gaussienne par image vidéo sélectionnée. Sans suivi de caméra, complétion des zones cachées ni entraînement temporel."
+  },
+  "Check private runtime and official checkpoint presence; generation validates compatibility.": {
+    "en": "Check private runtime and official checkpoint presence; generation validates compatibility.",
+    "fr": "Vérifie la présence du runtime privé et du checkpoint officiel ; la génération valide la compatibilité."
+  },
+  "Compact timestamp-conditioned Gaussian reconstruction. 224x224 center crop; no generative hidden completion.": {
+    "en": "Compact timestamp-conditioned Gaussian reconstruction. 224x224 center crop; no generative hidden completion.",
+    "fr": "Reconstruction gaussienne compacte conditionnée par l’horodatage. Recadrage central 224x224 ; pas de complétion générative des zones cachées."
+  },
+  "Check C4G source and official checkpoint presence.": {
+    "en": "Check C4G source and official checkpoint presence.",
+    "fr": "Vérifie la présence des sources C4G et du checkpoint officiel."
+  },
+  "Convert a 2D video into a stereoscopic 3D video: temporally consistent depth, disparity, synthesis of the opposite view, disocclusion filling, optional upscaling and packing into a VR compatible file.": {
+    "en": "Convert a 2D video into a stereoscopic 3D video: temporally consistent depth, disparity, synthesis of the opposite view, disocclusion filling, optional upscaling and packing into a VR compatible file.",
+    "fr": "Convertit une vidéo 2D en vidéo 3D stéréoscopique : profondeur cohérente dans le temps, disparité, synthèse de la vue opposée, remplissage des désocclusions, agrandissement facultatif et assemblage dans un fichier compatible VR."
+  },
+  "Measure the source and report a confidence score, the stereo quality to expect and the artifact risks, with the parameters recommended for this clip. Runs the depth model on sampled frames only.": {
+    "en": "Measure the source and report a confidence score, the stereo quality to expect and the artifact risks, with the parameters recommended for this clip. Runs the depth model on sampled frames only.",
+    "fr": "Mesure la source et indique un score de confiance, la qualité stéréo attendue et les risques d’artefacts, avec les paramètres recommandés pour ce clip. N’exécute le modèle de profondeur que sur des images échantillonnées."
+  },
+  "Run only the temporally consistent depth stage and export the depth as a video and, optionally, as float16 arrays that another Tool can consume.": {
+    "en": "Run only the temporally consistent depth stage and export the depth as a video and, optionally, as float16 arrays that another Tool can consume.",
+    "fr": "Exécute seulement l’étape de profondeur cohérente dans le temps et exporte la profondeur en vidéo et, en option, en tableaux float16 utilisables par un autre Tool."
+  },
+  "Run the Real-ESRGAN upscaler alone on any video, before or after a stereo conversion. Accepts a packed stereo file as well.": {
+    "en": "Run the Real-ESRGAN upscaler alone on any video, before or after a stereo conversion. Accepts a packed stereo file as well.",
+    "fr": "Exécute l’agrandisseur Real-ESRGAN seul sur n’importe quelle vidéo, avant ou après une conversion stéréo. Accepte aussi un fichier stéréo assemblé."
+  },
+  "Pack an existing left/right pair into Side-by-Side, Top-Bottom or anaglyph, with the stereo layout tagged for VR players. No model is loaded.": {
+    "en": "Pack an existing left/right pair into Side-by-Side, Top-Bottom or anaglyph, with the stereo layout tagged for VR players. No model is loaded.",
+    "fr": "Assemble une paire gauche/droite existante en côte à côte, haut-bas ou anaglyphe, avec la disposition stéréo signalée aux lecteurs VR. Aucun modèle n’est chargé."
+  },
+  "Report the private interpreter, torch and CUDA, the ffmpeg build and its encoders, the engine checkouts, the installed model packs and the visible GPUs. Loads no model weights.": {
+    "en": "Report the private interpreter, torch and CUDA, the ffmpeg build and its encoders, the engine checkouts, the installed model packs and the visible GPUs. Loads no model weights.",
+    "fr": "Indique l’interpréteur privé, torch et CUDA, la version de ffmpeg et ses encodeurs, les sources des moteurs, les packs de modèles installés et les GPU visibles. Ne charge aucun poids de modèle."
+  },
+  "List compatible model formats, device capabilities and registered local model/LoRA references.": {
+    "en": "List compatible model formats, device capabilities and registered local model/LoRA references.",
+    "fr": "Liste les formats de modèles compatibles, les capacités des périphériques et les références de modèles/LoRA locaux enregistrées."
+  },
+  "Register an existing compatible local model or LoRA by reference; does not download or copy weights. Registration is shared by clients of this local Tool.": {
+    "en": "Register an existing compatible local model or LoRA by reference; does not download or copy weights. Registration is shared by clients of this local Tool.",
+    "fr": "Enregistre par référence un modèle ou LoRA local compatible existant ; ne télécharge ni ne copie les poids. L’enregistrement est partagé par les clients de ce Tool local."
+  },
+  "Import a ComfyUI workflow (graph saved by the editor, API prompt, or a .cyflow bundle). Analyses node packs, model files and exposable inputs; optionally installs missing node packs and downloads missing models.": {
+    "en": "Import a ComfyUI workflow (graph saved by the editor, API prompt, or a .cyflow bundle). Analyses node packs, model files and exposable inputs; optionally installs missing node packs and downloads missing models.",
+    "fr": "Importe un workflow ComfyUI (graphe enregistré par l’éditeur, prompt API ou paquet .cyflow). Analyse les paquets de nœuds, les fichiers de modèles et les entrées exposables ; installe en option les paquets de nœuds manquants et télécharge les modèles manquants."
+  },
+  "List imported workflows with their dependency summary.": {
+    "en": "List imported workflows with their dependency summary.",
+    "fr": "Liste les workflows importés avec le résumé de leurs dépendances."
+  },
+  "Full analysis of an imported workflow: node packs, models, inputs, outputs and current installation status.": {
+    "en": "Full analysis of an imported workflow: node packs, models, inputs, outputs and current installation status.",
+    "fr": "Analyse complète d’un workflow importé : paquets de nœuds, modèles, entrées, sorties et état actuel de l’installation."
+  },
+  "Execute an imported workflow on the configured ComfyUI server. Inputs are keyed as in inspect_workflow (n<node>_<input>); file inputs accept absolute local paths.": {
+    "en": "Execute an imported workflow on the configured ComfyUI server. Inputs are keyed as in inspect_workflow (n<node>_<input>); file inputs accept absolute local paths.",
+    "fr": "Exécute un workflow importé sur le serveur ComfyUI configuré. Les entrées sont nommées comme dans inspect_workflow (n<nœud>_<entrée>) ; les entrées de fichier acceptent des chemins locaux absolus."
+  },
+  "Read the ComfyUI workflow and/or API prompt embedded in an image (PNG text chunks, WebP/JPEG EXIF) or a video (VHS metadata comment). Writes them as JSON files and optionally imports the workflow.": {
+    "en": "Read the ComfyUI workflow and/or API prompt embedded in an image (PNG text chunks, WebP/JPEG EXIF) or a video (VHS metadata comment). Writes them as JSON files and optionally imports the workflow.",
+    "fr": "Lit le workflow ComfyUI et/ou le prompt API intégrés à une image (blocs texte PNG, EXIF WebP/JPEG) ou à une vidéo (commentaire de métadonnées VHS). Les écrit en fichiers JSON et importe le workflow en option."
+  },
+  "Export a workflow with everything needed to reproduce it elsewhere: graph, API prompt, node pack pins (version/commit/url), model list with SHA256 and URLs, engine revision. Optionally copies the model files.": {
+    "en": "Export a workflow with everything needed to reproduce it elsewhere: graph, API prompt, node pack pins (version/commit/url), model list with SHA256 and URLs, engine revision. Optionally copies the model files.",
+    "fr": "Exporte un workflow avec tout le nécessaire pour le reproduire ailleurs : graphe, prompt API, versions des paquets de nœuds (version/commit/url), liste des modèles avec SHA256 et URL, révision du moteur. Copie en option les fichiers de modèles."
+  },
+  "Move an imported workflow to data/workflows/.trash (never deleted).": {
+    "en": "Move an imported workflow to data/workflows/.trash (never deleted).",
+    "fr": "Déplace un workflow importé dans data/workflows/.trash (jamais supprimé)."
+  },
+  "State of the configured ComfyUI backend: reachability, version, embedded engine installation, installed node packs and model folders.": {
+    "en": "State of the configured ComfyUI backend: reachability, version, embedded engine installation, installed node packs and model folders.",
+    "fr": "État du moteur ComfyUI configuré : accessibilité, version, installation du moteur intégré, paquets de nœuds installés et dossiers de modèles."
+  },
+  "Scale-1 model to reduce block artifacts and ringing before resizing. Use an absolute path or sha256:<digest> from CyModelHub.": {
+    "en": "Scale-1 model to reduce block artifacts and ringing before resizing. Use an absolute path or sha256:<digest> from CyModelHub.",
+    "fr": "Modèle d’échelle 1 qui réduit les artefacts de blocs et les halos (ringing) avant le redimensionnement. Utilisez un chemin absolu ou sha256:<digest> depuis CyModelHub."
+  },
+  "Super-resolution model. Zero scale follows its native scale. Use an absolute path or sha256:<digest> from CyModelHub.": {
+    "en": "Super-resolution model. Zero scale follows its native scale. Use an absolute path or sha256:<digest> from CyModelHub.",
+    "fr": "Modèle de super-résolution. Une échelle de 0 suit son échelle native. Utilisez un chemin absolu ou sha256:<digest> depuis CyModelHub."
+  },
+  "Optional scale-1 restoration model applied after upscaling. Use an absolute path or sha256:<digest> from CyModelHub.": {
+    "en": "Optional scale-1 restoration model applied after upscaling. Use an absolute path or sha256:<digest> from CyModelHub.",
+    "fr": "Modèle de restauration facultatif d’échelle 1 appliqué après l’agrandissement. Utilisez un chemin absolu ou sha256:<digest> depuis CyModelHub."
+  },
+  "0 uses the upscale model scale, or 1 without a model. Without weights, scales above 1 use bicubic resizing.": {
+    "en": "0 uses the upscale model scale, or 1 without a model. Without weights, scales above 1 use bicubic resizing.",
+    "fr": "0 utilise l’échelle du modèle d’agrandissement, ou 1 sans modèle. Sans poids, les échelles supérieures à 1 utilisent un redimensionnement bicubique."
+  },
+  "Strength of the edge enhancement applied after the models.": {
+    "en": "Strength of the edge enhancement applied after the models.",
+    "fr": "Intensité du renforcement des contours appliqué après les modèles."
+  },
+  "Auto selects an available accelerator, falling back to CPU if none is available.": {
+    "en": "Auto selects an available accelerator, falling back to CPU if none is available.",
+    "fr": "Auto sélectionne un accélérateur disponible et se replie sur le CPU s’il n’y en a aucun."
+  },
+  "Device index in the GPU worker environment.": {
+    "en": "Device index in the GPU worker environment.",
+    "fr": "Index du périphérique dans l’environnement du worker GPU."
+  },
+  "Auto uses a fast precision supported by the hardware and checkpoint.": {
+    "en": "Auto uses a fast precision supported by the hardware and checkpoint.",
+    "fr": "Auto utilise une précision rapide prise en charge par le matériel et le checkpoint."
+  },
+  "Fraction of GPU memory currently free that the worker can use for this run.": {
+    "en": "Fraction of GPU memory currently free that the worker can use for this run.",
+    "fr": "Fraction de la mémoire GPU actuellement libre que le worker peut utiliser pour cette exécution."
+  },
+  "0 lets the worker select a batch size for the available memory.": {
+    "en": "0 lets the worker select a batch size for the available memory.",
+    "fr": "0 laisse le worker choisir une taille du lot adaptée à la mémoire disponible."
+  },
+  "0 picks a tile size for the available memory. Explicit tiles must be at least 64 pixels.": {
+    "en": "0 picks a tile size for the available memory. Explicit tiles must be at least 64 pixels.",
+    "fr": "0 choisit une taille de tuile adaptée à la mémoire disponible. Les tuiles explicites doivent faire au moins 64 pixels."
+  },
+  "Context pixels around model tiles. Increase it to reduce edge seams.": {
+    "en": "Context pixels around model tiles. Increase it to reduce edge seams.",
+    "fr": "Pixels de contexte autour des tuiles du modèle. Augmentez cette valeur pour réduire les raccords visibles aux bords."
+  },
+  "Start decoding at this timestamp.": {
+    "en": "Start decoding at this timestamp.",
+    "fr": "Commence le décodage à cet horodatage."
+  },
+  "0 processes the whole selected clip. Use a short limit to check a model.": {
+    "en": "0 processes the whole selected clip. Use a short limit to check a model.",
+    "fr": "0 traite tout le clip sélectionné. Utilisez une limite courte pour tester un modèle."
+  },
+  "0 uses the source nominal rate. A positive value at least 1 normalizes to this output frame rate.": {
+    "en": "0 uses the source nominal rate. A positive value at least 1 normalizes to this output frame rate.",
+    "fr": "0 utilise la cadence nominale de la source. Une valeur positive d’au moins 1 normalise la sortie à ce nombre d’images/s."
+  },
+  "Software H.264/HEVC/ProRes or an optional NVIDIA NVENC encoder.": {
+    "en": "Software H.264/HEVC/ProRes or an optional NVIDIA NVENC encoder.",
+    "fr": "Encodeur logiciel H.264/HEVC/ProRes ou encodeur NVIDIA NVENC facultatif."
+  },
+  "H.264/HEVC CRF or NVENC CQ. ProRes uses profile 422.": {
+    "en": "H.264/HEVC CRF or NVENC CQ. ProRes uses profile 422.",
+    "fr": "CRF H.264/HEVC ou CQ NVENC. ProRes utilise le profil 422."
+  },
+  "Upper bound for Torch CPU threads and the FFmpeg decoder and encoder.": {
+    "en": "Upper bound for Torch CPU threads and the FFmpeg decoder and encoder.",
+    "fr": "Limite supérieure des threads CPU de Torch ainsi que du décodeur et de l’encodeur FFmpeg."
+  },
+  "Include the first audio track when present, encoded as AAC.": {
+    "en": "Include the first audio track when present, encoded as AAC.",
+    "fr": "Inclut la première piste audio si elle existe, encodée en AAC."
+  },
+  "t2va = text only; fl2va = first and/or last frame (set automatically when a frame is given); ref2va = omni-reference (set automatically when references or a control video are given).": {
+    "en": "t2va = text only; fl2va = first and/or last frame (set automatically when a frame is given); ref2va = omni-reference (set automatically when references or a control video are given).",
+    "fr": "t2va = texte seul ; fl2va = première et/ou dernière image (défini automatiquement quand une image est fournie) ; ref2va = omni-référence (défini automatiquement quand des références ou une vidéo de contrôle sont fournies)."
+  },
+  "What happens, shot by shot. H3 follows its prompt guide best: integrated_multimodal_description / overall_soundscape / non_diegetic_music; dialogue as <d>[English] line</d>.": {
+    "en": "What happens, shot by shot. H3 follows its prompt guide best: integrated_multimodal_description / overall_soundscape / non_diegetic_music; dialogue as <d>[English] line</d>.",
+    "fr": "Ce qui se passe, plan par plan. H3 suit au mieux son guide de prompt : integrated_multimodal_description / overall_soundscape / non_diegetic_music ; dialogues sous la forme <d>[English] réplique</d>."
+  },
+  "Seconds (4-15). Snapped up to the 17k+5 frame grid at 24 fps.": {
+    "en": "Seconds (4-15). Snapped up to the 17k+5 frame grid at 24 fps.",
+    "fr": "Secondes (4-15). Arrondi vers le haut à la grille de 17k+5 images à 24 images/s."
+  },
+  "auto follows the first/last frame, else 16:9.": {
+    "en": "auto follows the first/last frame, else 16:9.",
+    "fr": "auto suit la première/dernière image, sinon 16:9."
+  },
+  "Short edge in pixels. 768 is the trained size; 544 is about 2x faster for drafts.": {
+    "en": "Short edge in pixels. 768 is the trained size; 544 is about 2x faster for drafts.",
+    "fr": "Petit côté en pixels. 768 est la taille d’entraînement ; 544 est environ 2x plus rapide pour les brouillons."
+  },
+  "Explicit width (with height), overrides aspect/short_edge.": {
+    "en": "Explicit width (with height), overrides aspect/short_edge.",
+    "fr": "Largeur explicite (avec la hauteur), remplace aspect/short_edge."
+  },
+  "Explicit height (with width).": {
+    "en": "Explicit height (with width).",
+    "fr": "Hauteur explicite (avec la largeur)."
+  },
+  "-1 draws a random seed (reported in the outputs).": {
+    "en": "-1 draws a random seed (reported in the outputs).",
+    "fr": "-1 tire une graine aléatoire (indiquée dans les sorties)."
+  },
+  "Denoising steps. Default 20 (base), 4 or 8 with a turbo LoRA.": {
+    "en": "Denoising steps. Default 20 (base), 4 or 8 with a turbo LoRA.",
+    "fr": "Étapes de débruitage. Par défaut 20 (base), 4 ou 8 avec une LoRA turbo."
+  },
+  "ComfyUI sampler (templates use res_multistep).": {
+    "en": "ComfyUI sampler (templates use res_multistep).",
+    "fr": "Échantillonneur ComfyUI (les gabarits utilisent res_multistep)."
+  },
+  "Sigma schedule.": {
+    "en": "Sigma schedule.",
+    "fr": "Planification des sigmas."
+  },
+  "Video sigma shift (checkpoint default 12).": {
+    "en": "Video sigma shift (checkpoint default 12).",
+    "fr": "Décalage sigma de la vidéo (par défaut du checkpoint : 12)."
+  },
+  "Audio sigma shift (checkpoint default 3).": {
+    "en": "Audio sigma shift (checkpoint default 3).",
+    "fr": "Décalage sigma de l’audio (par défaut du checkpoint : 3)."
+  },
+  "Image the video starts from (FL2VA). Absolute paths are imported automatically.": {
+    "en": "Image the video starts from (FL2VA). Absolute paths are imported automatically.",
+    "fr": "Image de départ de la vidéo (FL2VA). Les chemins absolus sont importés automatiquement."
+  },
+  "Image the video ends on (FL2VA).": {
+    "en": "Image the video ends on (FL2VA).",
+    "fr": "Image de fin de la vidéo (FL2VA)."
+  },
+  "Timed anchors: an image, a short clip, an audio clip or a clip with its sound pinned at a time of the video (negative times count from the end).": {
+    "en": "Timed anchors: an image, a short clip, an audio clip or a clip with its sound pinned at a time of the video (negative times count from the end).",
+    "fr": "Ancres temporelles : une image, un court clip, un clip audio ou un clip avec son son, fixés à un instant de la vidéo (les temps négatifs comptent depuis la fin)."
+  },
+  "Ref2VA references, in the order the prompt names them (<Picture 1>, <Video 1>, <Audio 1>): at most 9 images, 3 videos, 3 audio clips, 12 files in total.": {
+    "en": "Ref2VA references, in the order the prompt names them (<Picture 1>, <Video 1>, <Audio 1>): at most 9 images, 3 videos, 3 audio clips, 12 files in total.",
+    "fr": "Références Ref2VA, dans l’ordre où le prompt les nomme (<Picture 1>, <Video 1>, <Audio 1>) : au plus 9 images, 3 vidéos, 3 clips audio, 12 fichiers au total."
+  },
+  "match = reference images at the canvas area; max = up to 2048 px.": {
+    "en": "match = reference images at the canvas area; max = up to 2048 px.",
+    "fr": "match = images de référence à la surface du canevas ; max = jusqu’à 2048 px."
+  },
+  "Fun ControlNet Union: guide the motion with a depth, pose, HED, MLSD or Canny video (or colour video + preprocess canny), or inpaint with a mask video.": {
+    "en": "Fun ControlNet Union: guide the motion with a depth, pose, HED, MLSD or Canny video (or colour video + preprocess canny), or inpaint with a mask video.",
+    "fr": "Fun ControlNet Union : guide le mouvement avec une vidéo de profondeur, de pose, HED, MLSD ou Canny (ou une vidéo couleur + prétraitement canny), ou effectue un remplissage avec une vidéo de masque."
+  },
+  "none = H3-Base as released; turbo4/turbo8 = lightx2v distillation LoRAs.": {
+    "en": "none = H3-Base as released; turbo4/turbo8 = lightx2v distillation LoRAs.",
+    "fr": "none = H3-Base tel que publié ; turbo4/turbo8 = LoRA de distillation lightx2v."
+  },
+  "Extra LoRA files present in the bridge LoRA folder.": {
+    "en": "Extra LoRA files present in the bridge LoRA folder.",
+    "fr": "Fichiers LoRA supplémentaires présents dans le dossier LoRA du pont."
+  },
+  "Weights precision; auto follows the GPU profile of the bridge.": {
+    "en": "Weights precision; auto follows the GPU profile of the bridge.",
+    "fr": "Précision des poids ; auto suit le profil GPU du pont."
+  },
+  "cpu keeps the 32B text encoder off small GPUs (slow).": {
+    "en": "cpu keeps the 32B text encoder off small GPUs (slow).",
+    "fr": "cpu garde l’encodeur de texte 32B hors des petits GPU (lent)."
+  },
+  "H.264 quality of the output (lower = better). Empty = ComfyUI default.": {
+    "en": "H.264 quality of the output (lower = better). Empty = ComfyUI default.",
+    "fr": "Qualité H.264 de la sortie (plus bas = meilleur). Vide = valeur par défaut de ComfyUI."
+  },
+  "Named bridge connection; empty = default connection.": {
+    "en": "Named bridge connection; empty = default connection.",
+    "fr": "Connexion nommée au pont ; vide = connexion par défaut."
+  },
+  "File name of the result inside the job.": {
+    "en": "File name of the result inside the job.",
+    "fr": "Nom de fichier du résultat dans la tâche."
+  },
+  "Workflow file (absolute path or name in data/workflows) or object.": {
+    "en": "Workflow file (absolute path or name in data/workflows) or object.",
+    "fr": "Fichier de workflow (chemin absolu ou nom dans data/workflows) ou objet."
+  },
+  "Values of the workflow inputs.": {
+    "en": "Values of the workflow inputs.",
+    "fr": "Valeurs des entrées du workflow."
+  },
+  "Folder (or scene.json) exported by the Unreal plugin.": {
+    "en": "Folder (or scene.json) exported by the Unreal plugin.",
+    "fr": "Dossier (ou scene.json) exporté par le plugin Unreal."
+  },
+  "Only these shot ids.": {
+    "en": "Only these shot ids.",
+    "fr": "Uniquement ces identifiants de plan."
+  },
+  "Start each shot from the previous generated last frame.": {
+    "en": "Start each shot from the previous generated last frame.",
+    "fr": "Démarre chaque plan à partir de la dernière image générée du plan précédent."
+  },
+  "Use the prompts of interpretation.json (rules, LLM rewrite or your edits) when it matches this export.": {
+    "en": "Use the prompts of interpretation.json (rules, LLM rewrite or your edits) when it matches this export.",
+    "fr": "Utilise les prompts de interpretation.json (règles, réécriture par LLM ou vos modifications) lorsqu’il correspond à cet export."
+  },
+  "none = rules only; llm = rewrite the rules text with an LLM (checked).": {
+    "en": "none = rules only; llm = rewrite the rules text with an LLM (checked).",
+    "fr": "none = règles uniquement ; llm = réécrit le texte des règles avec un LLM (vérifié)."
+  },
+  "LLM provider id (list_llm_providers); empty = the one chosen in the application.": {
+    "en": "LLM provider id (list_llm_providers); empty = the one chosen in the application.",
+    "fr": "Identifiant du fournisseur LLM (list_llm_providers) ; vide = celui choisi dans l’application."
+  },
+  "Extra direction for the rewrite (tone, genre, era...).": {
+    "en": "Extra direction for the rewrite (tone, genre, era...).",
+    "fr": "Directives supplémentaires pour la réécriture (ton, genre, époque...)."
+  },
+  "Spatial memory: reuse frames of earlier shots that saw the same place as references (and as first frame when the camera returns to almost the same framing). Default from scene.json, else references.": {
+    "en": "Spatial memory: reuse frames of earlier shots that saw the same place as references (and as first frame when the camera returns to almost the same framing). Default from scene.json, else references.",
+    "fr": "Mémoire spatiale : réutilise comme références les images de plans précédents ayant vu le même lieu (et comme première image quand la caméra revient à un cadrage presque identique). Par défaut, valeur de scene.json, sinon references."
+  },
+  "Reuse the best earlier view of characters without a reference image.": {
+    "en": "Reuse the best earlier view of characters without a reference image.",
+    "fr": "Réutilise la meilleure vue antérieure des personnages dépourvus d’image de référence."
+  },
+  "Seconds between remembered frames.": {
+    "en": "Seconds between remembered frames.",
+    "fr": "Secondes entre les images mémorisées."
+  },
+  "film.json exported by CyTools Storyboard (or its folder); its pictures sit next to it.": {
+    "en": "film.json exported by CyTools Storyboard (or its folder); its pictures sit next to it.",
+    "fr": "film.json exporté par CyTools Storyboard (ou son dossier) ; ses images se trouvent à côté."
+  },
+  "community_turbo8: MATLOWAI fused turbo int8 transformer (8 steps, int8 GPUs); official: Comfy-Org Ref2VA transformer at the profile precision (20 steps).": {
+    "en": "community_turbo8: MATLOWAI fused turbo int8 transformer (8 steps, int8 GPUs); official: Comfy-Org Ref2VA transformer at the profile precision (20 steps).",
+    "fr": "community_turbo8 : transformer turbo int8 fusionné de MATLOWAI (8 étapes, GPU int8) ; official : transformer Ref2VA de Comfy-Org à la précision du profil (20 étapes)."
+  },
+  "Default 8 (turbo) or 20.": {
+    "en": "Default 8 (turbo) or 20.",
+    "fr": "Par défaut 8 (turbo) ou 20."
+  },
+  "-1 = random.": {
+    "en": "-1 = random.",
+    "fr": "-1 = aléatoire."
+  },
+  "Other seeds for some segments: {\"3\": 1234} or \"3:1234, 5:99\"; the following segments are re-sampled.": {
+    "en": "Other seeds for some segments: {\"3\": 1234} or \"3:1234, 5:99\"; the following segments are re-sampled.",
+    "fr": "Autres graines pour certains segments : {\"3\": 1234} ou \"3:1234, 5:99\" ; les segments suivants sont rééchantillonnés."
+  },
+  "SelfLift two-stage sampling; null = from the film.": {
+    "en": "SelfLift two-stage sampling; null = from the film.",
+    "fr": "Échantillonnage en deux étapes SelfLift ; null = selon le film."
+  },
+  "Official model only.": {
+    "en": "Official model only.",
+    "fr": "Modèle officiel uniquement."
+  },
+  "Carry the sound across seams.": {
+    "en": "Carry the sound across seams.",
+    "fr": "Prolonge le son à travers les raccords."
+  },
+  "Reuse the unchanged finished segments of earlier runs of this film on the GPU machine (resume, re-take).": {
+    "en": "Reuse the unchanged finished segments of earlier runs of this film on the GPU machine (resume, re-take).",
+    "fr": "Réutilise les segments terminés et inchangés des exécutions précédentes de ce film sur la machine GPU (reprise, nouvelle prise)."
+  },
+  "Also download film_lossless.mkv (FFV1 + PCM, large).": {
+    "en": "Also download film_lossless.mkv (FFV1 + PCM, large).",
+    "fr": "Télécharge aussi film_lossless.mkv (FFV1 + PCM, volumineux)."
+  },
+  "Name of the film on the GPU machine (default: title); runs of the same name share their segments.": {
+    "en": "Name of the film on the GPU machine (default: title); runs of the same name share their segments.",
+    "fr": "Nom du film sur la machine GPU (par défaut : le titre) ; les exécutions portant le même nom partagent leurs segments."
+  },
+  "Video file.": {
+    "en": "Video file.",
+    "fr": "Fichier vidéo."
+  },
+  "Seconds; negative counts from the end.": {
+    "en": "Seconds; negative counts from the end.",
+    "fr": "Secondes ; une valeur négative compte depuis la fin."
+  },
+  "Frame index; -1 = last frame.": {
+    "en": "Frame index; -1 = last frame.",
+    "fr": "Index de l’image ; -1 = dernière image."
+  },
+  "Discard the prompts edited by hand and write them again.": {
+    "en": "Discard the prompts edited by hand and write them again.",
+    "fr": "Abandonne les prompts modifiés à la main et les réécrit."
+  },
+  "A scene package of the level (its project and level are used).": {
+    "en": "A scene package of the level (its project and level are used).",
+    "fr": "Un paquet de scène du niveau (son projet et son niveau sont utilisés)."
+  },
+  "Entry id for pin/unpin/delete.": {
+    "en": "Entry id for pin/unpin/delete.",
+    "fr": "Identifiant de l’entrée pour pin/unpin/delete."
+  },
+  "For clear: only frames showing this actor/location id.": {
+    "en": "For clear: only frames showing this actor/location id.",
+    "fr": "Pour clear : uniquement les images montrant cet identifiant d’acteur/de lieu."
+  },
+  "Absolute local MP4/MOV/MKV/AVI path; automatically imported into a private job.": {
+    "en": "Absolute local MP4/MOV/MKV/AVI path; automatically imported into a private job.",
+    "fr": "Chemin local absolu MP4/MOV/MKV/AVI ; importé automatiquement dans une tâche privée."
+  },
+  "Frame selection policy.": {
+    "en": "Frame selection policy.",
+    "fr": "Stratégie de sélection des images."
+  },
+  "Maximum selected frames across the whole clip.": {
+    "en": "Maximum selected frames across the whole clip.",
+    "fr": "Nombre maximal d’images sélectionnées sur l’ensemble du clip."
+  },
+  "Requested frequency for rate mode (no silent truncation); adaptive candidate frequency.": {
+    "en": "Requested frequency for rate mode (no silent truncation); adaptive candidate frequency.",
+    "fr": "Fréquence demandée pour le mode rate (sans troncature silencieuse) ; fréquence des candidats en mode adaptive."
+  },
+  "Select every Nth frame in skip mode.": {
+    "en": "Select every Nth frame in skip mode.",
+    "fr": "Sélectionne une image sur N en mode saut."
+  },
+  "Maximum decoded frame edge in pixels, without upscaling.": {
+    "en": "Maximum decoded frame edge in pixels, without upscaling.",
+    "fr": "Côté maximal des images décodées, en pixels, sans agrandissement."
+  },
+  "Reject frames with Laplacian variance below this threshold.": {
+    "en": "Reject frames with Laplacian variance below this threshold.",
+    "fr": "Rejette les images dont la variance du laplacien est inférieure à ce seuil."
+  },
+  "Minimum normalized image motion for adaptive sampling.": {
+    "en": "Minimum normalized image motion for adaptive sampling.",
+    "fr": "Mouvement d’image normalisé minimal pour l’échantillonnage adaptatif."
+  },
+  "Heuristic residual motion fraction used for auto classification.": {
+    "en": "Heuristic residual motion fraction used for auto classification.",
+    "fr": "Fraction heuristique de mouvement résiduel utilisée pour la classification automatique."
+  },
+  "Maximum source duration before requiring a shorter clip.": {
+    "en": "Maximum source duration before requiring a shorter clip.",
+    "fr": "Durée maximale de la source avant d’exiger un clip plus court."
+  },
+  "Sequence preserves fixed-camera temporal samples as independently fitted 3D Gaussian frames; quadratic is the legacy sparse approximation.": {
+    "en": "Sequence preserves fixed-camera temporal samples as independently fitted 3D Gaussian frames; quadratic is the legacy sparse approximation.",
+    "fr": "Le mode sequence conserve les échantillons temporels à caméra fixe sous forme d’images de gaussiennes 3D ajustées indépendamment ; quadratic est l’ancienne approximation clairsemée."
+  },
+  "Retained temporal samples per second (capped by source FPS). No artificial frame interpolation.": {
+    "en": "Retained temporal samples per second (capped by source FPS). No artificial frame interpolation.",
+    "fr": "Échantillons temporels conservés par seconde (plafonnés par les images/s de la source). Aucune interpolation artificielle d’images."
+  },
+  "Gaussian optimizer steps for each temporal sample.": {
+    "en": "Gaussian optimizer steps for each temporal sample.",
+    "fr": "Étapes de l’optimiseur gaussien pour chaque échantillon temporel."
+  },
+  "Hard temporal frame limit; excess fails rather than decimating.": {
+    "en": "Hard temporal frame limit; excess fails rather than decimating.",
+    "fr": "Limite stricte d’images temporelles ; tout dépassement provoque un échec plutôt qu’une décimation."
+  },
+  "Auto selects fixed-camera hypothesis for low image motion; fixed does not claim measured camera poses.": {
+    "en": "Auto selects fixed-camera hypothesis for low image motion; fixed does not claim measured camera poses.",
+    "fr": "auto sélectionne l’hypothèse de caméra fixe en cas de faible mouvement d’image ; fixed ne revendique pas de poses de caméra mesurées."
+  },
+  "Dynamic uses experimental quadratic Gaussian motion, not a validated articulated 4D model.": {
+    "en": "Dynamic uses experimental quadratic Gaussian motion, not a validated articulated 4D model.",
+    "fr": "Le mode dynamic utilise un mouvement gaussien quadratique expérimental, et non un modèle 4D articulé validé."
+  },
+  "Generate unseen appearance locally and infer its geometry. Currently fixed-camera mode only.": {
+    "en": "Generate unseen appearance locally and infer its geometry. Currently fixed-camera mode only.",
+    "fr": "Génère localement l’apparence non observée et en déduit la géométrie. Actuellement en mode caméra fixe uniquement."
+  },
+  "Describe the continuation of the observed environment. Used by local diffusion only.": {
+    "en": "Describe the continuation of the observed environment. Used by local diffusion only.",
+    "fr": "Décrivez la suite de l’environnement observé. Utilisé uniquement par la diffusion locale."
+  },
+  "Diffusion inference steps.": {
+    "en": "Diffusion inference steps.",
+    "fr": "Étapes d’inférence de la diffusion."
+  },
+  "Diffusion text guidance scale.": {
+    "en": "Diffusion text guidance scale.",
+    "fr": "Échelle de guidage textuel de la diffusion."
+  },
+  "Square virtual views sampled from generated panorama.": {
+    "en": "Square virtual views sampled from generated panorama.",
+    "fr": "Vues virtuelles carrées échantillonnées à partir du panorama généré."
+  },
+  "Assumed horizontal FOV for fixed camera; not measured from video.": {
+    "en": "Assumed horizontal FOV for fixed camera; not measured from video.",
+    "fr": "FOV horizontal supposé pour la caméra fixe ; non mesuré à partir de la vidéo."
+  },
+  "Arbitrary median scene depth for monocular fixed-camera geometry, not measured meters.": {
+    "en": "Arbitrary median scene depth for monocular fixed-camera geometry, not measured meters.",
+    "fr": "Profondeur médiane arbitraire de la scène pour la géométrie monoculaire à caméra fixe, non mesurée en mètres."
+  },
+  "Pixel RGB difference from temporal median for fixed-camera moving masks.": {
+    "en": "Pixel RGB difference from temporal median for fixed-camera moving masks.",
+    "fr": "Différence RVB par pixel par rapport à la médiane temporelle pour les masques de mouvement à caméra fixe."
+  },
+  "Allow explicit static fallback if dynamic lacks depth; warning recorded.": {
+    "en": "Allow explicit static fallback if dynamic lacks depth; warning recorded.",
+    "fr": "Autorise un repli statique explicite si le mode dynamique manque de profondeur ; un avertissement est enregistré."
+  },
+  "Downweight residual-motion pixels for static training.": {
+    "en": "Downweight residual-motion pixels for static training.",
+    "fr": "Réduit le poids des pixels à mouvement résiduel pour l’entraînement statique."
+  },
+  "Temporal depth constrains Gaussian positions and training, not only a depth-map output.": {
+    "en": "Temporal depth constrains Gaussian positions and training, not only a depth-map output.",
+    "fr": "La profondeur temporelle contraint les positions des gaussiennes et l’entraînement, pas seulement une carte de profondeur en sortie."
+  },
+  "Optional local VDA-Small-compatible state dict. Architecture checked with strict loading; never copied into job.": {
+    "en": "Optional local VDA-Small-compatible state dict. Architecture checked with strict loading; never copied into job.",
+    "fr": "State dict local facultatif compatible VDA-Small. Architecture vérifiée par un chargement strict ; jamais copié dans la tâche."
+  },
+  "VDA inference short edge before aspect ratio adjustment.": {
+    "en": "VDA inference short edge before aspect ratio adjustment.",
+    "fr": "Petit côté pour l’inférence VDA avant ajustement du rapport d’aspect."
+  },
+  "Relative depth loss weight.": {
+    "en": "Relative depth loss weight.",
+    "fr": "Poids de la perte de profondeur relative."
+  },
+  "Fixed training population initialized from SfM or inferred dense geometry.": {
+    "en": "Fixed training population initialized from SfM or inferred dense geometry.",
+    "fr": "Population d’entraînement fixe initialisée à partir de la SfM ou d’une géométrie dense inférée."
+  },
+  "Spherical harmonic degree used in training and PLY; viewer previews SH0.": {
+    "en": "Spherical harmonic degree used in training and PLY; viewer previews SH0.",
+    "fr": "Degré des harmoniques sphériques utilisé pour l’entraînement et le PLY ; la visionneuse prévisualise en SH0."
+  },
+  "Fills absent numeric quality fields only; explicit values always override the preset. See app/presets.py for exact values.": {
+    "en": "Fills absent numeric quality fields only; explicit values always override the preset. See app/presets.py for exact values.",
+    "fr": "Remplit uniquement les champs de qualité numériques absents ; les valeurs explicites remplacent toujours le préréglage. Voir app/presets.py pour les valeurs exactes."
+  },
+  "Number of actual optimizer steps.": {
+    "en": "Number of actual optimizer steps.",
+    "fr": "Nombre réel d’étapes de l’optimiseur."
+  },
+  "Position learning rate scaled by scene extent.": {
+    "en": "Position learning rate scaled by scene extent.",
+    "fr": "Taux d’apprentissage des positions, mis à l’échelle selon l’étendue de la scène."
+  },
+  "Experimental deformation learning rate scaled by scene extent.": {
+    "en": "Experimental deformation learning rate scaled by scene extent.",
+    "fr": "Taux d’apprentissage expérimental de la déformation, mis à l’échelle selon l’étendue de la scène."
+  },
+  "Quadratic trajectory regularization weight.": {
+    "en": "Quadratic trajectory regularization weight.",
+    "fr": "Poids de régularisation de la trajectoire quadratique."
+  },
+  "Normalized temporal visibility standard deviation for dynamic Gaussian seeds.": {
+    "en": "Normalized temporal visibility standard deviation for dynamic Gaussian seeds.",
+    "fr": "Écart-type normalisé de la visibilité temporelle pour les germes de gaussiennes dynamiques."
+  },
+  "Random seed for initialization and local completion.": {
+    "en": "Random seed for initialization and local completion.",
+    "fr": "Graine aléatoire pour l’initialisation et la complétion locale."
+  },
+  "CUDA device index; reconstruction requires CUDA. Analysis uses CPU.": {
+    "en": "CUDA device index; reconstruction requires CUDA. Analysis uses CPU.",
+    "fr": "Index du périphérique CUDA ; la reconstruction nécessite CUDA. L’analyse utilise le CPU."
+  },
+  "COLMAP CPU thread count.": {
+    "en": "COLMAP CPU thread count.",
+    "fr": "Nombre de threads CPU de COLMAP."
+  },
+  "Maximum SIFT features per frame.": {
+    "en": "Maximum SIFT features per frame.",
+    "fr": "Nombre maximal de caractéristiques SIFT par image."
+  },
+  "Minimum registered-camera fraction in COLMAP mode.": {
+    "en": "Minimum registered-camera fraction in COLMAP mode.",
+    "fr": "Fraction minimale de caméras recalées en mode COLMAP."
+  },
+  "PLY is always exported; splat adds common static SH0 format. NPZ retains temporal data.": {
+    "en": "PLY is always exported; splat adds common static SH0 format. NPZ retains temporal data.",
+    "fr": "Le PLY est toujours exporté ; splat ajoute le format statique SH0 courant. NPZ conserve les données temporelles."
+  },
+  "Bundle local browser viewer alongside native ImGui viewport.": {
+    "en": "Bundle local browser viewer alongside native ImGui viewport.",
+    "fr": "Fournit une visionneuse locale dans le navigateur en plus de la fenêtre d’affichage native ImGui."
+  },
+  "Bundle WebXR viewer, requiring trusted HTTPS or localhost; headset validation is separate.": {
+    "en": "Bundle WebXR viewer, requiring trusted HTTPS or localhost; headset validation is separate.",
+    "fr": "Fournit une visionneuse WebXR, qui nécessite un HTTPS de confiance ou localhost ; la validation sur casque est distincte."
+  },
+  "Target views per pitch ring; total views must be divisible by six.": {
+    "en": "Target views per pitch ring; total views must be divisible by six.",
+    "fr": "Nombre cible de vues par anneau d’inclinaison ; le nombre total de vues doit être divisible par six."
+  },
+  "Distinct camera pitch angles in degrees.": {
+    "en": "Distinct camera pitch angles in degrees.",
+    "fr": "Angles d’inclinaison distincts de la caméra, en degrés."
+  },
+  "First camera yaw in degrees.": {
+    "en": "First camera yaw in degrees.",
+    "fr": "Lacet initial de la caméra, en degrés."
+  },
+  "Angular coverage in degrees.": {
+    "en": "Angular coverage in degrees.",
+    "fr": "Couverture angulaire en degrés."
+  },
+  "Use reference context packing.": {
+    "en": "Use reference context packing.",
+    "fr": "Utilise le regroupement du contexte de référence."
+  },
+  "Use target context routing.": {
+    "en": "Use target context routing.",
+    "fr": "Utilise le routage du contexte cible."
+  },
+  "Use the official distilled Turbo LoRA (CC BY-NC-SA 4.0); false selects Base.": {
+    "en": "Use the official distilled Turbo LoRA (CC BY-NC-SA 4.0); false selects Base.",
+    "fr": "Utilise la LoRA Turbo distillée officielle (CC BY-NC-SA 4.0) ; false sélectionne Base."
+  },
+  "CUDA devices used by the actual upstream pipeline.": {
+    "en": "CUDA devices used by the actual upstream pipeline.",
+    "fr": "Périphériques CUDA utilisés par le pipeline amont réel."
+  },
+  "Auto uses SDPA on cards with at most 24 GiB. Other implementations must already be installed.": {
+    "en": "Auto uses SDPA on cards with at most 24 GiB. Other implementations must already be installed.",
+    "fr": "auto utilise SDPA sur les cartes de 24 GiB au plus. Les autres implémentations doivent déjà être installées."
+  },
+  "Use upstream auto FPS selection; target_fps applies only when false.": {
+    "en": "Use upstream auto FPS selection; target_fps applies only when false.",
+    "fr": "Utilise la sélection automatique des images/s en amont ; target_fps ne s’applique que si la valeur est false."
+  },
+  "Requested output cadence if preserve_source_fps is false.": {
+    "en": "Requested output cadence if preserve_source_fps is false.",
+    "fr": "Cadence de sortie demandée si preserve_source_fps vaut false."
+  },
+  "Start on original timeline in seconds. Native model processes exactly 121 frames per call.": {
+    "en": "Start on original timeline in seconds. Native model processes exactly 121 frames per call.",
+    "fr": "Début sur la chronologie d’origine, en secondes. Le modèle natif traite exactement 121 images par appel."
+  },
+  "Optional compatible local 4DAnyone checkpoint; not embedded in recipes.": {
+    "en": "Optional compatible local 4DAnyone checkpoint; not embedded in recipes.",
+    "fr": "Checkpoint 4DAnyone local compatible facultatif ; non intégré aux recettes."
+  },
+  "Optional compatible local SMPL-X to MHR70 regressor.": {
+    "en": "Optional compatible local SMPL-X to MHR70 regressor.",
+    "fr": "Régresseur SMPL-X vers MHR70 local compatible facultatif."
+  },
+  "Absolute local MP4/MOV/AVI/MKV path, automatically imported privately.": {
+    "en": "Absolute local MP4/MOV/AVI/MKV path, automatically imported privately.",
+    "fr": "Chemin local absolu MP4/MOV/AVI/MKV, importé automatiquement en privé."
+  },
+  "Start of the selected excerpt.": {
+    "en": "Start of the selected excerpt.",
+    "fr": "Début de l’extrait sélectionné."
+  },
+  "0 selects the rest of the video. Maximum frames remains a hard limit.": {
+    "en": "0 selects the rest of the video. Maximum frames remains a hard limit.",
+    "fr": "0 sélectionne le reste de la vidéo. Le nombre maximal d’images reste une limite stricte."
+  },
+  "0 preserves native FPS; a positive value is capped by source FPS. No invented frames.": {
+    "en": "0 preserves native FPS; a positive value is capped by source FPS. No invented frames.",
+    "fr": "0 conserve les images/s natives ; une valeur positive est plafonnée par les images/s de la source. Aucune image inventée."
+  },
+  "Rejects a larger selection before inference. Never silently truncates the clip.": {
+    "en": "Rejects a larger selection before inference. Never silently truncates the clip.",
+    "fr": "Rejette une sélection plus grande avant l’inférence. Ne tronque jamais le clip silencieusement."
+  },
+  "Decode resolution without upscaling. SHARP internally predicts at 1536 x 1536.": {
+    "en": "Decode resolution without upscaling. SHARP internally predicts at 1536 x 1536.",
+    "fr": "Résolution de décodage sans agrandissement. SHARP prédit en interne à 1536 x 1536."
+  },
+  "Camera focal length assumption; video metadata does not provide calibration.": {
+    "en": "Camera focal length assumption; video metadata does not provide calibration.",
+    "fr": "Hypothèse de focale de la caméra ; les métadonnées vidéo ne fournissent pas d’étalonnage."
+  },
+  "CUDA device for generation and the saved viewer.": {
+    "en": "CUDA device for generation and the saved viewer.",
+    "fr": "Périphérique CUDA pour la génération et la visionneuse enregistrée."
+  },
+  "CPU decoding and Torch thread limit.": {
+    "en": "CPU decoding and Torch thread limit.",
+    "fr": "Limite de threads pour le décodage CPU et Torch."
+  },
+  "Optional compatible .pt checkpoint, loaded weights-only and checked strictly. Weights are not embedded in configuration.": {
+    "en": "Optional compatible .pt checkpoint, loaded weights-only and checked strictly. Weights are not embedded in configuration.",
+    "fr": "Checkpoint .pt compatible facultatif, chargé en mode poids uniquement et vérifié strictement. Les poids ne sont pas intégrés à la configuration."
+  },
+  "Also save full Gaussian PLY frames; approximately doubles output storage.": {
+    "en": "Also save full Gaussian PLY frames; approximately doubles output storage.",
+    "fr": "Enregistre aussi les images PLY gaussiennes complètes ; double environ l’espace de stockage en sortie."
+  },
+  "Images sampled across the entire excerpt. More context uses more GPU memory. Input is center-cropped to 224 x 224.": {
+    "en": "Images sampled across the entire excerpt. More context uses more GPU memory. Input is center-cropped to 224 x 224.",
+    "fr": "Images échantillonnées sur l’ensemble de l’extrait. Plus de contexte consomme plus de mémoire GPU. L’entrée est recadrée au centre en 224 x 224."
+  },
+  "Model evaluates one Gaussian state per timestamp; this is not a measured viewer frame rate.": {
+    "en": "Model evaluates one Gaussian state per timestamp; this is not a measured viewer frame rate.",
+    "fr": "Le modèle évalue un état gaussien par horodatage ; il ne s’agit pas d’une fréquence d’images mesurée de la visionneuse."
+  },
+  "Source video. An absolute path anywhere the Tool process can read is accepted and copied into the private job workspace automatically; a relative name is resolved from CYTOOLS_STEREO3D_INPUT_ROOT (data/inputs by default). MP4, MKV, MOV, WEBM, AVI.": {
+    "en": "Source video. An absolute path anywhere the Tool process can read is accepted and copied into the private job workspace automatically; a relative name is resolved from CYTOOLS_STEREO3D_INPUT_ROOT (data/inputs by default). MP4, MKV, MOV, WEBM, AVI.",
+    "fr": "Vidéo source. Un chemin absolu situé n’importe où, tant que le processus Tool peut le lire, est accepté et copié automatiquement dans l’espace de travail privé de la tâche ; un nom relatif est résolu à partir de CYTOOLS_STEREO3D_INPUT_ROOT (data/inputs par défaut). MP4, MKV, MOV, WEBM, AVI."
+  },
+  "Skip this many seconds of the source before converting.": {
+    "en": "Skip this many seconds of the source before converting.",
+    "fr": "Ignore ce nombre de secondes de la source avant la conversion."
+  },
+  "Length to convert, in seconds. Null converts to the end of the source.": {
+    "en": "Length to convert, in seconds. Null converts to the end of the source.",
+    "fr": "Durée à convertir, en secondes. null convertit jusqu’à la fin de la source."
+  },
+  "Hard stop after this many converted frames. 0 means no limit.": {
+    "en": "Hard stop after this many converted frames. 0 means no limit.",
+    "fr": "Arrêt strict après ce nombre d’images converties. 0 signifie aucune limite."
+  },
+  "Fills every parameter left null with a coherent set of values. An explicit value is never overwritten.": {
+    "en": "Fills every parameter left null with a coherent set of values. An explicit value is never overwritten.",
+    "fr": "Remplit chaque paramètre laissé à null avec un ensemble cohérent de valeurs. Une valeur explicite n’est jamais écrasée."
+  },
+  "Also write a grayscale depth video next to the result.": {
+    "en": "Also write a grayscale depth video next to the result.",
+    "fr": "Écrit aussi une vidéo de profondeur en niveaux de gris à côté du résultat."
+  },
+  "Also write a short red/cyan preview, useful to check the depth without a headset.": {
+    "en": "Also write a short red/cyan preview, useful to check the depth without a headset.",
+    "fr": "Écrit aussi un court aperçu rouge/cyan, utile pour vérifier la profondeur sans casque."
+  },
+  "Length of the previews, in seconds.": {
+    "en": "Length of the previews, in seconds.",
+    "fr": "Durée des aperçus, en secondes."
+  },
+  "Keep the per-eye videos and the depth data in the job workspace instead of removing them after packing.": {
+    "en": "Keep the per-eye videos and the depth data in the job workspace instead of removing them after packing.",
+    "fr": "Conserve les vidéos par œil et les données de profondeur dans l’espace de travail de la tâche au lieu de les supprimer après l’assemblage."
+  },
+  "Packing of the two eyes in the result.": {
+    "en": "Packing of the two eyes in the result.",
+    "fr": "Assemblage des deux yeux dans le résultat."
+  },
+  "symmetric synthesises both eyes from the source and halves the size of the disoccluded areas, which is the cleanest result. right_only keeps the source as the left eye, which preserves it untouched.": {
+    "en": "symmetric synthesises both eyes from the source and halves the size of the disoccluded areas, which is the cleanest result. right_only keeps the source as the left eye, which preserves it untouched.",
+    "fr": "symmetric synthétise les deux yeux à partir de la source et divise par deux la taille des zones désoccultées, ce qui donne le résultat le plus propre. right_only garde la source comme œil gauche, ce qui la préserve intacte."
+  },
+  "Multiplier on the whole disparity budget. 0 produces a flat image, 1 is the calibrated value.": {
+    "en": "Multiplier on the whole disparity budget. 0 produces a flat image, 1 is the calibrated value.",
+    "fr": "Multiplicateur appliqué à l’ensemble du budget de disparité. 0 produit une image plate, 1 correspond à la valeur calibrée."
+  },
+  "Disparity budget as a percentage of the frame width, before the comfort cap. 2.5 percent of a 1920 wide frame is 48 pixels.": {
+    "en": "Disparity budget as a percentage of the frame width, before the comfort cap. 2.5 percent of a 1920 wide frame is 48 pixels.",
+    "fr": "Budget de disparité en pourcentage de la largeur de l’image, avant le plafond de confort. 2,5 % d’une image de 1920 de large font 48 pixels."
+  },
+  "Normalised depth placed on the screen plane. Everything nearer comes out of the screen, everything farther sits behind it.": {
+    "en": "Normalised depth placed on the screen plane. Everything nearer comes out of the screen, everything farther sits behind it.",
+    "fr": "Profondeur normalisée placée sur le plan de l’écran. Tout ce qui est plus proche sort de l’écran, tout ce qui est plus loin se place derrière."
+  },
+  "Normalised depth below which everything is flattened onto the far plane.": {
+    "en": "Normalised depth below which everything is flattened onto the far plane.",
+    "fr": "Profondeur normalisée en dessous de laquelle tout est aplati sur le plan lointain."
+  },
+  "Normalised depth above which everything is flattened onto the near plane.": {
+    "en": "Normalised depth above which everything is flattened onto the near plane.",
+    "fr": "Profondeur normalisée au-dessus de laquelle tout est aplati sur le plan proche."
+  },
+  "Shapes the depth-to-disparity curve. Below 1 gives more separation to distant planes, above 1 concentrates it on the foreground.": {
+    "en": "Shapes the depth-to-disparity curve. Below 1 gives more separation to distant planes, above 1 concentrates it on the foreground.",
+    "fr": "Façonne la courbe profondeur-disparité. En dessous de 1, les plans éloignés sont davantage séparés ; au-dessus de 1, la séparation se concentre sur le premier plan."
+  },
+  "Hard cap applied to the disparity: standard caps it at 3 percent of the width, strict at 1.8 percent, off at 8 percent.": {
+    "en": "Hard cap applied to the disparity: standard caps it at 3 percent of the width, strict at 1.8 percent, off at 8 percent.",
+    "fr": "Plafond strict appliqué à la disparité : standard le fixe à 3 % de la largeur, strict à 1,8 %, off à 8 %."
+  },
+  "Horizontal subpixel factor used while splatting. Higher removes aliasing along vertical edges. Null follows quality_preset.": {
+    "en": "Horizontal subpixel factor used while splatting. Higher removes aliasing along vertical edges. Null follows quality_preset.",
+    "fr": "Facteur de sous-pixel horizontal utilisé pendant le splatting. Une valeur plus élevée supprime le crénelage le long des bords verticaux. Null suit quality_preset."
+  },
+  "Edge-aware sharpening of the depth map against the colour frame before warping. Higher keeps object borders crisp and reduces halos.": {
+    "en": "Edge-aware sharpening of the depth map against the colour frame before warping. Higher keeps object borders crisp and reduces halos.",
+    "fr": "Netteté de la carte de profondeur guidée par les contours de l’image couleur, avant la déformation. Une valeur plus élevée garde des bords d’objets nets et réduit les halos."
+  },
+  "How strongly a nearer sample wins over a farther one in the soft z-buffer. Higher is a harder occlusion decision.": {
+    "en": "How strongly a nearer sample wins over a farther one in the soft z-buffer. Higher is a harder occlusion decision.",
+    "fr": "Force avec laquelle un échantillon plus proche l’emporte sur un plus lointain dans le z-buffer doux. Une valeur plus élevée rend la décision d’occultation plus franche."
+  },
+  "Video Depth Anything backbone. vits is Apache-2.0 and fast; vitb and vitl are CC-BY-NC-4.0 and sharper. Null follows quality_preset.": {
+    "en": "Video Depth Anything backbone. vits is Apache-2.0 and fast; vitb and vitl are CC-BY-NC-4.0 and sharper. Null follows quality_preset.",
+    "fr": "Backbone de Video Depth Anything. vits est sous licence Apache-2.0 et rapide ; vitb et vitl sont sous CC-BY-NC-4.0 et plus précis. Null suit quality_preset."
+  },
+  "Shorter side fed to the depth network, on the 14 pixel patch grid. Larger recovers finer structure and costs VRAM. Null follows quality_preset.": {
+    "en": "Shorter side fed to the depth network, on the 14 pixel patch grid. Larger recovers finer structure and costs VRAM. Null follows quality_preset.",
+    "fr": "Petit côté fourni au réseau de profondeur, sur la grille de patchs de 14 pixels. Une valeur plus grande restitue des structures plus fines et consomme plus de VRAM. Null suit quality_preset."
+  },
+  "The depth network never sees a side longer than this; the depth map is then resampled to the working size.": {
+    "en": "The depth network never sees a side longer than this; the depth map is then resampled to the working size.",
+    "fr": "Le réseau de profondeur ne voit jamais de côté plus long que cette valeur ; la carte de profondeur est ensuite rééchantillonnée à la taille de travail."
+  },
+  "Frames in one temporal window of the depth network. The upstream model is trained for 32. Null follows quality_preset.": {
+    "en": "Frames in one temporal window of the depth network. The upstream model is trained for 32. Null follows quality_preset.",
+    "fr": "Images dans une fenêtre temporelle du réseau de profondeur. Le modèle d’origine est entraîné pour 32. Null suit quality_preset."
+  },
+  "Frames processed per pipeline segment. Lower bounds the RAM used by decoding and by the temporal inpainting search.": {
+    "en": "Frames processed per pipeline segment. Lower bounds the RAM used by decoding and by the temporal inpainting search.",
+    "fr": "Images traitées par segment du pipeline. Une valeur plus basse limite la RAM utilisée par le décodage et par la recherche temporelle de remplissage."
+  },
+  "Frames shared by two consecutive segments, used to align their depth scale so the stereo does not jump.": {
+    "en": "Frames shared by two consecutive segments, used to align their depth scale so the stereo does not jump.",
+    "fr": "Images partagées par deux segments consécutifs, utilisées pour aligner leur échelle de profondeur afin que la stéréo ne saute pas."
+  },
+  "Strength of the temporal filter applied to the depth sequence. Higher removes flicker, too high smears depth during fast motion. Null follows quality_preset.": {
+    "en": "Strength of the temporal filter applied to the depth sequence. Higher removes flicker, too high smears depth during fast motion. Null follows quality_preset.",
+    "fr": "Force du filtre temporel appliqué à la séquence de profondeur. Une valeur plus élevée supprime le scintillement ; trop élevée, elle étale la profondeur lors des mouvements rapides. Null suit quality_preset."
+  },
+  "Mean absolute frame difference above which a cut is declared. A cut resets the temporal filter and the depth alignment. 0 disables cut detection.": {
+    "en": "Mean absolute frame difference above which a cut is declared. A cut resets the temporal filter and the depth alignment. 0 disables cut detection.",
+    "fr": "Différence absolue moyenne entre images au-delà de laquelle une coupe est détectée. Une coupe réinitialise le filtre temporel et l’alignement de la profondeur. 0 désactive la détection des coupes."
+  },
+  "How the relative depth is mapped to a fixed range. global reads the whole clip first and is the most stable; progressive freezes the range after a warm-up and suits long files; auto picks global for short clips.": {
+    "en": "How the relative depth is mapped to a fixed range. global reads the whole clip first and is the most stable; progressive freezes the range after a warm-up and suits long files; auto picks global for short clips.",
+    "fr": "Façon dont la profondeur relative est ramenée à une plage fixe. global lit d’abord tout le clip et est le plus stable ; progressive fige la plage après une phase de chauffe et convient aux fichiers longs ; auto choisit global pour les clips courts."
+  },
+  "Low percentile of the depth histogram mapped to the far plane, which rejects outliers.": {
+    "en": "Low percentile of the depth histogram mapped to the far plane, which rejects outliers.",
+    "fr": "Percentile bas de l’histogramme de profondeur ramené au plan lointain, ce qui écarte les valeurs aberrantes."
+  },
+  "High percentile mapped to the near plane.": {
+    "en": "High percentile mapped to the near plane.",
+    "fr": "Percentile haut ramené au plan proche."
+  },
+  "classical fills the disoccluded areas from real background pixels of neighbouring frames and then from the local background. stereocrafter hands the splatted frames to the StereoCrafter diffusion model, which must be installed.": {
+    "en": "classical fills the disoccluded areas from real background pixels of neighbouring frames and then from the local background. stereocrafter hands the splatted frames to the StereoCrafter diffusion model, which must be installed.",
+    "fr": "classical remplit les zones désoccultées avec de vrais pixels d’arrière-plan des images voisines, puis avec l’arrière-plan local. stereocrafter confie les images splattées au modèle de diffusion StereoCrafter, qui doit être installé."
+  },
+  "fast fills from the nearest background edge; balanced adds a guided diffusion of the filled area; high first searches real background pixels in neighbouring frames. Null follows quality_preset.": {
+    "en": "fast fills from the nearest background edge; balanced adds a guided diffusion of the filled area; high first searches real background pixels in neighbouring frames. Null follows quality_preset.",
+    "fr": "fast remplit à partir du bord d’arrière-plan le plus proche ; balanced ajoute une diffusion guidée de la zone remplie ; high cherche d’abord de vrais pixels d’arrière-plan dans les images voisines. Null suit quality_preset."
+  },
+  "How many frames before and after are searched for the real background of a disoccluded area. 0 disables the search. Null follows quality_preset.": {
+    "en": "How many frames before and after are searched for the real background of a disoccluded area. 0 disables the search. Null follows quality_preset.",
+    "fr": "Nombre d’images avant et après dans lesquelles on cherche le véritable arrière-plan d’une zone désoccultée. 0 désactive la recherche. Null suit quality_preset."
+  },
+  "Pixels by which the hole mask is grown before filling, which removes the smeared border left by the warp. Null follows quality_preset.": {
+    "en": "Pixels by which the hole mask is grown before filling, which removes the smeared border left by the warp. Null follows quality_preset.",
+    "fr": "Nombre de pixels dont le masque des trous est agrandi avant le remplissage, ce qui supprime la bordure étalée laissée par la déformation. Null suit quality_preset."
+  },
+  "Width of the blend between filled and original pixels.": {
+    "en": "Width of the blend between filled and original pixels.",
+    "fr": "Largeur du fondu entre les pixels remplis et les pixels d’origine."
+  },
+  "How the result of an external backend is arranged. auto measures it against the source size. Ignored by the native backend.": {
+    "en": "How the result of an external backend is arranged. auto measures it against the source size. Ignored by the native backend.",
+    "fr": "Disposition du résultat d’un moteur externe. auto la déduit par comparaison avec la taille de la source. Ignoré par le moteur natif."
+  },
+  "Short description of the scene. Only the StereoPilot backend uses it; upstream requires one text file per clip. Ignored by the native backend.": {
+    "en": "Short description of the scene. Only the StereoPilot backend uses it; upstream requires one text file per clip. Ignored by the native backend.",
+    "fr": "Brève description de la scène. Seul le moteur StereoPilot l’utilise ; le projet d’origine exige un fichier texte par clip. Ignoré par le moteur natif."
+  },
+  "Maximum photometric error accepted when a neighbouring frame is used as background. Lower refuses more candidates and falls back to the local fill.": {
+    "en": "Maximum photometric error accepted when a neighbouring frame is used as background. Lower refuses more candidates and falls back to the local fill.",
+    "fr": "Erreur photométrique maximale acceptée lorsqu’une image voisine sert d’arrière-plan. Une valeur plus basse refuse davantage de candidats et se rabat sur le remplissage local."
+  },
+  "Run the Real-ESRGAN upscaler inside the pipeline.": {
+    "en": "Run the Real-ESRGAN upscaler inside the pipeline.",
+    "fr": "Exécuter l’agrandissement Real-ESRGAN dans le pipeline."
+  },
+  "Upscaler weights. x2plus doubles, x4plus quadruples, anime is for drawn content. Each must be installed from the Models screen.": {
+    "en": "Upscaler weights. x2plus doubles, x4plus quadruples, anime is for drawn content. Each must be installed from the Models screen.",
+    "fr": "Poids de l’agrandisseur. x2plus double, x4plus quadruple, anime est destiné aux contenus dessinés. Chacun doit être installé depuis l’écran Modèles."
+  },
+  "before_stereo upscales the source so the depth network sees more detail and costs more VRAM; after_stereo upscales each finished eye, which is faster and never invents detail the depth used.": {
+    "en": "before_stereo upscales the source so the depth network sees more detail and costs more VRAM; after_stereo upscales each finished eye, which is faster and never invents detail the depth used.",
+    "fr": "before_stereo agrandit la source pour que le réseau de profondeur voie plus de détails, au prix de plus de VRAM ; after_stereo agrandit chaque œil terminé, ce qui est plus rapide et n’invente jamais de détail utilisé par la profondeur."
+  },
+  "Tile size used by the upscaler. 0 processes the whole frame at once and needs much more VRAM.": {
+    "en": "Tile size used by the upscaler. 0 processes the whole frame at once and needs much more VRAM.",
+    "fr": "Taille de tuile utilisée par l’agrandisseur. 0 traite toute l’image d’un coup et demande beaucoup plus de VRAM."
+  },
+  "Overlap between upscaler tiles, which removes their seams.": {
+    "en": "Overlap between upscaler tiles, which removes their seams.",
+    "fr": "Chevauchement entre les tuiles de l’agrandisseur, qui supprime leurs raccords."
+  },
+  "Final per-eye picture size. source keeps the source size, or the upscaled size when the upscaler is enabled.": {
+    "en": "Final per-eye picture size. source keeps the source size, or the upscaled size when the upscaler is enabled.",
+    "fr": "Taille finale de l’image par œil. source conserve la taille de la source, ou la taille agrandie lorsque l’agrandisseur est activé."
+  },
+  "Per-eye width used when target_resolution is custom.": {
+    "en": "Per-eye width used when target_resolution is custom.",
+    "fr": "Largeur par œil utilisée lorsque target_resolution vaut custom."
+  },
+  "Per-eye height used when target_resolution is custom.": {
+    "en": "Per-eye height used when target_resolution is custom.",
+    "fr": "Hauteur par œil utilisée lorsque target_resolution vaut custom."
+  },
+  "fit keeps the aspect ratio inside the target, cover fills it and crops, stretch ignores the ratio.": {
+    "en": "fit keeps the aspect ratio inside the target, cover fills it and crops, stretch ignores the ratio.",
+    "fr": "fit conserve les proportions à l’intérieur de la cible, cover la remplit et recadre, stretch ignore les proportions."
+  },
+  "File container. mkv carries a real stereo layout tag; mp4 is the most widely accepted by headsets and players.": {
+    "en": "File container. mkv carries a real stereo layout tag; mp4 is the most widely accepted by headsets and players.",
+    "fr": "Conteneur du fichier. mkv porte une véritable balise de disposition stéréo ; mp4 est le plus largement accepté par les casques et les lecteurs."
+  },
+  "Video encoder. The NVENC entries need a supported NVIDIA GPU and an ffmpeg build that exposes them; diagnose_backend lists what is actually available. ffv1 is lossless and very large.": {
+    "en": "Video encoder. The NVENC entries need a supported NVIDIA GPU and an ffmpeg build that exposes them; diagnose_backend lists what is actually available. ffv1 is lossless and very large.",
+    "fr": "Encodeur vidéo. Les entrées NVENC nécessitent un GPU NVIDIA compatible et une version de ffmpeg qui les expose ; diagnose_backend liste ce qui est réellement disponible. ffv1 est sans perte et très volumineux."
+  },
+  "Quality for the software encoders (CRF): lower is better and larger. Used as CQ for the NVENC encoders and ignored by ffv1.": {
+    "en": "Quality for the software encoders (CRF): lower is better and larger. Used as CQ for the NVENC encoders and ignored by ffv1.",
+    "fr": "Qualité pour les encodeurs logiciels (CRF) : plus bas est meilleur et plus volumineux. Utilisée comme CQ pour les encodeurs NVENC et ignorée par ffv1."
+  },
+  "Speed/size trade-off passed to the encoder.": {
+    "en": "Speed/size trade-off passed to the encoder.",
+    "fr": "Compromis vitesse/taille transmis à l’encodeur."
+  },
+  "Frame threads of the software encoders. 0 lets ffmpeg choose from the core count, which at a large frame size makes one encoder hold several gigabytes of buffers. The default bounds that without slowing the pipeline, whose cost is the depth and the warp, not the encoding.": {
+    "en": "Frame threads of the software encoders. 0 lets ffmpeg choose from the core count, which at a large frame size makes one encoder hold several gigabytes of buffers. The default bounds that without slowing the pipeline, whose cost is the depth and the warp, not the encoding.",
+    "fr": "Threads d’images des encodeurs logiciels. 0 laisse ffmpeg choisir selon le nombre de cœurs, ce qui, avec une grande taille d’image, fait qu’un seul encodeur occupe plusieurs gigaoctets de tampons. La valeur par défaut limite cela sans ralentir le pipeline, dont le coût vient de la profondeur et de la déformation, pas de l’encodage."
+  },
+  "Chroma layout of the encoded file. yuv420p is the compatible choice for headsets.": {
+    "en": "Chroma layout of the encoded file. yuv420p is the compatible choice for headsets.",
+    "fr": "Disposition de la chrominance du fichier encodé. yuv420p est le choix compatible pour les casques."
+  },
+  "Frame rate of the output. Null keeps the source rate. Frames are not interpolated: a different rate only changes the timing metadata and frame selection.": {
+    "en": "Frame rate of the output. Null keeps the source rate. Frames are not interpolated: a different rate only changes the timing metadata and frame selection.",
+    "fr": "Fréquence d’images de la sortie. Null conserve la fréquence de la source. Les images ne sont pas interpolées : une fréquence différente ne modifie que les métadonnées de temps et la sélection des images."
+  },
+  "Copy the first audio track of the source into the result when the container accepts it.": {
+    "en": "Copy the first audio track of the source into the result when the container accepts it.",
+    "fr": "Copier la première piste audio de la source dans le résultat lorsque le conteneur l’accepte."
+  },
+  "Tag the stereo layout in the file: a real StereoMode element in Matroska, and an st3d box in MP4. The file name also carries the usual _SBS / _TB suffix that players recognise.": {
+    "en": "Tag the stereo layout in the file: a real StereoMode element in Matroska, and an st3d box in MP4. The file name also carries the usual _SBS / _TB suffix that players recognise.",
+    "fr": "Baliser la disposition stéréo dans le fichier : un véritable élément StereoMode en Matroska et une boîte st3d en MP4. Le nom du fichier porte aussi le suffixe habituel _SBS / _TB que les lecteurs reconnaissent."
+  },
+  "Where the models run. auto picks CUDA when a usable NVIDIA GPU is present, otherwise the CPU. cpu runs the same code without any VRAM reservation and is far slower.": {
+    "en": "Where the models run. auto picks CUDA when a usable NVIDIA GPU is present, otherwise the CPU. cpu runs the same code without any VRAM reservation and is far slower.",
+    "fr": "Où s’exécutent les modèles. auto choisit CUDA lorsqu’un GPU NVIDIA utilisable est présent, sinon le CPU. cpu exécute le même code sans aucune réservation de VRAM et est beaucoup plus lent."
+  },
+  "Index of the CUDA device, used when device resolves to cuda.": {
+    "en": "Index of the CUDA device, used when device resolves to cuda.",
+    "fr": "Index du périphérique CUDA, utilisé lorsque device se résout en cuda."
+  },
+  "Numerical precision of the depth network. fp16 halves the VRAM, fp32 is the safest on unusual clips. Null follows quality_preset.": {
+    "en": "Numerical precision of the depth network. fp16 halves the VRAM, fp32 is the safest on unusual clips. Null follows quality_preset.",
+    "fr": "Précision numérique du réseau de profondeur. fp16 divise la VRAM par deux, fp32 est le plus sûr sur les clips inhabituels. Null suit quality_preset."
+  },
+  "ID from the local model library; empty uses the selected built-in model.": {
+    "en": "ID from the local model library; empty uses the selected built-in model.",
+    "fr": "ID de la bibliothèque de modèles locale ; vide utilise le modèle intégré sélectionné."
+  },
+  "Frames sampled across the clip.": {
+    "en": "Frames sampled across the clip.",
+    "fr": "Images échantillonnées sur l’ensemble du clip."
+  },
+  "Also run the depth model on the sampled frames, which gives a far better estimate of the stereo quality.": {
+    "en": "Also run the depth model on the sampled frames, which gives a far better estimate of the stereo quality.",
+    "fr": "Exécuter aussi le modèle de profondeur sur les images échantillonnées, ce qui donne une bien meilleure estimation de la qualité stéréo."
+  },
+  "Also write the depth of every frame as float16 NPZ segments, reusable by another Tool.": {
+    "en": "Also write the depth of every frame as float16 NPZ segments, reusable by another Tool.",
+    "fr": "Écrire aussi la profondeur de chaque image sous forme de segments NPZ en float16, réutilisables par un autre Tool."
+  },
+  "Left eye video.": {
+    "en": "Left eye video.",
+    "fr": "Vidéo de l’œil gauche."
+  },
+  "Right eye video. It must have the same frame count and frame rate as the left eye.": {
+    "en": "Right eye video. It must have the same frame count and frame rate as the left eye.",
+    "fr": "Vidéo de l’œil droit. Elle doit avoir le même nombre d’images et la même fréquence d’images que l’œil gauche."
+  },
+  "Copy the audio of the left eye file into the result.": {
+    "en": "Copy the audio of the left eye file into the result.",
+    "fr": "Copier l’audio du fichier de l’œil gauche dans le résultat."
+  },
+  "Write the right eye on the left side, for sources whose eyes are inverted.": {
+    "en": "Write the right eye on the left side, for sources whose eyes are inverted.",
+    "fr": "Placer l’œil droit à gauche, pour les sources dont les yeux sont inversés."
+  },
+  "Also start the private interpreter to read the real torch and CUDA versions.": {
+    "en": "Also start the private interpreter to read the real torch and CUDA versions.",
+    "fr": "Démarrer aussi l’interpréteur privé pour lire les versions réelles de torch et de CUDA."
+  },
+  "Absolute local path visible on the Tool host": {
+    "en": "Absolute local path visible on the Tool host",
+    "fr": "Chemin local absolu visible sur l’hôte du Tool"
+  },
+  "Format ID from model_library_list": {
+    "en": "Format ID from model_library_list",
+    "fr": "ID de format issu de model_library_list"
+  },
+  "Compatible base variant ID": {
+    "en": "Compatible base variant ID",
+    "fr": "ID de la variante de base compatible"
+  },
+  "License identifier or terms": {
+    "en": "License identifier or terms",
+    "fr": "Identifiant ou conditions de licence"
+  },
+  "Original source URL or repository": {
+    "en": "Original source URL or repository",
+    "fr": "URL ou dépôt de la source d’origine"
+  },
+  "Workflow JSON, or .cyflow folder / .cyflow.zip bundle": {
+    "en": "Workflow JSON, or .cyflow folder / .cyflow.zip bundle",
+    "fr": "JSON de workflow, ou dossier .cyflow / archive .cyflow.zip"
+  },
+  "Display name; defaults to the file name": {
+    "en": "Display name; defaults to the file name",
+    "fr": "Nom affiché ; par défaut, le nom du fichier"
+  },
+  "Install missing node packs into the configured ComfyUI": {
+    "en": "Install missing node packs into the configured ComfyUI",
+    "fr": "Installer les paquets de nœuds manquants dans le ComfyUI configuré"
+  },
+  "Required to install node packs unless autoInstallNodePacks is enabled in the settings": {
+    "en": "Required to install node packs unless autoInstallNodePacks is enabled in the settings",
+    "fr": "Requis pour installer des paquets de nœuds, sauf si autoInstallNodePacks est activé dans les paramètres"
+  },
+  "Download missing models with a known URL into the models folder": {
+    "en": "Download missing models with a known URL into the models folder",
+    "fr": "Télécharger les modèles manquants dont l’URL est connue dans le dossier des modèles"
+  },
+  "Imported workflow id (see list_workflows)": {
+    "en": "Imported workflow id (see list_workflows)",
+    "fr": "ID du workflow importé (voir list_workflows)"
+  },
+  "Values for exposed inputs (see inspect_workflow.inputs)": {
+    "en": "Values for exposed inputs (see inspect_workflow.inputs)",
+    "fr": "Valeurs des entrées exposées (voir inspect_workflow.inputs)"
+  },
+  "Draw new random seeds for every seed input not explicitly set": {
+    "en": "Draw new random seeds for every seed input not explicitly set",
+    "fr": "Tirer de nouvelles graines aléatoires pour chaque entrée de graine non définie explicitement"
+  },
+  "Node ids to bypass at run time (like Ctrl+B in ComfyUI), e.g. TorchCompile or SageAttention patch nodes whose dependencies are absent on this server": {
+    "en": "Node ids to bypass at run time (like Ctrl+B in ComfyUI), e.g. TorchCompile or SageAttention patch nodes whose dependencies are absent on this server",
+    "fr": "ID des nœuds à contourner à l’exécution (comme Ctrl+B dans ComfyUI), par ex. les nœuds de patch TorchCompile ou SageAttention dont les dépendances sont absentes sur ce serveur"
+  },
+  "Image or video produced by ComfyUI": {
+    "en": "Image or video produced by ComfyUI",
+    "fr": "Image ou vidéo produite par ComfyUI"
+  },
+  "Import the extracted workflow (editor graph preferred, else API prompt)": {
+    "en": "Import the extracted workflow (editor graph preferred, else API prompt)",
+    "fr": "Importer le workflow extrait (graphe de l’éditeur de préférence, sinon prompt API)"
+  },
+  "Display name; defaults to the media file name": {
+    "en": "Display name; defaults to the media file name",
+    "fr": "Nom affiché ; par défaut, le nom du fichier média"
+  },
+  "enum:auto": {
+    "en": "Automatic",
+    "fr": "Automatique"
+  },
+  "enum:none": {
+    "en": "None",
+    "fr": "Aucune"
+  },
+  "enum:low": {
+    "en": "Low",
+    "fr": "Faible"
+  },
+  "enum:contain": {
+    "en": "Fit inside",
+    "fr": "Contenir"
+  },
+  "enum:stretch": {
+    "en": "Stretch",
+    "fr": "Étirer"
+  },
+  "enum:cover": {
+    "en": "Fill and crop",
+    "fr": "Remplir et recadrer"
+  },
+  "enum:bilinear": {
+    "en": "Bilinear",
+    "fr": "Bilinéaire"
+  },
+  "enum:bicubic": {
+    "en": "Bicubic",
+    "fr": "Bicubique"
+  },
+  "enum:lanczos": {
+    "en": "Lanczos",
+    "fr": "Lanczos"
+  },
+  "enum:mono": {
+    "en": "Mono (standard video)",
+    "fr": "Mono (vidéo standard)"
+  },
+  "enum:sbs": {
+    "en": "Side by side",
+    "fr": "Côte à côte"
+  },
+  "enum:hsbs": {
+    "en": "Half side by side",
+    "fr": "Côte à côte, demi-largeur"
+  },
+  "enum:tb": {
+    "en": "Top and bottom",
+    "fr": "Haut-bas"
+  },
+  "enum:htb": {
+    "en": "Half top and bottom",
+    "fr": "Haut-bas, demi-hauteur"
+  },
+  "enum:h264": {
+    "en": "H.264",
+    "fr": "H.264"
+  },
+  "enum:hevc": {
+    "en": "HEVC (H.265)",
+    "fr": "HEVC (H.265)"
+  },
+  "enum:prores": {
+    "en": "ProRes",
+    "fr": "ProRes"
+  },
+  "enum:ultrafast": {
+    "en": "Ultra fast",
+    "fr": "Ultra rapide"
+  },
+  "enum:veryfast": {
+    "en": "Very fast",
+    "fr": "Très rapide"
+  },
+  "enum:fast": {
+    "en": "Fast",
+    "fr": "Rapide"
+  },
+  "enum:medium": {
+    "en": "Medium",
+    "fr": "Moyen"
+  },
+  "enum:slow": {
+    "en": "Slow",
+    "fr": "Lent"
+  },
+  "enum:slower": {
+    "en": "Slower",
+    "fr": "Plus lent"
+  },
+  "enum:encode": {
+    "en": "Encode",
+    "fr": "Encoder"
+  },
+  "enum:drop": {
+    "en": "Remove",
+    "fr": "Supprimer"
+  },
+  "enum:copy": {
+    "en": "Copy",
+    "fr": "Copier"
+  },
+  "enum:linear": {
+    "en": "Linear",
+    "fr": "Linéaire"
+  },
+  "enum:smooth": {
+    "en": "Smooth",
+    "fr": "Adouci"
+  },
+  "enum:exact": {
+    "en": "Exact size",
+    "fr": "Taille exacte"
+  },
+  "enum:hevc_mkv": {
+    "en": "HEVC (MKV)",
+    "fr": "HEVC (MKV)"
+  },
+  "enum:prores_lt": {
+    "en": "ProRes LT",
+    "fr": "ProRes LT"
+  },
+  "enum:prores_422": {
+    "en": "ProRes 422",
+    "fr": "ProRes 422"
+  },
+  "enum:prores_hq": {
+    "en": "ProRes HQ",
+    "fr": "ProRes HQ"
+  },
+  "enum:dnxhr_hq": {
+    "en": "DNxHR HQ",
+    "fr": "DNxHR HQ"
+  },
+  "enum:refuse": {
+    "en": "Refuse HDR sources",
+    "fr": "Refuser les sources HDR"
+  },
+  "enum:tonemap": {
+    "en": "Tone map to SDR",
+    "fr": "Convertir en SDR (tone mapping)"
+  },
+  "enum:BICUBIC": {
+    "en": "Bicubic",
+    "fr": "Bicubique"
+  },
+  "enum:MEDIUM": {
+    "en": "Medium",
+    "fr": "Moyenne"
+  },
+  "enum:ULTRA": {
+    "en": "Ultra",
+    "fr": "Ultra"
+  },
+  "enum:DENOISE_LOW": {
+    "en": "Denoise · low",
+    "fr": "Débruitage · faible"
+  },
+  "enum:DENOISE_MEDIUM": {
+    "en": "Denoise · medium",
+    "fr": "Débruitage · moyen"
+  },
+  "enum:DENOISE_HIGH": {
+    "en": "Denoise · high",
+    "fr": "Débruitage · élevé"
+  },
+  "enum:DENOISE_ULTRA": {
+    "en": "Denoise · ultra",
+    "fr": "Débruitage · ultra"
+  },
+  "enum:DEBLUR_LOW": {
+    "en": "Deblur · low",
+    "fr": "Défloutage · faible"
+  },
+  "enum:DEBLUR_MEDIUM": {
+    "en": "Deblur · medium",
+    "fr": "Défloutage · moyen"
+  },
+  "enum:DEBLUR_HIGH": {
+    "en": "Deblur · high",
+    "fr": "Défloutage · élevé"
+  },
+  "enum:DEBLUR_ULTRA": {
+    "en": "Deblur · ultra",
+    "fr": "Défloutage · ultra"
+  },
+  "enum:HIGHBITRATE_LOW": {
+    "en": "High bitrate · low",
+    "fr": "Haut débit · faible"
+  },
+  "enum:HIGHBITRATE_MEDIUM": {
+    "en": "High bitrate · medium",
+    "fr": "Haut débit · moyen"
+  },
+  "enum:HIGHBITRATE_HIGH": {
+    "en": "High bitrate · high",
+    "fr": "Haut débit · élevé"
+  },
+  "enum:HIGHBITRATE_ULTRA": {
+    "en": "High bitrate · ultra",
+    "fr": "Haut débit · ultra"
+  },
+  "enum:DLAA": {
+    "en": "DLAA (native resolution)",
+    "fr": "DLAA (résolution native)"
+  },
+  "enum:Performance": {
+    "en": "Performance",
+    "fr": "Performance"
+  },
+  "enum:Ultra Performance": {
+    "en": "Ultra Performance",
+    "fr": "Ultra Performance"
+  },
+  "enum:Medium": {
+    "en": "Medium",
+    "fr": "Moyenne"
+  },
+  "enum:off": {
+    "en": "Off",
+    "fr": "Désactivé"
+  },
+  "enum:cupy": {
+    "en": "CuPy",
+    "fr": "CuPy"
+  },
+  "enum:torch": {
+    "en": "PyTorch",
+    "fr": "PyTorch"
+  },
+  "enum:cuda": {
+    "en": "CUDA (NVIDIA)",
+    "fr": "CUDA (NVIDIA)"
+  },
+  "enum:rocm": {
+    "en": "ROCm (AMD)",
+    "fr": "ROCm (AMD)"
+  },
+  "enum:xpu": {
+    "en": "XPU (Intel)",
+    "fr": "XPU (Intel)"
+  },
+  "enum:mps": {
+    "en": "Metal (Apple)",
+    "fr": "Metal (Apple)"
+  },
+  "enum:cpu": {
+    "en": "CPU",
+    "fr": "CPU"
+  },
+  "enum:fp32": {
+    "en": "FP32 (full precision)",
+    "fr": "FP32 (pleine précision)"
+  },
+  "enum:fp16": {
+    "en": "FP16 (half precision)",
+    "fr": "FP16 (demi-précision)"
+  },
+  "enum:bf16": {
+    "en": "BF16",
+    "fr": "BF16"
+  },
+  "enum:h264_nvenc": {
+    "en": "H.264 (NVENC)",
+    "fr": "H.264 (NVENC)"
+  },
+  "enum:hevc_nvenc": {
+    "en": "HEVC (NVENC)",
+    "fr": "HEVC (NVENC)"
+  },
+  "enum:t2va": {
+    "en": "Text to video (T2VA)",
+    "fr": "Texte vers vidéo (T2VA)"
+  },
+  "enum:fl2va": {
+    "en": "First/last frame to video (FL2VA)",
+    "fr": "Première/dernière image vers vidéo (FL2VA)"
+  },
+  "enum:ref2va": {
+    "en": "References to video (Ref2VA)",
+    "fr": "Références vers vidéo (Ref2VA)"
+  },
+  "enum:match": {
+    "en": "Match the output",
+    "fr": "Comme la sortie"
+  },
+  "enum:max": {
+    "en": "Maximum",
+    "fr": "Maximum"
+  },
+  "enum:turbo4": {
+    "en": "Turbo (4 steps)",
+    "fr": "Turbo (4 étapes)"
+  },
+  "enum:turbo8": {
+    "en": "Turbo (8 steps)",
+    "fr": "Turbo (8 étapes)"
+  },
+  "enum:cut": {
+    "en": "Cut",
+    "fr": "Coupe franche"
+  },
+  "enum:crossfade": {
+    "en": "Crossfade",
+    "fr": "Fondu enchaîné"
+  },
+  "enum:llm": {
+    "en": "LLM rewrite",
+    "fr": "Réécriture par LLM"
+  },
+  "enum:rules": {
+    "en": "Rules",
+    "fr": "Règles"
+  },
+  "enum:references_first_frame": {
+    "en": "References and first frame",
+    "fr": "Références et première image"
+  },
+  "enum:community_turbo8": {
+    "en": "Community Turbo (8 steps)",
+    "fr": "Turbo communautaire (8 étapes)"
+  },
+  "enum:official": {
+    "en": "Official",
+    "fr": "Officiel"
+  },
+  "enum:list": {
+    "en": "List",
+    "fr": "Lister"
+  },
+  "enum:pin": {
+    "en": "Pin",
+    "fr": "Épingler"
+  },
+  "enum:unpin": {
+    "en": "Unpin",
+    "fr": "Désépingler"
+  },
+  "enum:delete": {
+    "en": "Delete",
+    "fr": "Supprimer"
+  },
+  "enum:clear": {
+    "en": "Clear all",
+    "fr": "Tout effacer"
+  },
+  "enum:skip": {
+    "en": "Every N frames",
+    "fr": "Une image sur N"
+  },
+  "enum:fixed": {
+    "en": "Fixed count",
+    "fr": "Nombre fixe"
+  },
+  "enum:adaptive": {
+    "en": "Adaptive",
+    "fr": "Adaptatif"
+  },
+  "enum:rate": {
+    "en": "Fixed rate",
+    "fr": "Cadence fixe"
+  },
+  "enum:sequence": {
+    "en": "Frame sequence",
+    "fr": "Séquence d’images"
+  },
+  "enum:quadratic": {
+    "en": "Quadratic motion",
+    "fr": "Mouvement quadratique"
+  },
+  "enum:colmap": {
+    "en": "COLMAP",
+    "fr": "COLMAP"
+  },
+  "enum:static": {
+    "en": "Static",
+    "fr": "Statique"
+  },
+  "enum:dynamic": {
+    "en": "Dynamic",
+    "fr": "Dynamique"
+  },
+  "enum:video_depth_anything": {
+    "en": "Video Depth Anything",
+    "fr": "Video Depth Anything"
+  },
+  "enum:draft": {
+    "en": "Draft",
+    "fr": "Brouillon"
+  },
+  "enum:balanced": {
+    "en": "Balanced",
+    "fr": "Équilibré"
+  },
+  "enum:high": {
+    "en": "High",
+    "fr": "Élevée"
+  },
+  "enum:quality": {
+    "en": "Quality",
+    "fr": "Qualité"
+  },
+  "enum:ply": {
+    "en": "PLY",
+    "fr": "PLY"
+  },
+  "enum:splat": {
+    "en": "SPLAT",
+    "fr": "SPLAT"
+  },
+  "enum:both": {
+    "en": "PLY and SPLAT",
+    "fr": "PLY et SPLAT"
+  },
+  "enum:sdpa": {
+    "en": "PyTorch SDPA",
+    "fr": "PyTorch SDPA"
+  },
+  "enum:sageattention": {
+    "en": "SageAttention",
+    "fr": "SageAttention"
+  },
+  "enum:flash_attn_3": {
+    "en": "FlashAttention 3",
+    "fr": "FlashAttention 3"
+  },
+  "enum:ultra": {
+    "en": "Ultra",
+    "fr": "Ultra"
+  },
+  "enum:symmetric": {
+    "en": "Symmetric (both eyes)",
+    "fr": "Symétrique (deux yeux)"
+  },
+  "enum:right_only": {
+    "en": "Right eye only",
+    "fr": "Œil droit uniquement"
+  },
+  "enum:left_only": {
+    "en": "Left eye only",
+    "fr": "Œil gauche uniquement"
+  },
+  "enum:standard": {
+    "en": "Standard",
+    "fr": "Standard"
+  },
+  "enum:strict": {
+    "en": "Strict",
+    "fr": "Strict"
+  },
+  "enum:vits": {
+    "en": "ViT-S (small)",
+    "fr": "ViT-S (petit)"
+  },
+  "enum:vitb": {
+    "en": "ViT-B (base)",
+    "fr": "ViT-B (base)"
+  },
+  "enum:vitl": {
+    "en": "ViT-L (large)",
+    "fr": "ViT-L (grand)"
+  },
+  "enum:global": {
+    "en": "Global",
+    "fr": "Globale"
+  },
+  "enum:progressive": {
+    "en": "Progressive",
+    "fr": "Progressive"
+  },
+  "enum:classical": {
+    "en": "Classical",
+    "fr": "Classique"
+  },
+  "enum:stereocrafter": {
+    "en": "StereoCrafter",
+    "fr": "StereoCrafter"
+  },
+  "enum:right_eye": {
+    "en": "Right eye only",
+    "fr": "Œil droit uniquement"
+  },
+  "enum:side_by_side": {
+    "en": "Side by side",
+    "fr": "Côte à côte"
+  },
+  "enum:top_bottom": {
+    "en": "Top and bottom",
+    "fr": "Haut-bas"
+  },
+  "enum:realesrgan_x2plus": {
+    "en": "Real-ESRGAN x2plus",
+    "fr": "Real-ESRGAN x2plus"
+  },
+  "enum:realesrgan_x4plus": {
+    "en": "Real-ESRGAN x4plus",
+    "fr": "Real-ESRGAN x4plus"
+  },
+  "enum:realesrgan_anime": {
+    "en": "Real-ESRGAN anime",
+    "fr": "Real-ESRGAN anime"
+  },
+  "enum:before_stereo": {
+    "en": "Before the stereo conversion",
+    "fr": "Avant la conversion stéréo"
+  },
+  "enum:after_stereo": {
+    "en": "After the stereo conversion",
+    "fr": "Après la conversion stéréo"
+  },
+  "enum:mp4": {
+    "en": "MP4",
+    "fr": "MP4"
+  },
+  "enum:mkv": {
+    "en": "MKV",
+    "fr": "MKV"
+  },
+  "enum:h265": {
+    "en": "H.265",
+    "fr": "H.265"
+  },
+  "enum:av1_nvenc": {
+    "en": "AV1 (NVENC)",
+    "fr": "AV1 (NVENC)"
+  },
+  "enum:ffv1": {
+    "en": "FFV1 (lossless)",
+    "fr": "FFV1 (sans perte)"
+  },
+  "enum:installed": {
+    "en": "Existing installation",
+    "fr": "Installation existante"
+  },
+  "enum:network": {
+    "en": "Network server",
+    "fr": "Serveur réseau"
+  },
+  "enum:managed": {
+    "en": "Private instance",
+    "fr": "Instance privée"
+  },
+  "enum:local": {
+    "en": "Local to this Tool",
+    "fr": "Local à ce Tool"
+  },
+  "enum:shared": {
+    "en": "Shared folder",
+    "fr": "Dossier partagé"
+  },
+  "enum:library": {
+    "en": "Model library folder",
+    "fr": "Dossier de bibliothèque de modèles"
+  },
+  "enum:default": {
+    "en": "Default",
+    "fr": "Par défaut"
+  },
+  "MiniMax H3 GPU bridge (ComfyUI on Google Colab or a Linux GPU)": {
+    "en": "MiniMax H3 GPU bridge (ComfyUI on Google Colab or a Linux GPU)",
+    "fr": "Pont GPU MiniMax H3 (ComfyUI sur Google Colab ou un GPU Linux)"
+  },
+  "gsplat 1.5.3 / local scene adapter (experimental)": {
+    "en": "gsplat 1.5.3 / local scene adapter (experimental)",
+    "fr": "gsplat 1.5.3 / adaptateur de scène local (expérimental)"
+  },
+  "4DAnyone official source / private runtime": {
+    "en": "4DAnyone official source / private runtime",
+    "fr": "4DAnyone source officielle / runtime privé"
+  },
+  "Apple SHARP / private CUDA runtime": {
+    "en": "Apple SHARP / private CUDA runtime",
+    "fr": "Apple SHARP / runtime CUDA privé"
+  },
+  "C4G / T4GS CUDA (experimental)": {
+    "en": "C4G / T4GS CUDA (experimental)",
+    "fr": "C4G / T4GS CUDA (expérimental)"
+  },
+  "Native depth-warp-inpaint pipeline": {
+    "en": "Native depth-warp-inpaint pipeline",
+    "fr": "Chaîne native profondeur, déformation et remplissage"
+  },
+  "StereoCrafter diffusion inpainting": {
+    "en": "StereoCrafter diffusion inpainting",
+    "fr": "Remplissage par diffusion StereoCrafter"
+  },
+  "StereoPilot feed-forward conversion": {
+    "en": "StereoPilot feed-forward conversion",
+    "fr": "Conversion directe StereoPilot"
+  },
+  "MiniMax H3-Base FL2VA (T2VA / first-last frame)": {
+    "en": "MiniMax H3-Base FL2VA (T2VA / first-last frame)",
+    "fr": "MiniMax H3-Base FL2VA (T2VA / première-dernière image)"
+  },
+  "MiniMax H3-Base Ref2VA (omni-reference)": {
+    "en": "MiniMax H3-Base Ref2VA (omni-reference)",
+    "fr": "MiniMax H3-Base Ref2VA (omni-référence)"
+  },
+  "Video Depth Anything - Small (ViT-S)": {
+    "en": "Video Depth Anything - Small (ViT-S)",
+    "fr": "Video Depth Anything - Petit (ViT-S)"
+  },
+  "Video Depth Anything - Base (ViT-B)": {
+    "en": "Video Depth Anything - Base (ViT-B)",
+    "fr": "Video Depth Anything - Base (ViT-B)"
+  },
+  "Video Depth Anything - Large (ViT-L)": {
+    "en": "Video Depth Anything - Large (ViT-L)",
+    "fr": "Video Depth Anything - Grand (ViT-L)"
+  },
+  "Real-ESRGAN x2plus (general photographic)": {
+    "en": "Real-ESRGAN x2plus (general photographic)",
+    "fr": "Real-ESRGAN x2plus (photo générale)"
+  },
+  "Real-ESRGAN x4plus (general photographic)": {
+    "en": "Real-ESRGAN x4plus (general photographic)",
+    "fr": "Real-ESRGAN x4plus (photo générale)"
+  },
+  "Real-ESRGAN x4plus anime 6B (drawn content)": {
+    "en": "Real-ESRGAN x4plus anime 6B (drawn content)",
+    "fr": "Real-ESRGAN x4plus anime 6B (contenu dessiné)"
+  },
+  "StereoCrafter stereo video inpainting U-Net": {
+    "en": "StereoCrafter stereo video inpainting U-Net",
+    "fr": "U-Net de remplissage vidéo stéréo StereoCrafter"
+  },
+  "Stable Video Diffusion img2vid XT 1.1 (VAE and image encoder used by StereoCrafter)": {
+    "en": "Stable Video Diffusion img2vid XT 1.1 (VAE and image encoder used by StereoCrafter)",
+    "fr": "Stable Video Diffusion img2vid XT 1.1 (VAE et encodeur d’image utilisés par StereoCrafter)"
+  },
+  "StereoPilot feed-forward stereo conversion": {
+    "en": "StereoPilot feed-forward stereo conversion",
+    "fr": "Conversion stéréo directe StereoPilot"
+  },
+  "Wan2.1 T2V 1.3B (base model used by StereoPilot)": {
+    "en": "Wan2.1 T2V 1.3B (base model used by StereoPilot)",
+    "fr": "Wan2.1 T2V 1.3B (modèle de base utilisé par StereoPilot)"
+  },
+  "Encoding": {
+    "en": "Encoding",
+    "fr": "Encodage"
+  },
+  "Verifying C4G checkpoint": {
+    "en": "Verifying C4G checkpoint",
+    "fr": "Vérification du checkpoint C4G"
+  },
+  "Loading verified C4G/T4GS checkpoint": {
+    "en": "Loading verified C4G/T4GS checkpoint",
+    "fr": "Chargement du checkpoint C4G/T4GS vérifié"
+  },
+  "C4G navigable sequence completed": {
+    "en": "C4G navigable sequence completed",
+    "fr": "Séquence navigable C4G terminée"
+  },
+  "Encoding temporal context once": {
+    "en": "Encoding temporal context once",
+    "fr": "Encodage unique du contexte temporel"
+  },
+  "Inspecting video and selected excerpt": {
+    "en": "Inspecting video and selected excerpt",
+    "fr": "Analyse de la vidéo et de l’extrait choisi"
+  },
+  "Loading SHARP model on the selected CUDA GPU": {
+    "en": "Loading SHARP model on the selected CUDA GPU",
+    "fr": "Chargement du modèle SHARP sur le GPU CUDA choisi"
+  },
+  "SHARP sequence completed": {
+    "en": "SHARP sequence completed",
+    "fr": "Séquence SHARP terminée"
+  },
+  "Installation inspected": {
+    "en": "Installation inspected",
+    "fr": "Installation analysée"
+  },
+  "Probing the private interpreter": {
+    "en": "Probing the private interpreter",
+    "fr": "Test de l’interpréteur privé"
+  },
+  "Creating the private Python environment": {
+    "en": "Creating the private Python environment",
+    "fr": "Création de l’environnement Python privé"
+  },
+  "Installing engine requirements": {
+    "en": "Installing engine requirements",
+    "fr": "Installation des dépendances du moteur"
+  },
+  "Engine installed": {
+    "en": "Engine installed",
+    "fr": "Moteur installé"
+  },
+  "Analysing workflow": {
+    "en": "Analysing workflow",
+    "fr": "Analyse du workflow"
+  },
+  "Workflow imported": {
+    "en": "Workflow imported",
+    "fr": "Workflow importé"
+  },
+  "Reading embedded metadata": {
+    "en": "Reading embedded metadata",
+    "fr": "Lecture des métadonnées intégrées"
+  },
+  "Done": {
+    "en": "Done",
+    "fr": "Terminé"
+  },
+  "Connecting to ComfyUI": {
+    "en": "Connecting to ComfyUI",
+    "fr": "Connexion à ComfyUI"
+  },
+  "Queueing prompt": {
+    "en": "Queueing prompt",
+    "fr": "Envoi du prompt en file"
+  },
+  "Collecting outputs": {
+    "en": "Collecting outputs",
+    "fr": "Récupération des sorties"
+  },
+  "Bundle written": {
+    "en": "Bundle written",
+    "fr": "Paquet écrit"
+  },
+  "Importing extracted workflow": {
+    "en": "Importing extracted workflow",
+    "fr": "Import du workflow extrait"
+  },
+  "Restarting embedded server": {
+    "en": "Restarting embedded server",
+    "fr": "Redémarrage du serveur intégré"
+  }
 }

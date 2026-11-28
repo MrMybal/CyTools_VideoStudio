@@ -1,0 +1,554 @@
+{
+  "schemaVersion": 1,
+  "name": "CyTools_VideoStudio",
+  "version": "0.3.1",
+  "defaultLocale": "en",
+  "locales": [
+    {
+      "code": "en",
+      "label": "English"
+    },
+    {
+      "code": "fr",
+      "label": "Français"
+    }
+  ],
+  "aliases": {
+    "home": "overview",
+    "help": "overview",
+    "readme": "overview",
+    "user-guide": "guide-lisez-moi",
+    "api": "operations"
+  },
+  "pages": [
+    {
+      "id": "guide-lisez-moi",
+      "title": "Practical guide",
+      "description": "Practical guide · CyTools_VideoStudio",
+      "section": "Guide",
+      "order": 20,
+      "previous": "installation#start",
+      "next": "troubleshooting#first-check",
+      "parent": "overview",
+      "revision": "c3b1542503cedc42",
+      "locale": "en",
+      "html": "<h2 id=\"video\">Process everyday footage<a class=\"heading-anchor\" href=\"#/en/guide-lisez-moi/video\" aria-label=\"Link to Process everyday footage\">#</a></h2><p>Use Trim and Transcode for a short extract, resizing or H.264, HEVC and ProRes output. Inspect input details first and compare a frame to verify the result. Pan, zoom and easing can turn a still into a motion clip.</p>\n<h2 id=\"workflows\">Run generation and 3D workflows<a class=\"heading-anchor\" href=\"#/en/guide-lisez-moi/workflows\" aria-label=\"Link to Run generation and 3D workflows\">#</a></h2><p>Import or extract a compatible ComfyUI workflow and review the model paths and editable values before running it. MiniMax H3 and the Gaussian scene tools have their own optional components. Inspect reconstruction output in the preview before keeping it.</p>\n<p>For RTX Video or DLSS, use <strong>Enhancement → RTX Video / DLSS</strong>. Choose <strong>Mono</strong> and <strong>Plane</strong> for standard footage. Use packed stereo layout and VR projection settings only for a source that matches them.</p>\n<h2 id=\"restoration\">Restore and upscale video<a class=\"heading-anchor\" href=\"#/en/guide-lisez-moi/restoration\" aria-label=\"Link to Restore and upscale video\">#</a></h2><p>Install a compatible private PyTorch environment in <strong>Components → GPU restoration</strong>, or select an interpreter that has PyTorch, TorchVision and the restoration requirements. Configure FFmpeg and FFprobe, then use <strong>Detect restoration devices</strong> before selecting <strong>Restore and upscale a video</strong>.</p>\n<table>\n<thead>\n<tr>\n<th>Stage</th>\n<th>Example</th>\n<th>How to use it</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Correct compression</td>\n<td>SwinIR Color JPEG Q10</td>\n<td>Test a short range for blocks and halos.</td>\n</tr>\n<tr>\n<td>Upscale</td>\n<td>Real-ESRGAN General ×4</td>\n<td>Use the native scale with <strong>scale=0</strong>. Without weights, a larger scale uses bicubic resampling.</td>\n</tr>\n<tr>\n<td>Refine</td>\n<td>Optional 1× restoration and edge strength</td>\n<td>Inspect motion and reduce sharpening if the detail flickers.</td>\n</tr>\n</tbody></table>\n<p>Select compatible weights already on disk or download them in <strong>GPU restoration</strong>. PyTorch 2.6 or later is required for <strong>.pt</strong> and <strong>.pth</strong> weights. Use <strong>device</strong> and <strong>gpu_index</strong> to select the device. FP32, FP16 or BF16 depends on the model and the installed PyTorch backend. An explicitly requested unavailable GPU produces an error.</p>\n<p>Automatic batch and tile settings use free device memory. On allocation failure, the worker reduces the batch and then the tiles of compatible models. Inspect the JSON report for the device, precision, throughput and measured memory. Restoration works frame by frame and can flicker. Input is 8-bit SDR. Output uses constant frame rate and, when enabled, the first audio track in AAC. NVENC also requires FFmpeg support and a compatible hardware encoder.</p>\n<h3 id=\"colab\">Run restoration in Colab<a class=\"heading-anchor\" href=\"#/en/guide-lisez-moi/colab\" aria-label=\"Link to Run restoration in Colab\">#</a></h3><p>Use the supplied VideoStudio_Restoration.ipynb, the application ZIP and a GPU-enabled session. Point the notebook at the input video and weights. The GPU depends on the session assignment. Select a software H.264 or HEVC output when the assigned device has no supported encoder.</p>\n",
+      "text": "Process everyday footage # Use Trim and Transcode for a short extract, resizing or H.264, HEVC and ProRes output. Inspect input details first and compare a frame to verify the result. Pan, zoom and easing can turn a still into a motion clip. Run generation and 3D workflows # Import or extract a compatible ComfyUI workflow and review the model paths and editable values before running it. MiniMax H3 and the Gaussian scene tools have their own optional components. Inspect reconstruction output in the preview before keeping it. For RTX Video or DLSS, use Enhancement → RTX Video / DLSS . Choose Mono and Plane for standard footage. Use packed stereo layout and VR projection settings only for a source that matches them. Restore and upscale video # Install a compatible private PyTorch environment in Components → GPU restoration , or select an interpreter that has PyTorch, TorchVision and the restoration requirements. Configure FFmpeg and FFprobe, then use Detect restoration devices before selecting Restore and upscale a video . Stage Example How to use it Correct compression SwinIR Color JPEG Q10 Test a short range for blocks and halos. Upscale Real-ESRGAN General ×4 Use the native scale with scale=0 . Without weights, a larger scale uses bicubic resampling. Refine Optional 1× restoration and edge strength Inspect motion and reduce sharpening if the detail flickers. Select compatible weights already on disk or download them in GPU restoration . PyTorch 2.6 or later is required for .pt and .pth weights. Use device and gpu_index to select the device. FP32, FP16 or BF16 depends on the model and the installed PyTorch backend. An explicitly requested unavailable GPU produces an error. Automatic batch and tile settings use free device memory. On allocation failure, the worker reduces the batch and then the tiles of compatible models. Inspect the JSON report for the device, precision, throughput and measured memory. Restoration works frame by frame and can flicker. Input is 8-bit SDR. Output uses constant frame rate and, when enabled, the first audio track in AAC. NVENC also requires FFmpeg support and a compatible hardware encoder. Run restoration in Colab # Use the supplied VideoStudio_Restoration.ipynb, the application ZIP and a GPU-enabled session. Point the notebook at the input video and weights. The GPU depends on the session assignment. Select a software H.264 or HEVC output when the assigned device has no supported encoder.",
+      "headings": [
+        {
+          "id": "video",
+          "text": "Process everyday footage",
+          "level": 2
+        },
+        {
+          "id": "workflows",
+          "text": "Run generation and 3D workflows",
+          "level": 2
+        },
+        {
+          "id": "restoration",
+          "text": "Restore and upscale video",
+          "level": 2
+        },
+        {
+          "id": "colab",
+          "text": "Run restoration in Colab",
+          "level": 3
+        }
+      ],
+      "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "video",
+          "start": 27,
+          "end": 241
+        },
+        {
+          "anchor": "workflows",
+          "start": 276,
+          "end": 722
+        },
+        {
+          "anchor": "restoration",
+          "start": 751,
+          "end": 2155
+        },
+        {
+          "anchor": "colab",
+          "start": 2183,
+          "end": 2461
+        }
+      ],
+      "languages": [],
+      "code": "",
+      "assets": [],
+      "links": [],
+      "kind": "guide"
+    },
+    {
+      "id": "installation",
+      "title": "Installation and models",
+      "description": "Installation and models · CyTools_VideoStudio",
+      "section": "Guide",
+      "order": 10,
+      "previous": "overview#getting-started",
+      "next": "guide-lisez-moi",
+      "parent": "overview",
+      "revision": "3b62746388acf5cd",
+      "locale": "en",
+      "html": "<h2 id=\"start\">Start on Windows<a class=\"heading-anchor\" href=\"#/en/installation/start\" aria-label=\"Link to Start on Windows\">#</a></h2><p>Extract the application to a writable folder, install Python 3.11 x64, run <strong>app/install.ps1</strong> once and open <strong>CyTools_VideoStudio.exe</strong>. For a source checkout, pass <strong>-CoreWheel</strong> with the appropriate CyToolsCore 0.14.2 wheel. Use a Visual Studio x64 developer shell to rebuild the launcher with <strong>app/build_launcher.ps1</strong>.</p>\n<p>For Linux, run <strong>sh app/install_linux.sh</strong> with the Linux CyToolsCore wheel, then <strong>sh CyTools_VideoStudio.sh</strong>. The Linux path still requires validation.</p>\n<h3 id=\"cyinstaller-releases\">Install and update with CyInstaller<a class=\"heading-anchor\" href=\"#/en/installation/cyinstaller-releases\" aria-label=\"Link to Install and update with CyInstaller\">#</a></h3><p>Get the Windows setup or the Linux .run/.deb from <a href=\"https://github.com/MrMybal/CyTools_VideoStudio/releases/latest\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub Releases</a>. The complete portable ZIP contains its own updater and runs from a writable folder. Open <strong>Updates</strong> to use that copy’s local CyInstaller engine. It verifies GitHub downloads over HTTPS with SHA-256. The Debian package uses APT and keeps this Tool’s working data in the user’s XDG data directory. Use a separate directory for the first installation when replacing a release published before CyInstaller and keep an external backup of data.</p>\n<h2 id=\"models\">Configure components and models<a class=\"heading-anchor\" href=\"#/en/installation/models\" aria-label=\"Link to Configure components and models\">#</a></h2><p>In <strong>Components</strong>, set FFmpeg and FFprobe and choose a ComfyUI connection. An external instance uses the models and nodes installed on that server. For a private ComfyUI instance, install it from its own panel, then reference existing local libraries or download the requested weights.</p>\n<p>For local persistent models, an independently installed CyModelHub can reuse exact verified files. See <strong>Options → Shared models</strong> for sync status and refresh. Model weights and runtimes are downloaded as needed. Projects, exports and logs live under <strong>data/</strong> and the private runtime lives under <strong>runtime/</strong>.</p>\n",
+      "text": "Start on Windows # Extract the application to a writable folder, install Python 3.11 x64, run app/install.ps1 once and open CyTools_VideoStudio.exe . For a source checkout, pass -CoreWheel with the appropriate CyToolsCore 0.14.2 wheel. Use a Visual Studio x64 developer shell to rebuild the launcher with app/build_launcher.ps1 . For Linux, run sh app/install_linux.sh with the Linux CyToolsCore wheel, then sh CyTools_VideoStudio.sh . The Linux path still requires validation. Install and update with CyInstaller # Get the Windows setup or the Linux .run/.deb from GitHub Releases . The complete portable ZIP contains its own updater and runs from a writable folder. Open Updates to use that copy’s local CyInstaller engine. It verifies GitHub downloads over HTTPS with SHA-256. The Debian package uses APT and keeps this Tool’s working data in the user’s XDG data directory. Use a separate directory for the first installation when replacing a release published before CyInstaller and keep an external backup of data. Configure components and models # In Components , set FFmpeg and FFprobe and choose a ComfyUI connection. An external instance uses the models and nodes installed on that server. For a private ComfyUI instance, install it from its own panel, then reference existing local libraries or download the requested weights. For local persistent models, an independently installed CyModelHub can reuse exact verified files. See Options → Shared models for sync status and refresh. Model weights and runtimes are downloaded as needed. Projects, exports and logs live under data/ and the private runtime lives under runtime/ .",
+      "headings": [
+        {
+          "id": "start",
+          "text": "Start on Windows",
+          "level": 2
+        },
+        {
+          "id": "cyinstaller-releases",
+          "text": "Install and update with CyInstaller",
+          "level": 3
+        },
+        {
+          "id": "models",
+          "text": "Configure components and models",
+          "level": 2
+        }
+      ],
+      "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "start",
+          "start": 19,
+          "end": 477
+        },
+        {
+          "anchor": "cyinstaller-releases",
+          "start": 516,
+          "end": 1019
+        },
+        {
+          "anchor": "models",
+          "start": 1054,
+          "end": 1636
+        }
+      ],
+      "languages": [],
+      "code": "",
+      "assets": [],
+      "links": [
+        "https://github.com/MrMybal/CyTools_VideoStudio/releases/latest"
+      ],
+      "kind": "guide"
+    },
+    {
+      "id": "operations",
+      "title": "Automation and API",
+      "description": "Automation and API · CyTools_VideoStudio",
+      "section": "Reference",
+      "order": 80,
+      "previous": "guide-lisez-moi",
+      "next": "",
+      "parent": "overview",
+      "revision": "e60d8130c7bce1a4",
+      "locale": "en",
+      "html": "<h2 id=\"mcp\">Connect a local client<a class=\"heading-anchor\" href=\"#/en/operations/mcp\" aria-label=\"Link to Connect a local client\">#</a></h2><p>Use <strong>Components → Local MCP and SDK</strong> to start the local service. Typical operations are <strong>probe_video</strong>, <strong>transcode_video</strong>, <strong>inspect_restoration_devices</strong>, <strong>restore_video_gpu</strong> and <strong>workflow_run_workflow</strong>. Export wanted results before closing a temporary task.</p>\n<h2 id=\"cli\">Inspect the contract<a class=\"heading-anchor\" href=\"#/en/operations/cli\" aria-label=\"Link to Inspect the contract\">#</a></h2><p>Use the bundled Python interpreter to inspect the active schema.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"L1\" data-line=\"1\">.\\runtime\\python\\Scripts\\python.exe .\\app\\tool.py describe</span></code></pre></div>",
+      "text": "Connect a local client # Use Components → Local MCP and SDK to start the local service. Typical operations are probe_video , transcode_video , inspect_restoration_devices , restore_video_gpu and workflow_run_workflow . Export wanted results before closing a temporary task. Inspect the contract # Use the bundled Python interpreter to inspect the active schema. powershell Copy .\\runtime\\python\\Scripts\\python.exe .\\app\\tool.py describe .\\runtime\\python\\Scripts\\python.exe .\\app\\tool.py describe",
+      "headings": [
+        {
+          "id": "mcp",
+          "text": "Connect a local client",
+          "level": 2
+        },
+        {
+          "id": "cli",
+          "text": "Inspect the contract",
+          "level": 2
+        }
+      ],
+      "anchors": [
+        "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "mcp",
+          "start": 25,
+          "end": 273
+        },
+        {
+          "anchor": "cli",
+          "start": 297,
+          "end": 436
+        }
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "code": ".\\runtime\\python\\Scripts\\python.exe .\\app\\tool.py describe",
+      "assets": [],
+      "links": [],
+      "kind": "guide"
+    },
+    {
+      "id": "overview",
+      "title": "CyTools_VideoStudio",
+      "description": "Trim, resize and encode video, animate still images, or process footage through optional ComfyUI, restoration, stereo and Gaussian workflows.",
+      "section": "Guide",
+      "order": 0,
+      "previous": "",
+      "next": "installation#start",
+      "revision": "0055a0d9fb5b2bd2",
+      "locale": "en",
+      "html": "<p>Trim, resize and encode video, animate still images, or process footage through optional ComfyUI, restoration, stereo and Gaussian workflows.</p>\n<h2 id=\"getting-started\">Getting started<a class=\"heading-anchor\" href=\"#/en/overview/getting-started\" aria-label=\"Link to Getting started\">#</a></h2><ol class=\"content-steps\" role=\"list\"><li><strong class=\"step-title\">Configure FFmpeg</strong><p>Open <strong>Components</strong> and set the folder containing FFmpeg and FFprobe or install the available video component.</p>\n<div class=\"step-result\"><strong>Expected result</strong><p>Both executables are available to the studio.</p>\n</div><details class=\"step-troubleshooting\"><summary>If this step fails</summary><div><p>Select the folder containing the executables and check it again.</p>\n</div></details></li><li><strong class=\"step-title\">Prepare a short transcode</strong><p>Select a local clip, choose a short range and set the output dimensions and codec.</p>\n<div class=\"step-result\"><strong>Expected result</strong><p>The form shows the planned output before the job starts.</p>\n</div><details class=\"step-troubleshooting\"><summary>If this step fails</summary><div><p>For standard footage, keep the Mono and Plane settings where the selected tool offers them.</p>\n</div></details></li><li><strong class=\"step-title\">Verify the result</strong><p>Start the transcode and open the completed job. Compare a frame and check the resolution.</p>\n<div class=\"step-result\"><strong>Expected result</strong><p>The output reports the actual dimensions and you can keep the video file.</p>\n</div></li></ol><figure class=\"diagram\"><svg role=\"img\" aria-label=\"First workflow\" aria-describedby=\"diagram-description-overview-0\" viewBox=\"0 0 800 100\" width=\"800\" height=\"100\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"arrow-overview-0\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0 10 5 0 10Z\" style=\"fill:var(--accent,#278169);stroke:none\"/></marker></defs><path d=\"M210 31L285 31\" marker-end=\"url(#arrow-overview-0)\"/><path d=\"M495 31L570 31\" marker-end=\"url(#arrow-overview-0)\"/><rect x=\"0\" y=\"0\" width=\"210\" height=\"62\" rx=\"8\"/><text text-anchor=\"middle\" font-weight=\"600\"><tspan x=\"105\" y=\"35\">Configure FFmpeg</tspan></text><rect x=\"285\" y=\"0\" width=\"210\" height=\"62\" rx=\"8\"/><text text-anchor=\"middle\" font-weight=\"600\"><tspan x=\"390\" y=\"35\">Prepare a short transcode</tspan></text><rect x=\"570\" y=\"0\" width=\"210\" height=\"62\" rx=\"8\"/><text text-anchor=\"middle\" font-weight=\"600\"><tspan x=\"675\" y=\"35\">Verify the result</tspan></text></svg><figcaption>First workflow</figcaption><details class=\"diagram-description\" id=\"diagram-description-overview-0\"><summary>Read the diagram explanation</summary><p>See what comes before the first result.</p><p>Elements: Configure FFmpeg · Prepare a short transcode · Verify the result</p><ol><li>Configure FFmpeg → Prepare a short transcode</li><li>Prepare a short transcode → Verify the result</li></ol></details></figure><figure data-cydoc-module=\"image\" data-cydoc-id=\"transcode-workspace\" data-config=\"{&quot;id&quot;:&quot;transcode-workspace&quot;,&quot;src&quot;:&quot;assets/transcode-workspace.png&quot;,&quot;alt&quot;:&quot;Transcoding form and video frame comparison&quot;,&quot;controls&quot;:&quot;minimal&quot;}\"><img src=\"assets/transcode-workspace.png\" alt=\"Transcoding form and video frame comparison\" loading=\"lazy\" decoding=\"async\"></figure><h2 id=\"topics\">Choose a topic<a class=\"heading-anchor\" href=\"#/en/overview/topics\" aria-label=\"Link to Choose a topic\">#</a></h2><ul>\n<li><a href=\"#/en/installation\">Installation and models</a></li>\n<li><a href=\"#/en/guide-lisez-moi\">Practical guide</a></li>\n<li><a href=\"#/en/troubleshooting\">Troubleshooting</a></li>\n<li><a href=\"#/en/operations\">Automation and API</a></li>\n</ul>\n",
+      "text": "Trim, resize and encode video, animate still images, or process footage through optional ComfyUI, restoration, stereo and Gaussian workflows. Getting started # Configure FFmpeg Open Components and set the folder containing FFmpeg and FFprobe or install the available video component. Expected result Both executables are available to the studio. If this step fails Select the folder containing the executables and check it again. Prepare a short transcode Select a local clip, choose a short range and set the output dimensions and codec. Expected result The form shows the planned output before the job starts. If this step fails For standard footage, keep the Mono and Plane settings where the selected tool offers them. Verify the result Start the transcode and open the completed job. Compare a frame and check the resolution. Expected result The output reports the actual dimensions and you can keep the video file. Configure FFmpeg Prepare a short transcode Verify the result First workflow Read the diagram explanation See what comes before the first result. Elements: Configure FFmpeg · Prepare a short transcode · Verify the result Configure FFmpeg → Prepare a short transcode Prepare a short transcode → Verify the result Choose a topic # Installation and models Practical guide Troubleshooting Automation and API",
+      "headings": [
+        {
+          "id": "getting-started",
+          "text": "Getting started",
+          "level": 2
+        },
+        {
+          "id": "topics",
+          "text": "Choose a topic",
+          "level": 2
+        }
+      ],
+      "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "getting-started",
+          "start": 160,
+          "end": 1231
+        },
+        {
+          "anchor": "topics",
+          "start": 1249,
+          "end": 1323
+        }
+      ],
+      "languages": [],
+      "code": "",
+      "assets": [
+        "assets/transcode-workspace.png"
+      ],
+      "links": [
+        "#/en/installation",
+        "#/en/guide-lisez-moi",
+        "#/en/troubleshooting",
+        "#/en/operations"
+      ],
+      "kind": "guide"
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting",
+      "description": "Troubleshooting · CyTools_VideoStudio",
+      "section": "Guide",
+      "order": 30,
+      "previous": "guide-lisez-moi",
+      "next": "",
+      "parent": "overview",
+      "revision": "9681a1915a1f2c26",
+      "locale": "en",
+      "html": "<h2 id=\"first-check\">The job reports a missing video component or GPU<a class=\"heading-anchor\" href=\"#/en/troubleshooting/first-check\" aria-label=\"Link to The job reports a missing video component or GPU\">#</a></h2><p>Check FFmpeg and FFprobe in <strong>Components</strong>. For GPU restoration, use <strong>Detect restoration devices</strong> and check the chosen PyTorch build. Transcode a short clip with a software codec to verify decoding separately from GPU restoration.</p>\n<h2 id=\"jobs\">Read the job details<a class=\"heading-anchor\" href=\"#/en/troubleshooting/jobs\" aria-label=\"Link to Read the job details\">#</a></h2><p>Open the application log and read the first error for the failed job. Retry with a small local input. Verify that a new result appears and export the files you need.</p>\n",
+      "text": "The job reports a missing video component or GPU # Check FFmpeg and FFprobe in Components . For GPU restoration, use Detect restoration devices and check the chosen PyTorch build. Transcode a short clip with a software codec to verify decoding separately from GPU restoration. Read the job details # Open the application log and read the first error for the failed job. Retry with a small local input. Verify that a new result appears and export the files you need.",
+      "headings": [
+        {
+          "id": "first-check",
+          "text": "The job reports a missing video component or GPU",
+          "level": 2
+        },
+        {
+          "id": "jobs",
+          "text": "Read the job details",
+          "level": 2
+        }
+      ],
+      "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "first-check",
+          "start": 51,
+          "end": 276
+        },
+        {
+          "anchor": "jobs",
+          "start": 300,
+          "end": 465
+        }
+      ],
+      "languages": [],
+      "code": "",
+      "assets": [],
+      "links": [],
+      "kind": "guide"
+    },
+    {
+      "id": "guide-lisez-moi",
+      "title": "Guide pratique",
+      "description": "Guide pratique · CyTools_VideoStudio",
+      "section": "Guide",
+      "order": 20,
+      "previous": "installation#start",
+      "next": "troubleshooting#first-check",
+      "parent": "overview",
+      "sourceRevision": "c3b1542503cedc42",
+      "locale": "fr",
+      "html": "<h2 id=\"video\">Traiter une vidéo classique<a class=\"heading-anchor\" href=\"#/fr/guide-lisez-moi/video\" aria-label=\"Lien vers Traiter une vidéo classique\">#</a></h2><p>Utilisez le découpage et le transcodage pour extraire un passage court, le redimensionner ou l’exporter en H.264, HEVC ou ProRes. Inspectez d’abord les caractéristiques de la source, puis comparez une image pour contrôler le résultat. Animez une image fixe par un panoramique, un zoom et un réglage d’accélération.</p>\n<h2 id=\"workflows\">Exécuter des workflows de génération et de 3D<a class=\"heading-anchor\" href=\"#/fr/guide-lisez-moi/workflows\" aria-label=\"Lien vers Exécuter des workflows de génération et de 3D\">#</a></h2><p>Importez ou extrayez un workflow ComfyUI compatible, puis vérifiez les chemins de modèles et les valeurs modifiables avant de l’exécuter. MiniMax H3 et les outils de scènes gaussiennes ont leurs propres composants optionnels. Contrôlez la reconstruction dans l’aperçu avant de la conserver.</p>\n<p>Pour RTX Video ou DLSS, ouvrez <strong>Amélioration → RTX Video / DLSS</strong>. Choisissez <strong>Mono</strong> et <strong>Plane</strong> pour une vidéo classique. Réservez les dispositions stéréo et les projections VR aux sources correspondantes.</p>\n<h2 id=\"restoration\">Restaurer et agrandir une vidéo<a class=\"heading-anchor\" href=\"#/fr/guide-lisez-moi/restoration\" aria-label=\"Lien vers Restaurer et agrandir une vidéo\">#</a></h2><p>Installez un environnement PyTorch privé compatible dans <strong>Composants → Restauration GPU</strong>, ou sélectionnez un interpréteur qui contient PyTorch, TorchVision et les dépendances de restauration. Configurez FFmpeg et FFprobe, puis utilisez <strong>Détecter les processeurs de restauration</strong> avant de choisir <strong>Restaurer et agrandir une vidéo</strong>.</p>\n<table>\n<thead>\n<tr>\n<th>Étape</th>\n<th>Exemple</th>\n<th>Utilisation</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Corriger la compression</td>\n<td>SwinIR Color JPEG Q10</td>\n<td>Contrôlez les blocs et les halos sur un extrait court.</td>\n</tr>\n<tr>\n<td>Agrandir</td>\n<td>Real-ESRGAN General ×4</td>\n<td>Choisissez le facteur natif avec <strong>scale=0</strong>. Sans poids, un facteur supérieur à 1 utilise le bicubique.</td>\n</tr>\n<tr>\n<td>Affiner</td>\n<td>Restauration facultative en 1× et intensité de netteté</td>\n<td>Examinez les mouvements et réduisez la netteté si les détails scintillent.</td>\n</tr>\n</tbody></table>\n<p>Sélectionnez des poids compatibles sur disque ou téléchargez-les dans <strong>Restauration GPU</strong>. Les poids <strong>.pt</strong> et <strong>.pth</strong> nécessitent PyTorch 2.6 ou ultérieur. Choisissez le périphérique avec <strong>device</strong> et <strong>gpu_index</strong>. FP32, FP16 ou BF16 dépendent du modèle et du moteur PyTorch installé. Un GPU indisponible demandé explicitement provoque une erreur.</p>\n<p>Les réglages automatiques dimensionnent les lots et les tuiles selon la mémoire libre. Si une allocation échoue, le moteur réduit le lot, puis les tuiles des modèles compatibles. Consultez le rapport JSON pour vérifier le périphérique, la précision, le débit et la mémoire mesurée. La restauration s’effectue image par image et peut scintiller. L’entrée est en SDR 8 bits. La sortie utilise une cadence constante et, si l’audio est activé, la première piste en AAC. NVENC nécessite également un FFmpeg compatible et un encodeur matériel disponible.</p>\n<h3 id=\"colab\">Restaurer dans Colab<a class=\"heading-anchor\" href=\"#/fr/guide-lisez-moi/colab\" aria-label=\"Lien vers Restaurer dans Colab\">#</a></h3><p>Utilisez le fichier VideoStudio_Restoration.ipynb fourni, le ZIP de l’application et une session GPU. Indiquez la vidéo d’entrée et les poids. Le GPU dépend de l’attribution de la session. Choisissez un encodage logiciel H.264 ou HEVC si le périphérique attribué ne dispose pas d’un encodeur pris en charge.</p>\n",
+      "text": "Traiter une vidéo classique # Utilisez le découpage et le transcodage pour extraire un passage court, le redimensionner ou l’exporter en H.264, HEVC ou ProRes. Inspectez d’abord les caractéristiques de la source, puis comparez une image pour contrôler le résultat. Animez une image fixe par un panoramique, un zoom et un réglage d’accélération. Exécuter des workflows de génération et de 3D # Importez ou extrayez un workflow ComfyUI compatible, puis vérifiez les chemins de modèles et les valeurs modifiables avant de l’exécuter. MiniMax H3 et les outils de scènes gaussiennes ont leurs propres composants optionnels. Contrôlez la reconstruction dans l’aperçu avant de la conserver. Pour RTX Video ou DLSS, ouvrez Amélioration → RTX Video / DLSS . Choisissez Mono et Plane pour une vidéo classique. Réservez les dispositions stéréo et les projections VR aux sources correspondantes. Restaurer et agrandir une vidéo # Installez un environnement PyTorch privé compatible dans Composants → Restauration GPU , ou sélectionnez un interpréteur qui contient PyTorch, TorchVision et les dépendances de restauration. Configurez FFmpeg et FFprobe, puis utilisez Détecter les processeurs de restauration avant de choisir Restaurer et agrandir une vidéo . Étape Exemple Utilisation Corriger la compression SwinIR Color JPEG Q10 Contrôlez les blocs et les halos sur un extrait court. Agrandir Real-ESRGAN General ×4 Choisissez le facteur natif avec scale=0 . Sans poids, un facteur supérieur à 1 utilise le bicubique. Affiner Restauration facultative en 1× et intensité de netteté Examinez les mouvements et réduisez la netteté si les détails scintillent. Sélectionnez des poids compatibles sur disque ou téléchargez-les dans Restauration GPU . Les poids .pt et .pth nécessitent PyTorch 2.6 ou ultérieur. Choisissez le périphérique avec device et gpu_index . FP32, FP16 ou BF16 dépendent du modèle et du moteur PyTorch installé. Un GPU indisponible demandé explicitement provoque une erreur. Les réglages automatiques dimensionnent les lots et les tuiles selon la mémoire libre. Si une allocation échoue, le moteur réduit le lot, puis les tuiles des modèles compatibles. Consultez le rapport JSON pour vérifier le périphérique, la précision, le débit et la mémoire mesurée. La restauration s’effectue image par image et peut scintiller. L’entrée est en SDR 8 bits. La sortie utilise une cadence constante et, si l’audio est activé, la première piste en AAC. NVENC nécessite également un FFmpeg compatible et un encodeur matériel disponible. Restaurer dans Colab # Utilisez le fichier VideoStudio_Restoration.ipynb fourni, le ZIP de l’application et une session GPU. Indiquez la vidéo d’entrée et les poids. Le GPU dépend de l’attribution de la session. Choisissez un encodage logiciel H.264 ou HEVC si le périphérique attribué ne dispose pas d’un encodeur pris en charge.",
+      "headings": [
+        {
+          "id": "video",
+          "text": "Traiter une vidéo classique",
+          "level": 2
+        },
+        {
+          "id": "workflows",
+          "text": "Exécuter des workflows de génération et de 3D",
+          "level": 2
+        },
+        {
+          "id": "restoration",
+          "text": "Restaurer et agrandir une vidéo",
+          "level": 2
+        },
+        {
+          "id": "colab",
+          "text": "Restaurer dans Colab",
+          "level": 3
+        }
+      ],
+      "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "video",
+          "start": 30,
+          "end": 344
+        },
+        {
+          "anchor": "workflows",
+          "start": 393,
+          "end": 883
+        },
+        {
+          "anchor": "restoration",
+          "start": 918,
+          "end": 2528
+        },
+        {
+          "anchor": "colab",
+          "start": 2552,
+          "end": 2859
+        }
+      ],
+      "languages": [],
+      "code": "",
+      "assets": [],
+      "links": [],
+      "kind": "guide",
+      "revision": "d30806ebdab4"
+    },
+    {
+      "id": "installation",
+      "title": "Installation et modèles",
+      "description": "Installation et modèles · CyTools_VideoStudio",
+      "section": "Guide",
+      "order": 10,
+      "previous": "overview#getting-started",
+      "next": "guide-lisez-moi",
+      "parent": "overview",
+      "sourceRevision": "3b62746388acf5cd",
+      "locale": "fr",
+      "html": "<h2 id=\"start\">Démarrer sous Windows<a class=\"heading-anchor\" href=\"#/fr/installation/start\" aria-label=\"Lien vers Démarrer sous Windows\">#</a></h2><p>Décompressez l’application dans un dossier accessible en écriture, installez Python 3.11 x64, lancez une fois <strong>app/install.ps1</strong>, puis ouvrez <strong>CyTools_VideoStudio.exe</strong>. Depuis les sources, passez <strong>-CoreWheel</strong> avec le wheel CyToolsCore 0.14.2 adapté. Pour reconstruire le lanceur avec <strong>app/build_launcher.ps1</strong>, utilisez un terminal développeur Visual Studio x64.</p>\n<p>Sous Linux, exécutez <strong>sh app/install_linux.sh</strong> avec le wheel Linux de CyToolsCore, puis <strong>sh CyTools_VideoStudio.sh</strong>. Ce parcours reste à valider.</p>\n<h3 id=\"cyinstaller-releases\">Installer et mettre à jour avec CyInstaller<a class=\"heading-anchor\" href=\"#/fr/installation/cyinstaller-releases\" aria-label=\"Lien vers Installer et mettre à jour avec CyInstaller\">#</a></h3><p>Les installateurs Windows et Linux .run/.deb sont disponibles via <a href=\"https://github.com/MrMybal/CyTools_VideoStudio/releases/latest\" target=\"_blank\" rel=\"noopener noreferrer\">les releases GitHub</a>. Le ZIP portable complet contient son moteur de mise à jour et fonctionne dans un dossier accessible en écriture. Ouvrez <strong>Mises à jour</strong> pour utiliser CyInstaller dans cette copie. Le moteur vérifie les téléchargements GitHub en HTTPS avec SHA-256. Le paquet Debian passe par APT et stocke les données de travail dans le dossier XDG de l’utilisateur. Pour le premier passage à CyInstaller, utilisez un dossier distinct et conservez une sauvegarde externe des données.</p>\n<h2 id=\"models\">Configurer les composants et les modèles<a class=\"heading-anchor\" href=\"#/fr/installation/models\" aria-label=\"Lien vers Configurer les composants et les modèles\">#</a></h2><p>Dans <strong>Composants</strong>, indiquez FFmpeg et FFprobe et choisissez une connexion ComfyUI. Une instance externe utilise les modèles et nœuds de son serveur. Pour une instance ComfyUI privée, installez-la depuis son panneau, puis référencez les bibliothèques locales ou téléchargez les poids voulus.</p>\n<p>Un CyModelHub installé séparément peut réutiliser les fichiers des modèles persistants locaux dont l’empreinte correspond. Consultez <strong>Options → Modèles partagés</strong> pour contrôler ou actualiser la synchronisation. Les poids et les moteurs sont téléchargés à la demande. Les projets, exports et journaux se trouvent dans <strong>data/</strong> et l’environnement privé dans <strong>runtime/</strong>.</p>\n",
+      "text": "Démarrer sous Windows # Décompressez l’application dans un dossier accessible en écriture, installez Python 3.11 x64, lancez une fois app/install.ps1 , puis ouvrez CyTools_VideoStudio.exe . Depuis les sources, passez -CoreWheel avec le wheel CyToolsCore 0.14.2 adapté. Pour reconstruire le lanceur avec app/build_launcher.ps1 , utilisez un terminal développeur Visual Studio x64. Sous Linux, exécutez sh app/install_linux.sh avec le wheel Linux de CyToolsCore, puis sh CyTools_VideoStudio.sh . Ce parcours reste à valider. Installer et mettre à jour avec CyInstaller # Les installateurs Windows et Linux .run/.deb sont disponibles via les releases GitHub . Le ZIP portable complet contient son moteur de mise à jour et fonctionne dans un dossier accessible en écriture. Ouvrez Mises à jour pour utiliser CyInstaller dans cette copie. Le moteur vérifie les téléchargements GitHub en HTTPS avec SHA-256. Le paquet Debian passe par APT et stocke les données de travail dans le dossier XDG de l’utilisateur. Pour le premier passage à CyInstaller, utilisez un dossier distinct et conservez une sauvegarde externe des données. Configurer les composants et les modèles # Dans Composants , indiquez FFmpeg et FFprobe et choisissez une connexion ComfyUI. Une instance externe utilise les modèles et nœuds de son serveur. Pour une instance ComfyUI privée, installez-la depuis son panneau, puis référencez les bibliothèques locales ou téléchargez les poids voulus. Un CyModelHub installé séparément peut réutiliser les fichiers des modèles persistants locaux dont l’empreinte correspond. Consultez Options → Modèles partagés pour contrôler ou actualiser la synchronisation. Les poids et les moteurs sont téléchargés à la demande. Les projets, exports et journaux se trouvent dans data/ et l’environnement privé dans runtime/ .",
+      "headings": [
+        {
+          "id": "start",
+          "text": "Démarrer sous Windows",
+          "level": 2
+        },
+        {
+          "id": "cyinstaller-releases",
+          "text": "Installer et mettre à jour avec CyInstaller",
+          "level": 3
+        },
+        {
+          "id": "models",
+          "text": "Configurer les composants et les modèles",
+          "level": 2
+        }
+      ],
+      "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "start",
+          "start": 24,
+          "end": 522
+        },
+        {
+          "anchor": "cyinstaller-releases",
+          "start": 569,
+          "end": 1120
+        },
+        {
+          "anchor": "models",
+          "start": 1164,
+          "end": 1815
+        }
+      ],
+      "languages": [],
+      "code": "",
+      "assets": [],
+      "links": [
+        "https://github.com/MrMybal/CyTools_VideoStudio/releases/latest"
+      ],
+      "kind": "guide",
+      "revision": "04006b8bd022"
+    },
+    {
+      "id": "operations",
+      "title": "Automatisation et API",
+      "description": "Automatisation et API · CyTools_VideoStudio",
+      "section": "Référence",
+      "order": 80,
+      "previous": "guide-lisez-moi",
+      "next": "",
+      "parent": "overview",
+      "sourceRevision": "e60d8130c7bce1a4",
+      "locale": "fr",
+      "html": "<h2 id=\"mcp\">Connecter un client local<a class=\"heading-anchor\" href=\"#/fr/operations/mcp\" aria-label=\"Lien vers Connecter un client local\">#</a></h2><p>Démarrez le service dans <strong>Composants → MCP local et SDK</strong>. Vous pouvez utiliser <strong>probe_video</strong>, <strong>transcode_video</strong>, <strong>inspect_restoration_devices</strong>, <strong>restore_video_gpu</strong> et <strong>workflow_run_workflow</strong>. Exportez les résultats voulus avant de fermer une tâche temporaire.</p>\n<h2 id=\"cli\">Consulter le contrat<a class=\"heading-anchor\" href=\"#/fr/operations/cli\" aria-label=\"Lien vers Consulter le contrat\">#</a></h2><p>Utilisez l’interpréteur Python privé pour consulter le schéma actif.</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"L1\" data-line=\"1\">.\\runtime\\python\\Scripts\\python.exe .\\app\\tool.py describe</span></code></pre></div>",
+      "text": "Connecter un client local # Démarrez le service dans Composants → MCP local et SDK . Vous pouvez utiliser probe_video , transcode_video , inspect_restoration_devices , restore_video_gpu et workflow_run_workflow . Exportez les résultats voulus avant de fermer une tâche temporaire. Consulter le contrat # Utilisez l’interpréteur Python privé pour consulter le schéma actif. powershell Copier .\\runtime\\python\\Scripts\\python.exe .\\app\\tool.py describe .\\runtime\\python\\Scripts\\python.exe .\\app\\tool.py describe",
+      "headings": [
+        {
+          "id": "mcp",
+          "text": "Connecter un client local",
+          "level": 2
+        },
+        {
+          "id": "cli",
+          "text": "Consulter le contrat",
+          "level": 2
+        }
+      ],
+      "anchors": [
+        "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "mcp",
+          "start": 28,
+          "end": 280
+        },
+        {
+          "anchor": "cli",
+          "start": 304,
+          "end": 449
+        }
+      ],
+      "languages": [
+        "powershell"
+      ],
+      "code": ".\\runtime\\python\\Scripts\\python.exe .\\app\\tool.py describe",
+      "assets": [],
+      "links": [],
+      "kind": "guide",
+      "revision": "cfa66cb6cf49"
+    },
+    {
+      "id": "overview",
+      "title": "CyTools_VideoStudio",
+      "description": "Découpez, redimensionnez et encodez une vidéo, animez une image fixe ou traitez des séquences avec les fonctions optionnelles ComfyUI, restauration, stéréo et gaussiennes.",
+      "section": "Guide",
+      "order": 0,
+      "previous": "",
+      "next": "installation#start",
+      "sourceRevision": "0055a0d9fb5b2bd2",
+      "locale": "fr",
+      "html": "<p>Découpez, redimensionnez et encodez une vidéo, animez une image fixe ou traitez des séquences avec les fonctions optionnelles ComfyUI, restauration, stéréo et gaussiennes.</p>\n<h2 id=\"getting-started\">Premiers pas<a class=\"heading-anchor\" href=\"#/fr/overview/getting-started\" aria-label=\"Lien vers Premiers pas\">#</a></h2><ol class=\"content-steps\" role=\"list\"><li><strong class=\"step-title\">Configurer FFmpeg</strong><p>Ouvrez <strong>Composants</strong> et indiquez le dossier contenant FFmpeg et FFprobe ou installez le composant vidéo proposé.</p>\n<div class=\"step-result\"><strong>Résultat attendu</strong><p>Les deux exécutables sont disponibles dans le studio.</p>\n</div><details class=\"step-troubleshooting\"><summary>Si cette étape échoue</summary><div><p>Sélectionnez le dossier des exécutables et vérifiez-le de nouveau.</p>\n</div></details></li><li><strong class=\"step-title\">Préparer un court transcodage</strong><p>Sélectionnez une vidéo locale, choisissez un passage court et réglez les dimensions et le codec de sortie.</p>\n<div class=\"step-result\"><strong>Résultat attendu</strong><p>Le formulaire affiche la sortie prévue avant le traitement.</p>\n</div><details class=\"step-troubleshooting\"><summary>Si cette étape échoue</summary><div><p>Pour une vidéo classique, gardez Mono et Plane si l’outil sélectionné propose ces réglages.</p>\n</div></details></li><li><strong class=\"step-title\">Contrôler le résultat</strong><p>Lancez le transcodage et ouvrez le traitement terminé. Comparez une image et vérifiez la résolution.</p>\n<div class=\"step-result\"><strong>Résultat attendu</strong><p>La sortie indique ses dimensions réelles et vous pouvez conserver le fichier vidéo.</p>\n</div></li></ol><figure class=\"diagram\"><svg role=\"img\" aria-label=\"Premier parcours\" aria-describedby=\"diagram-description-overview-0\" viewBox=\"0 0 800 100\" width=\"800\" height=\"100\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"arrow-overview-0\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0 10 5 0 10Z\" style=\"fill:var(--accent,#278169);stroke:none\"/></marker></defs><path d=\"M210 31L285 31\" marker-end=\"url(#arrow-overview-0)\"/><path d=\"M495 31L570 31\" marker-end=\"url(#arrow-overview-0)\"/><rect x=\"0\" y=\"0\" width=\"210\" height=\"62\" rx=\"8\"/><text text-anchor=\"middle\" font-weight=\"600\"><tspan x=\"105\" y=\"35\">Configurer FFmpeg</tspan></text><rect x=\"285\" y=\"0\" width=\"210\" height=\"62\" rx=\"8\"/><text text-anchor=\"middle\" font-weight=\"600\"><tspan x=\"390\" y=\"27\">Préparer un court</tspan><tspan x=\"390\" y=\"43\">transcodage</tspan></text><rect x=\"570\" y=\"0\" width=\"210\" height=\"62\" rx=\"8\"/><text text-anchor=\"middle\" font-weight=\"600\"><tspan x=\"675\" y=\"35\">Contrôler le résultat</tspan></text></svg><figcaption>Premier parcours</figcaption><details class=\"diagram-description\" id=\"diagram-description-overview-0\"><summary>Lire l’explication du schéma</summary><p>Visualisez les étapes qui précèdent le premier résultat.</p><p>Éléments: Configurer FFmpeg · Préparer un court transcodage · Contrôler le résultat</p><ol><li>Configurer FFmpeg → Préparer un court transcodage</li><li>Préparer un court transcodage → Contrôler le résultat</li></ol></details></figure><figure data-cydoc-module=\"image\" data-cydoc-id=\"transcode-workspace\" data-config=\"{&quot;id&quot;:&quot;transcode-workspace&quot;,&quot;src&quot;:&quot;assets/transcode-workspace.png&quot;,&quot;alt&quot;:&quot;Formulaire de transcodage et comparaison d’images&quot;,&quot;controls&quot;:&quot;minimal&quot;}\"><img src=\"assets/transcode-workspace.png\" alt=\"Formulaire de transcodage et comparaison d’images\" loading=\"lazy\" decoding=\"async\"></figure><h2 id=\"topics\">Choisir une rubrique<a class=\"heading-anchor\" href=\"#/fr/overview/topics\" aria-label=\"Lien vers Choisir une rubrique\">#</a></h2><ul>\n<li><a href=\"#/fr/installation\">Installation et modèles</a></li>\n<li><a href=\"#/fr/guide-lisez-moi\">Guide pratique</a></li>\n<li><a href=\"#/fr/troubleshooting\">Dépannage</a></li>\n<li><a href=\"#/fr/operations\">Automatisation et API</a></li>\n</ul>\n",
+      "text": "Découpez, redimensionnez et encodez une vidéo, animez une image fixe ou traitez des séquences avec les fonctions optionnelles ComfyUI, restauration, stéréo et gaussiennes. Premiers pas # Configurer FFmpeg Ouvrez Composants et indiquez le dossier contenant FFmpeg et FFprobe ou installez le composant vidéo proposé. Résultat attendu Les deux exécutables sont disponibles dans le studio. Si cette étape échoue Sélectionnez le dossier des exécutables et vérifiez-le de nouveau. Préparer un court transcodage Sélectionnez une vidéo locale, choisissez un passage court et réglez les dimensions et le codec de sortie. Résultat attendu Le formulaire affiche la sortie prévue avant le traitement. Si cette étape échoue Pour une vidéo classique, gardez Mono et Plane si l’outil sélectionné propose ces réglages. Contrôler le résultat Lancez le transcodage et ouvrez le traitement terminé. Comparez une image et vérifiez la résolution. Résultat attendu La sortie indique ses dimensions réelles et vous pouvez conserver le fichier vidéo. Configurer FFmpeg Préparer un court transcodage Contrôler le résultat Premier parcours Lire l’explication du schéma Visualisez les étapes qui précèdent le premier résultat. Éléments: Configurer FFmpeg · Préparer un court transcodage · Contrôler le résultat Configurer FFmpeg → Préparer un court transcodage Préparer un court transcodage → Contrôler le résultat Choisir une rubrique # Installation et modèles Guide pratique Dépannage Automatisation et API",
+      "headings": [
+        {
+          "id": "getting-started",
+          "text": "Premiers pas",
+          "level": 2
+        },
+        {
+          "id": "topics",
+          "text": "Choisir une rubrique",
+          "level": 2
+        }
+      ],
+      "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "getting-started",
+          "start": 187,
+          "end": 1387
+        },
+        {
+          "anchor": "topics",
+          "start": 1411,
+          "end": 1481
+        }
+      ],
+      "languages": [],
+      "code": "",
+      "assets": [
+        "assets/transcode-workspace.png"
+      ],
+      "links": [
+        "#/fr/installation",
+        "#/fr/guide-lisez-moi",
+        "#/fr/troubleshooting",
+        "#/fr/operations"
+      ],
+      "kind": "guide",
+      "revision": "df5cf41d84af"
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Dépannage",
+      "description": "Dépannage · CyTools_VideoStudio",
+      "section": "Guide",
+      "order": 30,
+      "previous": "guide-lisez-moi",
+      "next": "",
+      "parent": "overview",
+      "sourceRevision": "9681a1915a1f2c26",
+      "locale": "fr",
+      "html": "<h2 id=\"first-check\">Un composant vidéo ou un GPU manque<a class=\"heading-anchor\" href=\"#/fr/troubleshooting/first-check\" aria-label=\"Lien vers Un composant vidéo ou un GPU manque\">#</a></h2><p>Vérifiez FFmpeg et FFprobe dans <strong>Composants</strong>. Pour la restauration GPU, utilisez <strong>Détecter les processeurs de restauration</strong> et vérifiez le build PyTorch sélectionné. Transcodez un extrait court avec un codec logiciel pour vérifier le décodage indépendamment de la restauration GPU.</p>\n<h2 id=\"jobs\">Lire le détail du traitement<a class=\"heading-anchor\" href=\"#/fr/troubleshooting/jobs\" aria-label=\"Lien vers Lire le détail du traitement\">#</a></h2><p>Ouvrez le journal de l’application et lisez la première erreur du traitement. Réessayez avec une petite entrée locale. Vérifiez qu’un nouveau résultat apparaît et exportez les fichiers voulus.</p>\n",
+      "text": "Un composant vidéo ou un GPU manque # Vérifiez FFmpeg et FFprobe dans Composants . Pour la restauration GPU, utilisez Détecter les processeurs de restauration et vérifiez le build PyTorch sélectionné. Transcodez un extrait court avec un codec logiciel pour vérifier le décodage indépendamment de la restauration GPU. Lire le détail du traitement # Ouvrez le journal de l’application et lisez la première erreur du traitement. Réessayez avec une petite entrée locale. Vérifiez qu’un nouveau résultat apparaît et exportez les fichiers voulus.",
+      "headings": [
+        {
+          "id": "first-check",
+          "text": "Un composant vidéo ou un GPU manque",
+          "level": 2
+        },
+        {
+          "id": "jobs",
+          "text": "Lire le détail du traitement",
+          "level": 2
+        }
+      ],
+      "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "first-check",
+          "start": 38,
+          "end": 316
+        },
+        {
+          "anchor": "jobs",
+          "start": 348,
+          "end": 540
+        }
+      ],
+      "languages": [],
+      "code": "",
+      "assets": [],
+      "links": [],
+      "kind": "guide",
+      "revision": "139b375c6ae3"
+    }
+  ]
+}

@@ -1,0 +1,2650 @@
+{
+  "${{{}}} is not available (the step did not produce {}).": {
+    "en": "${{{}}} is not available (the step did not produce {}).",
+    "fr": "${{{0}}} n’est pas disponible (l’étape n’a pas produit {1})."
+  },
+  "/view returned HTTP {} for {}": {
+    "en": "/view returned HTTP {} for {}",
+    "fr": "/view a renvoyé HTTP {0} pour {1}"
+  },
+  "4DAnyone did not return its expected output bundle.": {
+    "en": "4DAnyone did not return its expected output bundle.",
+    "fr": "4DAnyone n’a pas renvoyé le lot de sortie attendu."
+  },
+  "<urlopen error {}>": {
+    "en": "<urlopen error {}>",
+    "fr": "Erreur de connexion : {0}"
+  },
+  "A 32 bit box would overflow after the insertion": {
+    "en": "A 32 bit box would overflow after the insertion",
+    "fr": "Une boîte 32 bits déborderait après l’insertion"
+  },
+  "A 32 bit chunk offset would overflow": {
+    "en": "A 32 bit chunk offset would overflow",
+    "fr": "Un décalage de chunk 32 bits déborderait"
+  },
+  "A different file with this name already exists. Choose a new filename.": {
+    "en": "A different file with this name already exists. Choose a new filename.",
+    "fr": "Un autre fichier portant ce nom existe déjà. Choisissez un nouveau nom de fichier."
+  },
+  "A model name is required": {
+    "en": "A model name is required",
+    "fr": "Un nom de modèle est requis"
+  },
+  "A model path must occupy one line.": {
+    "en": "A model path must occupy one line.",
+    "fr": "Un chemin de modèle doit tenir sur une seule ligne."
+  },
+  "A positive input size limit is required": {
+    "en": "A positive input size limit is required",
+    "fr": "Une limite positive de taille d’entrée est requise"
+  },
+  "A task workspace cannot be a shared model location": {
+    "en": "A task workspace cannot be a shared model location",
+    "fr": "Un espace de travail de tâche ne peut pas servir d’emplacement de modèles partagés"
+  },
+  "A worker is running. Wait for it or cancel the job before any maintenance.": {
+    "en": "A worker is running. Wait for it or cancel the job before any maintenance.",
+    "fr": "Un worker est en cours d’exécution. Attendez-le ou annulez la tâche avant toute maintenance."
+  },
+  "Accept the model license before downloading": {
+    "en": "Accept the model license before downloading",
+    "fr": "Acceptez la licence du modèle avant le téléchargement"
+  },
+  "Activate the staged update before staging another.": {
+    "en": "Activate the staged update before staging another.",
+    "fr": "Activez la mise à jour préparée avant d’en préparer une autre."
+  },
+  "Additional properties are not allowed ({} was unexpected)": {
+    "en": "Additional properties are not allowed ({} was unexpected)",
+    "fr": "Propriété non autorisée : {0}"
+  },
+  "Additional properties are not allowed ({} were unexpected)": {
+    "en": "Additional properties are not allowed ({} were unexpected)",
+    "fr": "Propriétés non autorisées : {0}"
+  },
+  "All frames exceeds max_frames. Increase it or select another sampling mode.": {
+    "en": "All frames exceeds max_frames. Increase it or select another sampling mode.",
+    "fr": "Toutes les images dépassent max_frames. Augmentez-le ou choisissez un autre mode d’échantillonnage."
+  },
+  "An active tokenless loopback profile is required": {
+    "en": "An active tokenless loopback profile is required",
+    "fr": "Un profil loopback actif sans jeton est requis"
+  },
+  "An empty key cannot be stored.": {
+    "en": "An empty key cannot be stored.",
+    "fr": "Une clé vide ne peut pas être enregistrée."
+  },
+  "An empty model cannot be proposed for cleanup": {
+    "en": "An empty model cannot be proposed for cleanup",
+    "fr": "Un modèle vide ne peut pas être proposé au nettoyage"
+  },
+  "An incomplete application switch needs recovery. See runtime/update.": {
+    "en": "An incomplete application switch needs recovery. See runtime/update.",
+    "fr": "Un changement d’application incomplet doit être récupéré. Consultez runtime/update."
+  },
+  "An installed local server must use a loopback address.": {
+    "en": "An installed local server must use a loopback address.",
+    "fr": "Un serveur local installé doit utiliser une adresse de bouclage."
+  },
+  "Archive exceeds the supported extraction size.": {
+    "en": "Archive exceeds the supported extraction size.",
+    "fr": "L’archive dépasse la taille d’extraction prise en charge."
+  },
+  "Archive path escapes destination": {
+    "en": "Archive path escapes destination",
+    "fr": "Le chemin d’archive sort de la destination"
+  },
+  "Archive path not allowed: {}": {
+    "en": "Archive path not allowed: {}",
+    "fr": "Chemin d’archive non autorisé : {0}"
+  },
+  "Assets outside the mesh folder": {
+    "en": "Assets outside the mesh folder",
+    "fr": "Ressources en dehors du dossier du maillage"
+  },
+  "At least three usable frames are required. Lower blur filtering or increase frame count.": {
+    "en": "At least three usable frames are required. Lower blur filtering or increase frame count.",
+    "fr": "Au moins trois images exploitables sont nécessaires. Réduisez le filtrage du flou ou augmentez le nombre d’images."
+  },
+  "Attach each runtime service once, before start": {
+    "en": "Attach each runtime service once, before start",
+    "fr": "Attachez chaque service du runtime une seule fois, avant le démarrage"
+  },
+  "Authenticated transport identity required": {
+    "en": "Authenticated transport identity required",
+    "fr": "Identité de transport authentifiée requise"
+  },
+  "Backend not supported by this operation": {
+    "en": "Backend not supported by this operation",
+    "fr": "Moteur non pris en charge par cette opération"
+  },
+  "Box {} declares an impossible size": {
+    "en": "Box {} declares an impossible size",
+    "fr": "La boîte {0} déclare une taille impossible"
+  },
+  "C4G checkpoint checksum mismatch.": {
+    "en": "C4G checkpoint checksum mismatch.",
+    "fr": "La somme de contrôle du checkpoint C4G ne correspond pas."
+  },
+  "C4G produced non-finite Gaussians.": {
+    "en": "C4G produced non-finite Gaussians.",
+    "fr": "C4G a produit des gaussiennes non finies."
+  },
+  "COLMAP could not reconstruct cameras. Use a textured scene and translate the camera; pure rotation is insufficient.": {
+    "en": "COLMAP could not reconstruct cameras. Use a textured scene and translate the camera; pure rotation is insufficient.",
+    "fr": "COLMAP n’a pas pu reconstruire les caméras. Utilisez une scène texturée et déplacez la caméra en translation ; une rotation pure ne suffit pas."
+  },
+  "CPU core/thread requirement not met": {
+    "en": "CPU core/thread requirement not met",
+    "fr": "Exigence de cœurs/threads CPU non satisfaite"
+  },
+  "CUDA PyTorch is required by 4DAnyone.": {
+    "en": "CUDA PyTorch is required by 4DAnyone.",
+    "fr": "4DAnyone nécessite PyTorch avec CUDA."
+  },
+  "CUDA Toolkit compiler changed; register and select it again": {
+    "en": "CUDA Toolkit compiler changed; register and select it again",
+    "fr": "Le compilateur du CUDA Toolkit a changé ; enregistrez-le et sélectionnez-le de nouveau"
+  },
+  "CUDA Toolkit path must be absolute": {
+    "en": "CUDA Toolkit path must be absolute",
+    "fr": "Le chemin du CUDA Toolkit doit être absolu"
+  },
+  "CUDA was requested but this engine environment reports no usable NVIDIA device. Run diagnose_backend, or select the cpu device.": {
+    "en": "CUDA was requested but this engine environment reports no usable NVIDIA device. Run diagnose_backend, or select the cpu device.",
+    "fr": "CUDA a été demandé, mais cet environnement de moteur ne signale aucun périphérique NVIDIA utilisable. Exécutez diagnose_backend ou sélectionnez le périphérique cpu."
+  },
+  "Cadence requires {} frames, above max_frames={}; temporal frames will not be silently discarded.": {
+    "en": "Cadence requires {} frames, above max_frames={}; temporal frames will not be silently discarded.",
+    "fr": "La cadence nécessite {0} images, au-delà de max_frames={1} ; les images temporelles ne seront pas supprimées silencieusement."
+  },
+  "Camera pose is not rigid": {
+    "en": "Camera pose is not rigid",
+    "fr": "La pose de caméra n’est pas rigide"
+  },
+  "Camera raster mismatch": {
+    "en": "Camera raster mismatch",
+    "fr": "Incohérence de la trame de la caméra"
+  },
+  "Cancelled in queue": {
+    "en": "Cancelled in queue",
+    "fr": "Annulée dans la file d’attente"
+  },
+  "Cannot create native communication host": {
+    "en": "Cannot create native communication host",
+    "fr": "Impossible de créer l’hôte de communication natif"
+  },
+  "Cannot create native model hub client": {
+    "en": "Cannot create native model hub client",
+    "fr": "Impossible de créer le client natif du hub de modèles"
+  },
+  "Cannot load packaged native communication library": {
+    "en": "Cannot load packaged native communication library",
+    "fr": "Impossible de charger la bibliothèque de communication native empaquetée"
+  },
+  "Cannot reach the bridge at {}: {}. Check that the Colab session is running.": {
+    "en": "Cannot reach the bridge at {}: {}. Check that the Colab session is running.",
+    "fr": "Impossible de joindre le pont à {0} : {1}. Vérifiez que la session Colab est en cours d’exécution."
+  },
+  "Cannot read an input image: {}": {
+    "en": "Cannot read an input image: {}",
+    "fr": "Impossible de lire une image d’entrée : {0}"
+  },
+  "Cannot read communication.json": {
+    "en": "Cannot read communication.json",
+    "fr": "Impossible de lire communication.json"
+  },
+  "Cannot read the Unreal scene {}: {}": {
+    "en": "Cannot read the Unreal scene {}: {}",
+    "fr": "Impossible de lire la scène Unreal {0} : {1}"
+  },
+  "Cannot read workflow {}: {}": {
+    "en": "Cannot read workflow {}: {}",
+    "fr": "Impossible de lire le workflow {0} : {1}"
+  },
+  "Cannot release resources while jobs are executing": {
+    "en": "Cannot release resources while jobs are executing",
+    "fr": "Impossible de libérer les ressources pendant l’exécution de tâches"
+  },
+  "Check {} in Components.": {
+    "en": "Check {} in Components.",
+    "fr": "Vérifiez {0} dans Composants."
+  },
+  "Choose a local video file.": {
+    "en": "Choose a local video file.",
+    "fr": "Choisissez un fichier vidéo local."
+  },
+  "Choose a supported model filename extension.": {
+    "en": "Choose a supported model filename extension.",
+    "fr": "Choisissez une extension de fichier de modèle prise en charge."
+  },
+  "Choose an LLM provider for the rewrite (Unreal tab or \"provider\").": {
+    "en": "Choose an LLM provider for the rewrite (Unreal tab or \"provider\").",
+    "fr": "Choisissez un fournisseur LLM pour la réécriture (onglet Unreal ou « provider »)."
+  },
+  "Choose an absolute path.": {
+    "en": "Choose an absolute path.",
+    "fr": "Choisissez un chemin absolu."
+  },
+  "Choose an existing file or folder. A model library is a folder.": {
+    "en": "Choose an existing file or folder. A model library is a folder.",
+    "fr": "Choisissez un fichier ou un dossier existant. Une bibliothèque de modèles est un dossier."
+  },
+  "Choose an explicit backendId": {
+    "en": "Choose an explicit backendId",
+    "fr": "Choisissez un backendId explicite"
+  },
+  "Choose an input file with a standard extension.": {
+    "en": "Choose an input file with a standard extension.",
+    "fr": "Choisissez un fichier d’entrée avec une extension standard."
+  },
+  "Choose an official ComfyUI release tag, e.g. v0.36.0.": {
+    "en": "Choose an official ComfyUI release tag, e.g. v0.36.0.",
+    "fr": "Choisissez un tag de version officiel de ComfyUI, par exemple v0.36.0."
+  },
+  "Choose positive memory budgets and a valid GPU index.": {
+    "en": "Choose positive memory budgets and a valid GPU index.",
+    "fr": "Choisissez des budgets mémoire positifs et un indice de GPU valide."
+  },
+  "Choose the basis on which you may use the weights.": {
+    "en": "Choose the basis on which you may use the weights.",
+    "fr": "Choisissez le fondement sur lequel vous pouvez utiliser les poids."
+  },
+  "Choose the model folder (category) for \"{}\" before downloading": {
+    "en": "Choose the model folder (category) for \"{}\" before downloading",
+    "fr": "Choisissez le dossier de modèles (catégorie) pour « {0} » avant le téléchargement"
+  },
+  "Chunk offset table is truncated": {
+    "en": "Chunk offset table is truncated",
+    "fr": "La table des décalages de chunks est tronquée"
+  },
+  "Cleanup is limited to this Tool's private model copies": {
+    "en": "Cleanup is limited to this Tool's private model copies",
+    "fr": "Le nettoyage est limité aux copies privées des modèles de ce Tool"
+  },
+  "Cleanup requires ordinary files, without shared hard links": {
+    "en": "Cleanup requires ordinary files, without shared hard links",
+    "fr": "Le nettoyage exige des fichiers ordinaires, sans liens physiques partagés"
+  },
+  "Client lacks operation permissions": {
+    "en": "Client lacks operation permissions",
+    "fr": "Le client ne dispose pas des autorisations d’opération"
+  },
+  "ComfyUI HTTP {}: {}": {
+    "en": "ComfyUI HTTP {}: {}",
+    "fr": "ComfyUI HTTP {0} : {1}"
+  },
+  "ComfyUI JSON response exceeds 24 MiB.": {
+    "en": "ComfyUI JSON response exceeds 24 MiB.",
+    "fr": "La réponse JSON de ComfyUI dépasse 24 Mio."
+  },
+  "ComfyUI connection failed: {}": {
+    "en": "ComfyUI connection failed: {}",
+    "fr": "Échec de la connexion à ComfyUI : {0}"
+  },
+  "ComfyUI exceeded the workflow deadline.": {
+    "en": "ComfyUI exceeded the workflow deadline.",
+    "fr": "ComfyUI a dépassé le délai maximal du workflow."
+  },
+  "ComfyUI reported workflow failure.": {
+    "en": "ComfyUI reported workflow failure.",
+    "fr": "ComfyUI a signalé l’échec du workflow."
+  },
+  "ComfyUI returned an unexpected upload location.": {
+    "en": "ComfyUI returned an unexpected upload location.",
+    "fr": "ComfyUI a renvoyé un emplacement de téléversement inattendu."
+  },
+  "ComfyUI returned invalid JSON.": {
+    "en": "ComfyUI returned invalid JSON.",
+    "fr": "ComfyUI a renvoyé un JSON non valide."
+  },
+  "ComfyUI source path is already occupied.": {
+    "en": "ComfyUI source path is already occupied.",
+    "fr": "Le chemin source de ComfyUI est déjà occupé."
+  },
+  "Command timed out: {}": {
+    "en": "Command timed out: {}",
+    "fr": "Délai dépassé pour la commande : {0}"
+  },
+  "Companion outside source directory": {
+    "en": "Companion outside source directory",
+    "fr": "Fichier associé hors du répertoire source"
+  },
+  "Companions must be relative to the source directory": {
+    "en": "Companions must be relative to the source directory",
+    "fr": "Les fichiers associés doivent être relatifs au répertoire source"
+  },
+  "Component platform does not match this computer": {
+    "en": "Component platform does not match this computer",
+    "fr": "La plateforme du composant ne correspond pas à cet ordinateur"
+  },
+  "Configuration belongs to a different Tool": {
+    "en": "Configuration belongs to a different Tool",
+    "fr": "La configuration appartient à un autre Tool"
+  },
+  "Configuration contains a non-JSON value": {
+    "en": "Configuration contains a non-JSON value",
+    "fr": "La configuration contient une valeur non JSON"
+  },
+  "Configuration is larger than 4 MiB": {
+    "en": "Configuration is larger than 4 MiB",
+    "fr": "La configuration dépasse 4 Mio"
+  },
+  "Configure {} in Components.": {
+    "en": "Configure {} in Components.",
+    "fr": "Configurez {0} dans Composants."
+  },
+  "Confirm the MiniMax H3 licence in the \"Models\" tab of the application before generating. The licence excludes the EU, the UK, South Korea and the USA unless MiniMax granted you a licence (https://platform.minimax.io/h3-license).": {
+    "en": "Confirm the MiniMax H3 licence in the \"Models\" tab of the application before generating. The licence excludes the EU, the UK, South Korea and the USA unless MiniMax granted you a licence (https://platform.minimax.io/h3-license).",
+    "fr": "Confirmez la licence MiniMax H3 dans l’onglet « Models » de l’application avant de générer. La licence exclut l’UE, le Royaume-Uni, la Corée du Sud et les États-Unis, sauf si MiniMax vous a accordé une licence (https://platform.minimax.io/h3-license)."
+  },
+  "Confirm the component licenses first.": {
+    "en": "Confirm the component licenses first.",
+    "fr": "Acceptez d’abord les licences des composants."
+  },
+  "Confirm the displayed local model path before cleanup": {
+    "en": "Confirm the displayed local model path before cleanup",
+    "fr": "Confirmez le chemin du modèle local affiché avant le nettoyage"
+  },
+  "Confirm the engine and dependency licenses first.": {
+    "en": "Confirm the engine and dependency licenses first.",
+    "fr": "Acceptez d’abord les licences du moteur et des dépendances."
+  },
+  "Confirm the model publisher’s license first.": {
+    "en": "Confirm the model publisher’s license first.",
+    "fr": "Acceptez d’abord la licence de l’éditeur du modèle."
+  },
+  "Confirm the source and dependency licenses first.": {
+    "en": "Confirm the source and dependency licenses first.",
+    "fr": "Acceptez d’abord les licences des sources et des dépendances."
+  },
+  "Could not decode a frame at {}s": {
+    "en": "Could not decode a frame at {}s",
+    "fr": "Impossible de décoder une image à {0} s"
+  },
+  "Could not determine frame rate for {}": {
+    "en": "Could not determine frame rate for {}",
+    "fr": "Impossible de déterminer la fréquence d’images de {0}"
+  },
+  "Could not find a free name for {} after {} attempts.": {
+    "en": "Could not find a free name for {} after {} attempts.",
+    "fr": "Impossible de trouver un nom libre pour {0} après {1} tentatives."
+  },
+  "Could not identify CUDA Toolkit version": {
+    "en": "Could not identify CUDA Toolkit version",
+    "fr": "Impossible d’identifier la version du CUDA Toolkit"
+  },
+  "Credentials in URLs are not permitted": {
+    "en": "Credentials in URLs are not permitted",
+    "fr": "Les identifiants dans les URL ne sont pas autorisés"
+  },
+  "CyMCPSDK native communication is not installed. Build Native/ and package its library; see Docs/NativeCommunication.md. There is no Python transport fallback.": {
+    "en": "CyMCPSDK native communication is not installed. Build Native/ and package its library; see Docs/NativeCommunication.md. There is no Python transport fallback.",
+    "fr": "La communication native CyMCPSDK n’est pas installée. Compilez Native/ et empaquetez sa bibliothèque ; consultez Docs/NativeCommunication.md. Il n’existe aucun transport Python de repli."
+  },
+  "CyTools schema/protocol major version must be 1": {
+    "en": "CyTools schema/protocol major version must be 1",
+    "fr": "La version majeure du schéma/protocole CyTools doit être 1"
+  },
+  "CyToolsCore wheel must match the target OS and SDK version.": {
+    "en": "CyToolsCore wheel must match the target OS and SDK version.",
+    "fr": "Le wheel CyToolsCore doit correspondre au système d’exploitation cible et à la version du SDK."
+  },
+  "Data directory already owned by another runtime": {
+    "en": "Data directory already owned by another runtime",
+    "fr": "Le répertoire de données appartient déjà à un autre runtime"
+  },
+  "Data directory belongs to another Tool": {
+    "en": "Data directory belongs to another Tool",
+    "fr": "Le répertoire de données appartient à un autre Tool"
+  },
+  "Denoise and deblur modes cannot rescale: output must equal input ({}x{}), got {}x{}.": {
+    "en": "Denoise and deblur modes cannot rescale: output must equal input ({}x{}), got {}x{}.",
+    "fr": "Les modes débruitage et défloutage ne peuvent pas redimensionner : la sortie doit être égale à l’entrée ({0}x{1}), obtenu : {2}x{3}."
+  },
+  "Dense temporal sequence currently requires a fixed camera. Moving-camera temporal reconstruction is not implemented.": {
+    "en": "Dense temporal sequence currently requires a fixed camera. Moving-camera temporal reconstruction is not implemented.",
+    "fr": "La séquence temporelle dense nécessite actuellement une caméra fixe. La reconstruction temporelle avec caméra mobile n’est pas implémentée."
+  },
+  "Depth is missing for frame {}": {
+    "en": "Depth is missing for frame {}",
+    "fr": "Profondeur manquante pour l’image {0}"
+  },
+  "Depth model returned non-finite data.": {
+    "en": "Depth model returned non-finite data.",
+    "fr": "Le modèle de profondeur a renvoyé des données non finies."
+  },
+  "Depth weight checksum mismatch. Repair the model.": {
+    "en": "Depth weight checksum mismatch. Repair the model.",
+    "fr": "La somme de contrôle des poids de profondeur ne correspond pas. Réparez le modèle."
+  },
+  "Destination must be empty; no files were overwritten": {
+    "en": "Destination must be empty; no files were overwritten",
+    "fr": "La destination doit être vide ; aucun fichier n’a été écrasé"
+  },
+  "Device is not supported by this operation": {
+    "en": "Device is not supported by this operation",
+    "fr": "Ce périphérique n’est pas pris en charge par cette opération"
+  },
+  "Download did not complete: {}": {
+    "en": "Download did not complete: {}",
+    "fr": "Le téléchargement n’a pas abouti : {0}"
+  },
+  "Download exceeds the size limit": {
+    "en": "Download exceeds the size limit",
+    "fr": "Le téléchargement dépasse la taille maximale"
+  },
+  "Download name must be a safe basename": {
+    "en": "Download name must be a safe basename",
+    "fr": "Le nom de téléchargement doit être un nom de base sûr"
+  },
+  "Downloaded size or SHA256 does not match": {
+    "en": "Downloaded size or SHA256 does not match",
+    "fr": "La taille ou le SHA256 téléchargé ne correspond pas"
+  },
+  "Duplicate cleanup does not follow symbolic links": {
+    "en": "Duplicate cleanup does not follow symbolic links",
+    "fr": "Le nettoyage des doublons ne suit pas les liens symboliques"
+  },
+  "Duplicate model IDs": {
+    "en": "Duplicate model IDs",
+    "fr": "Identifiants de modèle en double"
+  },
+  "Duplicate proof changed; generate and confirm a new proposal": {
+    "en": "Duplicate proof changed; generate and confirm a new proposal",
+    "fr": "La preuve de doublon a changé ; générez et confirmez une nouvelle proposition"
+  },
+  "Duplicate {} IDs": {
+    "en": "Duplicate {} IDs",
+    "fr": "ID en double ({0})"
+  },
+  "Dynamic reconstruction requires Video Depth Anything or explicit static fallback.": {
+    "en": "Dynamic reconstruction requires Video Depth Anything or explicit static fallback.",
+    "fr": "La reconstruction dynamique nécessite Video Depth Anything ou un repli statique explicite."
+  },
+  "Embedded server is stopped and on-demand start is disabled": {
+    "en": "Embedded server is stopped and on-demand start is disabled",
+    "fr": "Le serveur intégré est arrêté et le démarrage à la demande est désactivé"
+  },
+  "Empty time range: frames [{}, {}) of {}": {
+    "en": "Empty time range: frames [{}, {}) of {}",
+    "fr": "Plage temporelle vide : images [{0}, {1}) sur {2}"
+  },
+  "Encoding: {}": {
+    "en": "Encoding: {}",
+    "fr": "Encodage : {0}"
+  },
+  "Engine repository must be an https GitHub URL": {
+    "en": "Engine repository must be an https GitHub URL",
+    "fr": "Le dépôt du moteur doit être une URL GitHub https"
+  },
+  "Engine sources missing from VideoStudio: {}": {
+    "en": "Engine sources missing from VideoStudio: {}",
+    "fr": "Sources de moteur absentes de VideoStudio : {0}"
+  },
+  "Enter the published SHA-256 before downloading.": {
+    "en": "Enter the published SHA-256 before downloading.",
+    "fr": "Saisissez le SHA-256 publié avant le téléchargement."
+  },
+  "Excerpt requires {} frames; the limit is {}. Shorten the duration or increase Maximum frames.": {
+    "en": "Excerpt requires {} frames; the limit is {}. Shorten the duration or increase Maximum frames.",
+    "fr": "L’extrait nécessite {0} images ; la limite est de {1}. Raccourcissez la durée ou augmentez Maximum frames."
+  },
+  "Execution interrupted on the server": {
+    "en": "Execution interrupted on the server",
+    "fr": "Exécution interrompue sur le serveur"
+  },
+  "Existing C4G source revision differs; preserved without overwrite.": {
+    "en": "Existing C4G source revision differs; preserved without overwrite.",
+    "fr": "La révision existante des sources C4G diffère ; elle est conservée sans être écrasée."
+  },
+  "Existing SHARP source differs from the validated revision; it was not overwritten.": {
+    "en": "Existing SHARP source differs from the validated revision; it was not overwritten.",
+    "fr": "La source SHARP existante diffère de la révision validée ; elle n’a pas été écrasée."
+  },
+  "Expected a [T, H, W, 3] uint8 array": {
+    "en": "Expected a [T, H, W, 3] uint8 array",
+    "fr": "Tableau uint8 [T, H, W, 3] attendu"
+  },
+  "Expected a regular local file path": {
+    "en": "Expected a regular local file path",
+    "fr": "Chemin de fichier local ordinaire attendu"
+  },
+  "Expected {}": {
+    "en": "Expected {}",
+    "fr": "Attendu : {0}"
+  },
+  "Expected {} frames, got {}": {
+    "en": "Expected {} frames, got {}",
+    "fr": "{0} images attendues, {1} obtenues"
+  },
+  "Expecting ',' delimiter: line {} column {} (char {})": {
+    "en": "Expecting ',' delimiter: line {} column {} (char {})",
+    "fr": "JSON invalide : virgule attendue (ligne {0}, colonne {1}, caractère {2})"
+  },
+  "Expecting property name enclosed in double quotes: line {} column {} (char {})": {
+    "en": "Expecting property name enclosed in double quotes: line {} column {} (char {})",
+    "fr": "JSON invalide : nom de propriété entre guillemets attendu (ligne {0}, colonne {1}, caractère {2})"
+  },
+  "Expecting value: line {} column {} (char {})": {
+    "en": "Expecting value: line {} column {} (char {})",
+    "fr": "JSON invalide : valeur attendue (ligne {0}, colonne {1}, caractère {2})"
+  },
+  "Export API Format in ComfyUI, or import the editor graph into the VideoStudio workflow library.": {
+    "en": "Export API Format in ComfyUI, or import the editor graph into the VideoStudio workflow library.",
+    "fr": "Exportez au format API dans ComfyUI, ou importez le graphe de l’éditeur dans la bibliothèque de workflows de VideoStudio."
+  },
+  "Export bundle contains a redirected path": {
+    "en": "Export bundle contains a redirected path",
+    "fr": "Le lot d’export contient un chemin redirigé"
+  },
+  "Export destination must be absolute": {
+    "en": "Export destination must be absolute",
+    "fr": "La destination d’export doit être absolue"
+  },
+  "Export outside the runtime data directory": {
+    "en": "Export outside the runtime data directory",
+    "fr": "Export hors du répertoire de données du runtime"
+  },
+  "Extra data: line {} column {} (char {})": {
+    "en": "Extra data: line {} column {} (char {})",
+    "fr": "JSON invalide : données en trop (ligne {0}, colonne {1}, caractère {2})"
+  },
+  "FFmpeg resize: {}": {
+    "en": "FFmpeg resize: {}",
+    "fr": "Redimensionnement FFmpeg : {0}"
+  },
+  "FFmpeg returned an incomplete decoded frame.": {
+    "en": "FFmpeg returned an incomplete decoded frame.",
+    "fr": "FFmpeg a renvoyé une image décodée incomplète."
+  },
+  "FFmpeg stopped producing frames": {
+    "en": "FFmpeg stopped producing frames",
+    "fr": "FFmpeg a cessé de produire des images"
+  },
+  "File not found: {}": {
+    "en": "File not found: {}",
+    "fr": "Fichier introuvable : {0}"
+  },
+  "Film file missing: {} (next to {}).": {
+    "en": "Film file missing: {} (next to {}).",
+    "fr": "Fichier de film manquant : {0} (à côté de {1})."
+  },
+  "Film file not found: {}": {
+    "en": "Film file not found: {}",
+    "fr": "Fichier de film introuvable : {0}"
+  },
+  "Films are not installed on the GPU machine (notebook option INSTALL_FILM_NODES): {}": {
+    "en": "Films are not installed on the GPU machine (notebook option INSTALL_FILM_NODES): {}",
+    "fr": "Les films ne sont pas installés sur la machine GPU (option du notebook INSTALL_FILM_NODES) : {0}"
+  },
+  "GLTF JSON exceeds 16 MiB; use GLB": {
+    "en": "GLTF JSON exceeds 16 MiB; use GLB",
+    "fr": "Le JSON GLTF dépasse 16 MiB ; utilisez GLB"
+  },
+  "GPU engine unavailable. Open Components and install the GPU engine / CUDA / NVDEC / NVENC.\nFrom source: install the requirements.txt dependencies.\nTried -- {}": {
+    "en": "GPU engine unavailable. Open Components and install the GPU engine / CUDA / NVDEC / NVENC.\nFrom source: install the requirements.txt dependencies.\nTried -- {}",
+    "fr": "Moteur GPU indisponible. Ouvrez Composants et installez le moteur GPU / CUDA / NVDEC / NVENC.\nDepuis les sources : installez les dépendances de requirements.txt.\nEssais : {0}"
+  },
+  "Generation configuration is unavailable for this interface": {
+    "en": "Generation configuration is unavailable for this interface",
+    "fr": "La configuration de génération n’est pas disponible pour cette interface"
+  },
+  "GitHub refused the request (rights or API quota).": {
+    "en": "GitHub refused the request (rights or API quota).",
+    "fr": "GitHub a refusé la requête (droits ou quota d’API)."
+  },
+  "HTTP {}": {
+    "en": "HTTP {}",
+    "fr": "HTTP {0}"
+  },
+  "HTTPS required": {
+    "en": "HTTPS required",
+    "fr": "HTTPS requis"
+  },
+  "Handler ignored cancellation; reservations retained until it exits": {
+    "en": "Handler ignored cancellation; reservations retained until it exits",
+    "fr": "Le gestionnaire a ignoré l’annulation ; les réservations sont conservées jusqu’à sa fin"
+  },
+  "Incompatible architecture config: {}": {
+    "en": "Incompatible architecture config: {}",
+    "fr": "Configuration d’architecture incompatible : {0}"
+  },
+  "Incompatible pipeline class": {
+    "en": "Incompatible pipeline class",
+    "fr": "Classe de pipeline incompatible"
+  },
+  "Incomplete component: required files are missing": {
+    "en": "Incomplete component: required files are missing",
+    "fr": "Composant incomplet : fichiers requis absents"
+  },
+  "Inconsistent 4DAnyone output metadata": {
+    "en": "Inconsistent 4DAnyone output metadata",
+    "fr": "Métadonnées de sortie 4DAnyone incohérentes"
+  },
+  "Input and output dimensions must be positive": {
+    "en": "Input and output dimensions must be positive",
+    "fr": "Les dimensions d’entrée et de sortie doivent être positives"
+  },
+  "Input and target dimensions must be positive": {
+    "en": "Input and target dimensions must be positive",
+    "fr": "Les dimensions d’entrée et cibles doivent être positives"
+  },
+  "Input bundle exceeds configured size limit": {
+    "en": "Input bundle exceeds configured size limit",
+    "fr": "Le lot d’entrée dépasse la limite de taille configurée"
+  },
+  "Input changed while being copied; retry with a stable file": {
+    "en": "Input changed while being copied; retry with a stable file",
+    "fr": "L’entrée a changé pendant la copie ; réessayez avec un fichier stable"
+  },
+  "Input dimensions must be positive": {
+    "en": "Input dimensions must be positive",
+    "fr": "Les dimensions d’entrée doivent être positives"
+  },
+  "Input exceeds {} bytes": {
+    "en": "Input exceeds {} bytes",
+    "fr": "L’entrée dépasse {0} octets"
+  },
+  "Input file is missing or is not a regular file": {
+    "en": "Input file is missing or is not a regular file",
+    "fr": "Le fichier d’entrée est manquant ou n’est pas un fichier ordinaire"
+  },
+  "Input job artifacts unavailable": {
+    "en": "Input job artifacts unavailable",
+    "fr": "Artefacts de la tâche d’entrée indisponibles"
+  },
+  "Input job is unavailable to this client": {
+    "en": "Input job is unavailable to this client",
+    "fr": "La tâche d’entrée n’est pas disponible pour ce client"
+  },
+  "Input must be a regular file": {
+    "en": "Input must be a regular file",
+    "fr": "L’entrée doit être un fichier ordinaire"
+  },
+  "Input staging directory was redirected": {
+    "en": "Input staging directory was redirected",
+    "fr": "Le répertoire de préparation des entrées a été redirigé"
+  },
+  "Input staging directory was redirected; cleanup refused": {
+    "en": "Input staging directory was redirected; cleanup refused",
+    "fr": "Le répertoire de préparation des entrées a été redirigé ; nettoyage refusé"
+  },
+  "Install C4G runtime from Installation.": {
+    "en": "Install C4G runtime from Installation.",
+    "fr": "Installez le runtime C4G depuis Installation."
+  },
+  "Install C4G weights from Installation.": {
+    "en": "Install C4G weights from Installation.",
+    "fr": "Installez les poids C4G depuis Installation."
+  },
+  "Install SHARP weights from Installation or select compatible local weights.": {
+    "en": "Install SHARP weights from Installation or select compatible local weights.",
+    "fr": "Installez les poids SHARP depuis Installation ou sélectionnez des poids locaux compatibles."
+  },
+  "Install Video Depth Anything Small in Installation, or select depth=none for static reconstruction.": {
+    "en": "Install Video Depth Anything Small in Installation, or select depth=none for static reconstruction.",
+    "fr": "Installez Video Depth Anything Small dans Installation, ou sélectionnez depth=none pour une reconstruction statique."
+  },
+  "Install and verify the public 4DAnyone models in Installation before inference.": {
+    "en": "Install and verify the public 4DAnyone models in Installation before inference.",
+    "fr": "Installez et vérifiez les modèles publics 4DAnyone dans Installation avant l’inférence."
+  },
+  "Install model files from Components and custom nodes in the selected ComfyUI installation.": {
+    "en": "Install model files from Components and custom nodes in the selected ComfyUI installation.",
+    "fr": "Installez les fichiers de modèle depuis Composants et les nœuds personnalisés dans l’installation ComfyUI sélectionnée."
+  },
+  "Install or link the GPU restoration environment in Components.": {
+    "en": "Install or link the GPU restoration environment in Components.",
+    "fr": "Installez ou liez l’environnement de restauration GPU dans Composants."
+  },
+  "Install or select FFmpeg in VideoStudio Components.": {
+    "en": "Install or select FFmpeg in VideoStudio Components.",
+    "fr": "Installez ou sélectionnez FFmpeg dans les composants de VideoStudio."
+  },
+  "Install the 4DAnyone runtime first.": {
+    "en": "Install the 4DAnyone runtime first.",
+    "fr": "Installez d’abord le runtime 4DAnyone."
+  },
+  "Install the Gaussian reconstruction runtime first.": {
+    "en": "Install the Gaussian reconstruction runtime first.",
+    "fr": "Installez d’abord le runtime de reconstruction gaussienne."
+  },
+  "Install the local inpainting model in Installation to generate unseen regions.": {
+    "en": "Install the local inpainting model in Installation to generate unseen regions.",
+    "fr": "Installez le modèle local d’inpainting dans Installation pour générer les zones non visibles."
+  },
+  "Install the private 4DAnyone runtime first.": {
+    "en": "Install the private 4DAnyone runtime first.",
+    "fr": "Installez d’abord le runtime privé 4DAnyone."
+  },
+  "Install the private SHARP runtime from Installation.": {
+    "en": "Install the private SHARP runtime from Installation.",
+    "fr": "Installez le runtime privé SHARP depuis Installation."
+  },
+  "Installation command failed ({}). See {}.": {
+    "en": "Installation command failed ({}). See {}.",
+    "fr": "Échec de la commande d’installation ({0}). Consultez {1}."
+  },
+  "Installing node packs executes third-party code: pass accept_third_party_code=true or enable \"Install node packs automatically\" in the application": {
+    "en": "Installing node packs executes third-party code: pass accept_third_party_code=true or enable \"Install node packs automatically\" in the application",
+    "fr": "L’installation de paquets de nœuds exécute du code tiers : passez accept_third_party_code=true ou activez « Install node packs automatically » dans l’application"
+  },
+  "Insufficient disk space for the selected Gaussian sequence.": {
+    "en": "Insufficient disk space for the selected Gaussian sequence.",
+    "fr": "Espace disque insuffisant pour la séquence gaussienne sélectionnée."
+  },
+  "Insufficient free VRAM for the CUDA viewer. Close other GPU tasks.": {
+    "en": "Insufficient free VRAM for the CUDA viewer. Close other GPU tasks.",
+    "fr": "VRAM libre insuffisante pour la visionneuse CUDA. Fermez les autres tâches GPU."
+  },
+  "Invalid GGUF file": {
+    "en": "Invalid GGUF file",
+    "fr": "Fichier GGUF non valide"
+  },
+  "Invalid GitHub revision": {
+    "en": "Invalid GitHub revision",
+    "fr": "Révision GitHub invalide"
+  },
+  "Invalid SHA256": {
+    "en": "Invalid SHA256",
+    "fr": "SHA256 invalide"
+  },
+  "Invalid SafeTensors header": {
+    "en": "Invalid SafeTensors header",
+    "fr": "En-tête SafeTensors non valide"
+  },
+  "Invalid VideoStudio workflow bundle": {
+    "en": "Invalid VideoStudio workflow bundle",
+    "fr": "Paquet de workflow VideoStudio invalide"
+  },
+  "Invalid adapter strength": {
+    "en": "Invalid adapter strength",
+    "fr": "Intensité de l’adaptateur non valide"
+  },
+  "Invalid camera matrix": {
+    "en": "Invalid camera matrix",
+    "fr": "Matrice de caméra invalide"
+  },
+  "Invalid client credential": {
+    "en": "Invalid client credential",
+    "fr": "Identifiant client non valide"
+  },
+  "Invalid component key": {
+    "en": "Invalid component key",
+    "fr": "Clé de composant non valide"
+  },
+  "Invalid configuration fields": {
+    "en": "Invalid configuration fields",
+    "fr": "Champs de configuration non valides"
+  },
+  "Invalid dimensions": {
+    "en": "Invalid dimensions",
+    "fr": "Dimensions invalides"
+  },
+  "Invalid encoding: CQ must be 0–51 and preset p1–p7": {
+    "en": "Invalid encoding: CQ must be 0–51 and preset p1–p7",
+    "fr": "Encodage invalide : CQ 0–51 et preset p1–p7 requis"
+  },
+  "Invalid model name": {
+    "en": "Invalid model name",
+    "fr": "Nom de modèle invalide"
+  },
+  "Invalid node pack id: {}": {
+    "en": "Invalid node pack id: {}",
+    "fr": "Identifiant de paquet de nœuds invalide : {0}"
+  },
+  "Invalid or unreadable video.": {
+    "en": "Invalid or unreadable video.",
+    "fr": "Vidéo non valide ou illisible."
+  },
+  "Invalid release digest": {
+    "en": "Invalid release digest",
+    "fr": "Empreinte de la version publiée invalide"
+  },
+  "Invalid resume response; source changed": {
+    "en": "Invalid resume response; source changed",
+    "fr": "Réponse de reprise invalide ; la source a changé"
+  },
+  "Invalid scene size": {
+    "en": "Invalid scene size",
+    "fr": "Taille de scène invalide"
+  },
+  "Invalid staged path": {
+    "en": "Invalid staged path",
+    "fr": "Chemin préparé invalide"
+  },
+  "Invalid temporal frame": {
+    "en": "Invalid temporal frame",
+    "fr": "Image temporelle invalide"
+  },
+  "Invalid temporal sequence": {
+    "en": "Invalid temporal sequence",
+    "fr": "Séquence temporelle invalide"
+  },
+  "Invalid tool ID": {
+    "en": "Invalid tool ID",
+    "fr": "ID de Tool non valide"
+  },
+  "Invalid update folder: {}": {
+    "en": "Invalid update folder: {}",
+    "fr": "Dossier de mise à jour non valide : {0}"
+  },
+  "Invalid visibility": {
+    "en": "Invalid visibility",
+    "fr": "Visibilité non valide"
+  },
+  "Job cancelled": {
+    "en": "Job cancelled",
+    "fr": "Tâche annulée"
+  },
+  "Job unavailable": {
+    "en": "Job unavailable",
+    "fr": "Tâche indisponible"
+  },
+  "Less than 128 MiB of GPU memory is currently available.": {
+    "en": "Less than 128 MiB of GPU memory is currently available.",
+    "fr": "Moins de 128 Mio de mémoire GPU sont actuellement disponibles."
+  },
+  "LoRA is incompatible with this operation": {
+    "en": "LoRA is incompatible with this operation",
+    "fr": "Ce LoRA est incompatible avec cette opération"
+  },
+  "Local and shared model files are not identical": {
+    "en": "Local and shared model files are not identical",
+    "fr": "Les fichiers du modèle local et du modèle partagé ne sont pas identiques"
+  },
+  "Local model synchronization has not stopped; runtime ownership retained": {
+    "en": "Local model synchronization has not stopped; runtime ownership retained",
+    "fr": "La synchronisation des modèles locaux ne s’est pas arrêtée ; la propriété du runtime est conservée"
+  },
+  "Local model synchronization is still pending": {
+    "en": "Local model synchronization is still pending",
+    "fr": "La synchronisation des modèles locaux est toujours en attente"
+  },
+  "MPS exposes only device index 0.": {
+    "en": "MPS exposes only device index 0.",
+    "fr": "MPS n’expose que le périphérique d’indice 0."
+  },
+  "Malformed stream chunk from Ollama.": {
+    "en": "Malformed stream chunk from Ollama.",
+    "fr": "Fragment de flux mal formé reçu d’Ollama."
+  },
+  "Malformed stream chunk from the provider.": {
+    "en": "Malformed stream chunk from the provider.",
+    "fr": "Fragment de flux mal formé reçu du fournisseur."
+  },
+  "Material reference outside mesh folder": {
+    "en": "Material reference outside mesh folder",
+    "fr": "Référence de matériau hors du dossier du maillage"
+  },
+  "Maximum frames would truncate the clip. Use Entire video - autofill or increase Maximum frames.": {
+    "en": "Maximum frames would truncate the clip. Use Entire video - autofill or increase Maximum frames.",
+    "fr": "Le nombre maximal d’images tronquerait le clip. Utilisez Vidéo entière - remplissage auto ou augmentez le nombre maximal d’images."
+  },
+  "Maximum supported output edge is {} px; requested {}x{}.": {
+    "en": "Maximum supported output edge is {} px; requested {}x{}.",
+    "fr": "La taille de bord de sortie maximale prise en charge est de {0} px ; demandé : {1}x{2}."
+  },
+  "Maximum video size is 4 GiB.": {
+    "en": "Maximum video size is 4 GiB.",
+    "fr": "La taille maximale d’une vidéo est de 4 GiB."
+  },
+  "Mesh viewer requires --desktop": {
+    "en": "Mesh viewer requires --desktop",
+    "fr": "La visionneuse de maillage nécessite --desktop"
+  },
+  "Mesh viewport test timed out": {
+    "en": "Mesh viewport test timed out",
+    "fr": "Délai dépassé pour le test de la fenêtre d’affichage du maillage"
+  },
+  "Missing ONNX voice JSON config": {
+    "en": "Missing ONNX voice JSON config",
+    "fr": "Configuration JSON de la voix ONNX manquante"
+  },
+  "Missing dependency: {}": {
+    "en": "Missing dependency: {}",
+    "fr": "Dépendance manquante : {0}"
+  },
+  "Missing duration, frame rate or dimensions.": {
+    "en": "Missing duration, frame rate or dimensions.",
+    "fr": "Durée, fréquence d’images ou dimensions manquantes."
+  },
+  "Missing generated camera views.": {
+    "en": "Missing generated camera views.",
+    "fr": "Vues de caméra générées manquantes."
+  },
+  "Missing handlers: {}": {
+    "en": "Missing handlers: {}",
+    "fr": "Gestionnaires manquants : {0}"
+  },
+  "Missing mesh companion: {}": {
+    "en": "Missing mesh companion: {}",
+    "fr": "Fichier associé au maillage manquant : {0}"
+  },
+  "Missing model file: {}": {
+    "en": "Missing model file: {}",
+    "fr": "Fichier de modèle manquant : {0}"
+  },
+  "Missing or empty artifact: {}": {
+    "en": "Missing or empty artifact: {}",
+    "fr": "Artefact manquant ou vide : {0}"
+  },
+  "Missing weights: {}": {
+    "en": "Missing weights: {}",
+    "fr": "Poids manquants : {0}"
+  },
+  "Model changed while its duplicate was being checked": {
+    "en": "Model changed while its duplicate was being checked",
+    "fr": "Le modèle a changé pendant la vérification de son doublon"
+  },
+  "Model checksum mismatch": {
+    "en": "Model checksum mismatch",
+    "fr": "Somme de contrôle du modèle incorrecte"
+  },
+  "Model checksum mismatch: {}": {
+    "en": "Model checksum mismatch: {}",
+    "fr": "Somme de contrôle du modèle incorrecte : {0}"
+  },
+  "Model filenames must be relative to their installation": {
+    "en": "Model filenames must be relative to their installation",
+    "fr": "Les noms de fichiers de modèle doivent être relatifs à leur installation"
+  },
+  "Model hub client is closed": {
+    "en": "Model hub client is closed",
+    "fr": "Le client du hub de modèles est fermé"
+  },
+  "Model hub operations are already registered": {
+    "en": "Model hub operations are already registered",
+    "fr": "Les opérations du hub de modèles sont déjà enregistrées"
+  },
+  "Model hub settings require absolute paths": {
+    "en": "Model hub settings require absolute paths",
+    "fr": "Les paramètres du hub de modèles exigent des chemins absolus"
+  },
+  "Model is not installed": {
+    "en": "Model is not installed",
+    "fr": "Le modèle n’est pas installé"
+  },
+  "Model library exceeds 4 MiB": {
+    "en": "Model library exceeds 4 MiB",
+    "fr": "La bibliothèque de modèles dépasse 4 Mio"
+  },
+  "Model not declared in selected backend": {
+    "en": "Model not declared in selected backend",
+    "fr": "Modèle non déclaré dans le moteur sélectionné"
+  },
+  "Model path does not exist": {
+    "en": "Model path does not exist",
+    "fr": "Le chemin du modèle n’existe pas"
+  },
+  "Model produced non-finite Gaussian values.": {
+    "en": "Model produced non-finite Gaussian values.",
+    "fr": "Le modèle a produit des valeurs gaussiennes non finies."
+  },
+  "Model profile is incompatible with this operation": {
+    "en": "Model profile is incompatible with this operation",
+    "fr": "Le profil du modèle est incompatible avec cette opération"
+  },
+  "Model synchronization is closed": {
+    "en": "Model synchronization is closed",
+    "fr": "La synchronisation des modèles est fermée"
+  },
+  "Model synchronization retry interval must be positive": {
+    "en": "Model synchronization retry interval must be positive",
+    "fr": "L’intervalle de nouvelle tentative de synchronisation des modèles doit être positif"
+  },
+  "Model verification failed: {}": {
+    "en": "Model verification failed: {}",
+    "fr": "Échec de la vérification du modèle : {0}"
+  },
+  "NVENC did not retain the requested CQ": {
+    "en": "NVENC did not retain the requested CQ",
+    "fr": "NVENC n’a pas conservé le CQ demandé"
+  },
+  "NVENC packet mux failed": {
+    "en": "NVENC packet mux failed",
+    "fr": "Échec du multiplexage des paquets NVENC"
+  },
+  "NVENC segment mux failed: {}": {
+    "en": "NVENC segment mux failed: {}",
+    "fr": "Échec du multiplexage des segments NVENC : {0}"
+  },
+  "Name must be an identifier (example: CyToolExample)": {
+    "en": "Name must be an identifier (example: CyToolExample)",
+    "fr": "Le nom doit être un identifiant (exemple : CyToolExample)"
+  },
+  "Native communication library does not match this Core": {
+    "en": "Native communication library does not match this Core",
+    "fr": "La bibliothèque de communication native ne correspond pas à ce Core"
+  },
+  "Native engine: {}": {
+    "en": "Native engine: {}",
+    "fr": "Moteur natif : {0}"
+  },
+  "Native host is closed": {
+    "en": "Native host is closed",
+    "fr": "L’hôte natif est fermé"
+  },
+  "Neural restoration currently accepts 8-bit SDR. Convert HDR or higher bit depth to SDR first.": {
+    "en": "Neural restoration currently accepts 8-bit SDR. Convert HDR or higher bit depth to SDR first.",
+    "fr": "La restauration neuronale n’accepte actuellement que le SDR 8 bits. Convertissez d’abord en SDR les sources HDR ou de profondeur de couleur supérieure."
+  },
+  "No API key is configured for the Claude API. Add it in Providers, or export ANTHROPIC_API_KEY.": {
+    "en": "No API key is configured for the Claude API. Add it in Providers, or export ANTHROPIC_API_KEY.",
+    "fr": "Aucune clé API n’est configurée pour l’API Claude. Ajoutez-la dans Providers, ou exportez ANTHROPIC_API_KEY."
+  },
+  "No ComfyUI server answers at {}. Start ComfyUI or switch to the embedded engine.": {
+    "en": "No ComfyUI server answers at {}. Start ComfyUI or switch to the embedded engine.",
+    "fr": "Aucun serveur ComfyUI ne répond à l’adresse {0}. Démarrez ComfyUI ou passez au moteur intégré."
+  },
+  "No ComfyUI workflow or prompt is embedded in this file (metadata may have been stripped by a converter, a messaging app or a re-encode).": {
+    "en": "No ComfyUI workflow or prompt is embedded in this file (metadata may have been stripped by a converter, a messaging app or a re-encode).",
+    "fr": "Aucun workflow ni prompt ComfyUI n’est intégré à ce fichier (les métadonnées ont pu être supprimées par un convertisseur, une messagerie ou un réencodage)."
+  },
+  "No GPU fits the requested reservation": {
+    "en": "No GPU fits the requested reservation",
+    "fr": "Aucun GPU ne correspond à la réservation demandée"
+  },
+  "No LoRA tensors found": {
+    "en": "No LoRA tensors found",
+    "fr": "Aucun tenseur LoRA trouvé"
+  },
+  "No compiled plugin for Unreal {}. Build it with app/unreal/build_plugin.ps1 -Versions {} (available: {}).": {
+    "en": "No compiled plugin for Unreal {}. Build it with app/unreal/build_plugin.ps1 -Versions {} (available: {}).",
+    "fr": "Aucun plugin compilé pour Unreal {0}. Compilez-le avec app/unreal/build_plugin.ps1 -Versions {1} (disponibles : {2})."
+  },
+  "No custom_nodes folder is configured for the external server (set externalCustomNodesDir) or switch to the embedded engine": {
+    "en": "No custom_nodes folder is configured for the external server (set externalCustomNodesDir) or switch to the embedded engine",
+    "fr": "Aucun dossier custom_nodes n’est configuré pour le serveur externe (définissez externalCustomNodesDir) ; sinon, passez au moteur intégré"
+  },
+  "No download URL known for \"{}\". Provide one in the Models tab or place the file manually.": {
+    "en": "No download URL known for \"{}\". Provide one in the Models tab or place the file manually.",
+    "fr": "Aucune URL de téléchargement connue pour « {0} ». Indiquez-en une dans l’onglet Modèles ou placez le fichier manuellement."
+  },
+  "No download source known for node pack \"{}\"; install it manually or provide its repository URL": {
+    "en": "No download source known for node pack \"{}\"; install it manually or provide its repository URL",
+    "fr": "Aucune source de téléchargement connue pour le paquet de nœuds « {0} » ; installez-le manuellement ou indiquez l’URL de son dépôt"
+  },
+  "No ffmpeg binary was found. Install ffmpeg or the imageio-ffmpeg package in the environment that runs this code.": {
+    "en": "No ffmpeg binary was found. Install ffmpeg or the imageio-ffmpeg package in the environment that runs this code.",
+    "fr": "Aucun exécutable ffmpeg trouvé. Installez ffmpeg ou le paquet imageio-ffmpeg dans l’environnement qui exécute ce code."
+  },
+  "No frame could be decoded from this source.": {
+    "en": "No frame could be decoded from this source.",
+    "fr": "Aucune image n’a pu être décodée depuis cette source."
+  },
+  "No frame could be extracted at {} s.": {
+    "en": "No frame could be extracted at {} s.",
+    "fr": "Aucune image n’a pu être extraite à {0} s."
+  },
+  "No frame pair could be read.": {
+    "en": "No frame pair could be read.",
+    "fr": "Aucune paire d’images n’a pu être lue."
+  },
+  "No frame was decoded at this timestamp.": {
+    "en": "No frame was decoded at this timestamp.",
+    "fr": "Aucune image n’a été décodée à cet horodatage."
+  },
+  "No frame was written.": {
+    "en": "No frame was written.",
+    "fr": "Aucune image n’a été écrite."
+  },
+  "No known visual sample entry in stsd": {
+    "en": "No known visual sample entry in stsd",
+    "fr": "Aucune entrée d’échantillon visuel connue dans stsd"
+  },
+  "No mesh geometry in file": {
+    "en": "No mesh geometry in file",
+    "fr": "Aucune géométrie de maillage dans le fichier"
+  },
+  "No moov box: this is not a readable MP4 file": {
+    "en": "No moov box: this is not a readable MP4 file",
+    "fr": "Aucune boîte moov : ce n’est pas un fichier MP4 lisible"
+  },
+  "No playable video stream was found.": {
+    "en": "No playable video stream was found.",
+    "fr": "Aucun flux vidéo lisible n’a été trouvé."
+  },
+  "No previous application is available.": {
+    "en": "No previous application is available.",
+    "fr": "Aucune application précédente n’est disponible."
+  },
+  "No previous engine configuration is available.": {
+    "en": "No previous engine configuration is available.",
+    "fr": "Aucune configuration précédente du moteur n’est disponible."
+  },
+  "No previous engine revision recorded": {
+    "en": "No previous engine revision recorded",
+    "fr": "Aucune révision précédente du moteur enregistrée"
+  },
+  "No segments to concatenate": {
+    "en": "No segments to concatenate",
+    "fr": "Aucun segment à concaténer"
+  },
+  "No staged revision for {}": {
+    "en": "No staged revision for {}",
+    "fr": "Aucune révision préparée pour {0}"
+  },
+  "No triangles or points in file": {
+    "en": "No triangles or points in file",
+    "fr": "Aucun triangle ni point dans le fichier"
+  },
+  "No usable frames were selected.": {
+    "en": "No usable frames were selected.",
+    "fr": "Aucune image exploitable n’a été sélectionnée."
+  },
+  "No video stream in {}": {
+    "en": "No video stream in {}",
+    "fr": "Aucun flux vidéo dans {0}"
+  },
+  "No video track was found in moov": {
+    "en": "No video track was found in moov",
+    "fr": "Aucune piste vidéo trouvée dans moov"
+  },
+  "Non-finite Gaussian parameters.": {
+    "en": "Non-finite Gaussian parameters.",
+    "fr": "Paramètres gaussiens non finis."
+  },
+  "Non-finite scene values": {
+    "en": "Non-finite scene values",
+    "fr": "Valeurs de scène non finies"
+  },
+  "Non-finite sequence data.": {
+    "en": "Non-finite sequence data.",
+    "fr": "Données de séquence non finies."
+  },
+  "Non-finite sequence frame fit.": {
+    "en": "Non-finite sequence frame fit.",
+    "fr": "Ajustement d’image de séquence non fini."
+  },
+  "Non-finite splats": {
+    "en": "Non-finite splats",
+    "fr": "Splats non finis"
+  },
+  "Non-finite training loss; reduce learning rates or use a shorter, higher-quality shot.": {
+    "en": "Non-finite training loss; reduce learning rates or use a shorter, higher-quality shot.",
+    "fr": "Perte d’entraînement non finie ; réduisez les taux d’apprentissage ou utilisez un plan plus court et de meilleure qualité."
+  },
+  "Non-monotonic temporal frames": {
+    "en": "Non-monotonic temporal frames",
+    "fr": "Images temporelles non monotones"
+  },
+  "None of the requested shots exists or is enabled.": {
+    "en": "None of the requested shots exists or is enabled.",
+    "fr": "Aucun des plans demandés n’existe ou n’est activé."
+  },
+  "Nothing to concatenate.": {
+    "en": "Nothing to concatenate.",
+    "fr": "Rien à concaténer."
+  },
+  "Ollama returned no text.": {
+    "en": "Ollama returned no text.",
+    "fr": "Ollama n’a renvoyé aucun texte."
+  },
+  "Only GitHub engine repositories can resolve a latest release": {
+    "en": "Only GitHub engine repositories can resolve a latest release",
+    "fr": "Seuls les dépôts de moteur GitHub peuvent déterminer la dernière version publiée"
+  },
+  "Only https downloads are accepted: {}": {
+    "en": "Only https downloads are accepted: {}",
+    "fr": "Seuls les téléchargements en https sont acceptés : {0}"
+  },
+  "Only https model downloads are accepted": {
+    "en": "Only https model downloads are accepted",
+    "fr": "Seuls les téléchargements de modèles en https sont acceptés"
+  },
+  "Only local schema references are allowed": {
+    "en": "Only local schema references are allowed",
+    "fr": "Seules les références de schéma locales sont autorisées"
+  },
+  "Only owner can cancel": {
+    "en": "Only owner can cancel",
+    "fr": "Seul le propriétaire peut annuler"
+  },
+  "Only owner can share": {
+    "en": "Only owner can share",
+    "fr": "Seul le propriétaire peut partager"
+  },
+  "Only regular files can be imported": {
+    "en": "Only regular files can be imported",
+    "fr": "Seuls les fichiers ordinaires peuvent être importés"
+  },
+  "Only relative local mesh companions are supported": {
+    "en": "Only relative local mesh companions are supported",
+    "fr": "Seuls les fichiers associés au maillage locaux et relatifs sont pris en charge"
+  },
+  "Only {}/{} camera poses and {} points. Capture more overlapping views.": {
+    "en": "Only {}/{} camera poses and {} points. Capture more overlapping views.",
+    "fr": "Seulement {0}/{1} poses de caméra et {2} points. Capturez davantage de vues qui se chevauchent."
+  },
+  "Operation already registered": {
+    "en": "Operation already registered",
+    "fr": "Opération déjà enregistrée"
+  },
+  "Operation cancelled before dispatch.": {
+    "en": "Operation cancelled before dispatch.",
+    "fr": "Opération annulée avant son envoi."
+  },
+  "Operation cannot cancel": {
+    "en": "Operation cannot cancel",
+    "fr": "L’opération ne peut pas être annulée"
+  },
+  "Operation references an unknown backend": {
+    "en": "Operation references an unknown backend",
+    "fr": "L’opération fait référence à un moteur inconnu"
+  },
+  "Optional engine: {}{}": {
+    "en": "Optional engine: {}{}",
+    "fr": "Moteur optionnel : {0}{1}"
+  },
+  "Out of range float values are not JSON compliant": {
+    "en": "Out of range float values are not JSON compliant",
+    "fr": "Valeur numérique hors limites (non conforme au JSON)"
+  },
+  "Output path must remain inside the job workspace": {
+    "en": "Output path must remain inside the job workspace",
+    "fr": "Le chemin de sortie doit rester dans l’espace de travail de la tâche"
+  },
+  "Oversized node pack archive": {
+    "en": "Oversized node pack archive",
+    "fr": "Archive de paquet de nœuds trop volumineuse"
+  },
+  "Path outside download root": {
+    "en": "Path outside download root",
+    "fr": "Chemin situé hors du dossier de téléchargement"
+  },
+  "Platform support is unsupported or unknown": {
+    "en": "Platform support is unsupported or unknown",
+    "fr": "La plateforme n’est pas prise en charge ou est inconnue"
+  },
+  "Predicted inverse depth is inconsistent with triangulated geometry.": {
+    "en": "Predicted inverse depth is inconsistent with triangulated geometry.",
+    "fr": "La profondeur inverse prédite est incohérente avec la géométrie triangulée."
+  },
+  "Preview time must be inside the video.": {
+    "en": "Preview time must be inside the video.",
+    "fr": "L’instant d’aperçu doit se situer dans la vidéo."
+  },
+  "Private ComfyUI did not start. See comfy/engine.log.": {
+    "en": "Private ComfyUI did not start. See comfy/engine.log.",
+    "fr": "Le ComfyUI privé n’a pas démarré. Consultez comfy/engine.log."
+  },
+  "Provide a local file path": {
+    "en": "Provide a local file path",
+    "fr": "Indiquez un chemin de fichier local"
+  },
+  "Provide an absolute local source path": {
+    "en": "Provide an absolute local source path",
+    "fr": "Indiquez un chemin source local absolu"
+  },
+  "Provide the platform CyToolsCore wheel and the CyUI wheel.": {
+    "en": "Provide the platform CyToolsCore wheel and the CyUI wheel.",
+    "fr": "Fournissez le wheel CyToolsCore de la plateforme et le wheel CyUI."
+  },
+  "Provider credential must be a string": {
+    "en": "Provider credential must be a string",
+    "fr": "L’identifiant du fournisseur doit être une chaîne"
+  },
+  "PyTorch 2.6 or newer is required for .pth and .pt files. Use safetensors or update the environment.": {
+    "en": "PyTorch 2.6 or newer is required for .pth and .pt files. Use safetensors or update the environment.",
+    "fr": "PyTorch 2.6 ou plus récent est requis pour les fichiers .pth et .pt. Utilisez safetensors ou mettez à jour l’environnement."
+  },
+  "Queue deadline exceeded": {
+    "en": "Queue deadline exceeded",
+    "fr": "Délai de file d’attente dépassé"
+  },
+  "RTX VSR returned NaN or infinite pixel values": {
+    "en": "RTX VSR returned NaN or infinite pixel values",
+    "fr": "RTX VSR a renvoyé des valeurs de pixels NaN ou infinies"
+  },
+  "RTX VSR returned a corrupted frame: the {} channel collapsed from mean {} to {}.": {
+    "en": "RTX VSR returned a corrupted frame: the {} channel collapsed from mean {} to {}.",
+    "fr": "RTX VSR a renvoyé une image corrompue : le canal {0} s’est effondré d’une moyenne de {1} à {2}."
+  },
+  "RTX VSR returned an all-black frame from a non-black source": {
+    "en": "RTX VSR returned an all-black frame from a non-black source",
+    "fr": "RTX VSR a renvoyé une image entièrement noire à partir d’une source non noire"
+  },
+  "RTX Video Super Resolution only upscales. Input is {}x{}, requested {}x{}.": {
+    "en": "RTX Video Super Resolution only upscales. Input is {}x{}, requested {}x{}.",
+    "fr": "RTX Video Super Resolution ne fait qu’agrandir. Entrée : {0}x{1}, demandé : {2}x{3}."
+  },
+  "ReShade: {} folder not found: {}": {
+    "en": "ReShade: {} folder not found: {}",
+    "fr": "ReShade : dossier {0} introuvable : {1}"
+  },
+  "Read and accept the Apple model license in Installation first.": {
+    "en": "Read and accept the Apple model license in Installation first.",
+    "fr": "Lisez et acceptez d’abord la licence du modèle Apple dans Installation."
+  },
+  "Read the C4G CC-BY-NC-4.0 model license first.": {
+    "en": "Read the C4G CC-BY-NC-4.0 model license first.",
+    "fr": "Lisez d’abord la licence CC-BY-NC-4.0 du modèle C4G."
+  },
+  "Ready model has no path": {
+    "en": "Ready model has no path",
+    "fr": "Le modèle prêt n’a pas de chemin"
+  },
+  "Refusing to remove a directory outside the model storage.": {
+    "en": "Refusing to remove a directory outside the model storage.",
+    "fr": "Refus de supprimer un dossier situé hors du stockage des modèles."
+  },
+  "Register model hub before starting the runtime": {
+    "en": "Register model hub before starting the runtime",
+    "fr": "Enregistrez le hub de modèles avant de démarrer le runtime"
+  },
+  "Register operations before starting runtime": {
+    "en": "Register operations before starting runtime",
+    "fr": "Enregistrez les opérations avant de démarrer le runtime"
+  },
+  "Register worker before reserving resources": {
+    "en": "Register worker before reserving resources",
+    "fr": "Enregistrez le worker avant de réserver des ressources"
+  },
+  "Relative input escapes its root; use an absolute external path": {
+    "en": "Relative input escapes its root; use an absolute external path",
+    "fr": "L’entrée relative sort de sa racine ; utilisez un chemin externe absolu"
+  },
+  "Relative input must remain inside the input directory; use an absolute path for an external file": {
+    "en": "Relative input must remain inside the input directory; use an absolute path for an external file",
+    "fr": "Une entrée relative doit rester dans le répertoire d’entrée ; utilisez un chemin absolu pour un fichier externe"
+  },
+  "Remote API connections require HTTPS": {
+    "en": "Remote API connections require HTTPS",
+    "fr": "Les connexions à l’API distante exigent HTTPS"
+  },
+  "Repository or release not found on GitHub.": {
+    "en": "Repository or release not found on GitHub.",
+    "fr": "Dépôt ou version introuvable sur GitHub."
+  },
+  "Request failed": {
+    "en": "Request failed",
+    "fr": "La requête a échoué"
+  },
+  "Requested compute backend is not detected": {
+    "en": "Requested compute backend is not detected",
+    "fr": "Le moteur de calcul demandé n’est pas détecté"
+  },
+  "Requested resources exceed the configured capacity": {
+    "en": "Requested resources exceed the configured capacity",
+    "fr": "Les ressources demandées dépassent la capacité configurée"
+  },
+  "Required CPU instructions are unavailable or unverified": {
+    "en": "Required CPU instructions are unavailable or unverified",
+    "fr": "Les instructions CPU requises sont indisponibles ou non vérifiées"
+  },
+  "Required GPU is unavailable or unverified": {
+    "en": "Required GPU is unavailable or unverified",
+    "fr": "Le GPU requis est indisponible ou non vérifié"
+  },
+  "Required GPU vendor not detected": {
+    "en": "Required GPU vendor not detected",
+    "fr": "Fabricant de GPU requis non détecté"
+  },
+  "Reservation owner already exists": {
+    "en": "Reservation owner already exists",
+    "fr": "Le propriétaire de la réservation existe déjà"
+  },
+  "Rollback folder has been redirected.": {
+    "en": "Rollback folder has been redirected.",
+    "fr": "Le dossier de restauration a été redirigé."
+  },
+  "Runtime closed": {
+    "en": "Runtime closed",
+    "fr": "Runtime fermé"
+  },
+  "Runtime is not accepting jobs": {
+    "en": "Runtime is not accepting jobs",
+    "fr": "Le runtime n’accepte pas de tâches"
+  },
+  "Runtime stopped before job completion": {
+    "en": "Runtime stopped before job completion",
+    "fr": "Le runtime s’est arrêté avant la fin de la tâche"
+  },
+  "Runtime stopping": {
+    "en": "Runtime stopping",
+    "fr": "Arrêt du runtime en cours"
+  },
+  "Runtime unavailable": {
+    "en": "Runtime unavailable",
+    "fr": "Runtime indisponible"
+  },
+  "SHA-256 must contain 64 hexadecimal digits.": {
+    "en": "SHA-256 must contain 64 hexadecimal digits.",
+    "fr": "Le SHA-256 doit comporter 64 chiffres hexadécimaux."
+  },
+  "SHA256 required": {
+    "en": "SHA256 required",
+    "fr": "SHA256 requis"
+  },
+  "SHARP weight checksum mismatch.": {
+    "en": "SHARP weight checksum mismatch.",
+    "fr": "Somme de contrôle des poids SHARP incorrecte."
+  },
+  "SMPL-X required: obtain models_smplx_v1_1.zip or SMPLX_NEUTRAL.npz from https://smpl-x.is.tue.mpg.de/ and install it in the 4DAnyone panel.": {
+    "en": "SMPL-X required: obtain models_smplx_v1_1.zip or SMPLX_NEUTRAL.npz from https://smpl-x.is.tue.mpg.de/ and install it in the 4DAnyone panel.",
+    "fr": "SMPL-X requis : obtenez models_smplx_v1_1.zip ou SMPLX_NEUTRAL.npz sur https://smpl-x.is.tue.mpg.de/ et installez-le dans le panneau 4DAnyone."
+  },
+  "Scale must be positive": {
+    "en": "Scale must be positive",
+    "fr": "L’échelle doit être positive"
+  },
+  "Scene data must stay in the scene directory": {
+    "en": "Scene data must stay in the scene directory",
+    "fr": "Les données de scène doivent rester dans le dossier de la scène"
+  },
+  "Scene exceeds the CUDA viewer cache budget.": {
+    "en": "Scene exceeds the CUDA viewer cache budget.",
+    "fr": "La scène dépasse le budget de cache de la visionneuse CUDA."
+  },
+  "Segment seeds: {} is not \"segment:seed\".": {
+    "en": "Segment seeds: {} is not \"segment:seed\".",
+    "fr": "Graines de segment : {0} n’est pas au format \"segment:seed\"."
+  },
+  "Select a CUDA Toolkit directory containing bin/nvcc and include/cuda.h": {
+    "en": "Select a CUDA Toolkit directory containing bin/nvcc and include/cuda.h",
+    "fr": "Sélectionnez un répertoire CUDA Toolkit contenant bin/nvcc et include/cuda.h"
+  },
+  "Select a ComfyUI checkout and its private Python in Components.": {
+    "en": "Select a ComfyUI checkout and its private Python in Components.",
+    "fr": "Sélectionnez une copie de ComfyUI et son Python privé dans Composants."
+  },
+  "Select a ComfyUI checkout and its private interpreter in Components.": {
+    "en": "Select a ComfyUI checkout and its private interpreter in Components.",
+    "fr": "Sélectionnez une copie de ComfyUI et son interpréteur privé dans Composants."
+  },
+  "Select a Tool first": {
+    "en": "Select a Tool first",
+    "fr": "Sélectionnez d’abord un Tool"
+  },
+  "Select a continuous shot without cuts. Automatic merging of unrelated scenes is unsafe.": {
+    "en": "Select a continuous shot without cuts. Automatic merging of unrelated scenes is unsafe.",
+    "fr": "Sélectionnez un plan continu sans coupe. La fusion automatique de scènes sans rapport n’est pas sûre."
+  },
+  "Select a folder containing exactly one ONNX voice and its JSON config": {
+    "en": "Select a folder containing exactly one ONNX voice and its JSON config",
+    "fr": "Sélectionnez un dossier contenant exactement une voix ONNX et sa configuration JSON"
+  },
+  "Select a matching base variant: {}": {
+    "en": "Select a matching base variant: {}",
+    "fr": "Sélectionnez une variante de base correspondante : {0}"
+  },
+  "Select a model pulled into Ollama.": {
+    "en": "Select a model pulled into Ollama.",
+    "fr": "Sélectionnez un modèle téléchargé dans Ollama."
+  },
+  "Select at least two source frames.": {
+    "en": "Select at least two source frames.",
+    "fr": "Sélectionnez au moins deux images sources."
+  },
+  "Select the embedded backend first (update_settings {\"backend\":\"embedded\"})": {
+    "en": "Select the embedded backend first (update_settings {\"backend\":\"embedded\"})",
+    "fr": "Sélectionnez d’abord le moteur intégré (update_settings {\"backend\":\"embedded\"})"
+  },
+  "Select the licensed SMPL-X file.": {
+    "en": "Select the licensed SMPL-X file.",
+    "fr": "Sélectionnez le fichier SMPL-X sous licence."
+  },
+  "Select the matching base model": {
+    "en": "Select the matching base model",
+    "fr": "Sélectionnez le modèle de base correspondant"
+  },
+  "Selected CUDA GPU is unavailable.": {
+    "en": "Selected CUDA GPU is unavailable.",
+    "fr": "Le GPU CUDA sélectionné est indisponible."
+  },
+  "Selected CUDA Toolkit is no longer available": {
+    "en": "Selected CUDA Toolkit is no longer available",
+    "fr": "Le CUDA Toolkit sélectionné n’est plus disponible"
+  },
+  "Sequence fitting requires CUDA.": {
+    "en": "Sequence fitting requires CUDA.",
+    "fr": "L’ajustement de séquence nécessite CUDA."
+  },
+  "Server did not return a prompt id": {
+    "en": "Server did not return a prompt id",
+    "fr": "Le serveur n’a pas renvoyé d’identifiant de prompt"
+  },
+  "Server did not return a prompt identifier.": {
+    "en": "Server did not return a prompt identifier.",
+    "fr": "Le serveur n’a pas renvoyé d’identifiant de prompt."
+  },
+  "Server does not expose its execution queue.": {
+    "en": "Server does not expose its execution queue.",
+    "fr": "Le serveur n’expose pas sa file d’attente d’exécution."
+  },
+  "Session still owns active workers": {
+    "en": "Session still owns active workers",
+    "fr": "La session possède encore des workers actifs"
+  },
+  "Session unavailable": {
+    "en": "Session unavailable",
+    "fr": "Session indisponible"
+  },
+  "Shared component is not registered": {
+    "en": "Shared component is not registered",
+    "fr": "Le composant partagé n’est pas enregistré"
+  },
+  "Shared model is {}": {
+    "en": "Shared model is {}",
+    "fr": "Modèle partagé non prêt (état : {0})"
+  },
+  "Shared model job is still running": {
+    "en": "Shared model job is still running",
+    "fr": "La tâche du modèle partagé est toujours en cours"
+  },
+  "Shared model paths must be absolute": {
+    "en": "Shared model paths must be absolute",
+    "fr": "Les chemins des modèles partagés doivent être absolus"
+  },
+  "Shared model was removed after validation": {
+    "en": "Shared model was removed after validation",
+    "fr": "Le modèle partagé a été supprimé après validation"
+  },
+  "Shared storage path must be absolute": {
+    "en": "Shared storage path must be absolute",
+    "fr": "Le chemin du stockage partagé doit être absolu"
+  },
+  "Shot #{} needs an id and a duration.": {
+    "en": "Shot #{} needs an id and a duration.",
+    "fr": "Le plan n° {0} nécessite un identifiant et une durée."
+  },
+  "Shot {}: blur must be none, medium or strong.": {
+    "en": "Shot {}: blur must be none, medium or strong.",
+    "fr": "Plan {0} : le flou doit être none, medium ou strong."
+  },
+  "Shot {}: control frames {} were not exported.": {
+    "en": "Shot {}: control frames {} were not exported.",
+    "fr": "Plan {0} : les images de contrôle {1} n’ont pas été exportées."
+  },
+  "Shot {}: unknown control type {}.": {
+    "en": "Shot {}: unknown control type {}.",
+    "fr": "Plan {0} : type de contrôle inconnu : {1}."
+  },
+  "Shot {}: unknown fidelity {}.": {
+    "en": "Shot {}: unknown fidelity {}.",
+    "fr": "Plan {0} : fidélité inconnue : {1}."
+  },
+  "Shot {}: {}": {
+    "en": "Shot {}: {}",
+    "fr": "Plan {0} : {1}"
+  },
+  "Source changed during import": {
+    "en": "Source changed during import",
+    "fr": "La source a changé pendant l’import"
+  },
+  "Source dimensions must be within 8192 × 8192.": {
+    "en": "Source dimensions must be within 8192 × 8192.",
+    "fr": "Les dimensions de la source ne doivent pas dépasser 8192 × 8192."
+  },
+  "Source file unavailable to the Tool process": {
+    "en": "Source file unavailable to the Tool process",
+    "fr": "Fichier source inaccessible au processus du Tool"
+  },
+  "Source job unavailable": {
+    "en": "Source job unavailable",
+    "fr": "Tâche source indisponible"
+  },
+  "Source preview failed: {}": {
+    "en": "Source preview failed: {}",
+    "fr": "Aperçu de la source impossible : {0}"
+  },
+  "Source task belongs to another client": {
+    "en": "Source task belongs to another client",
+    "fr": "La tâche source appartient à un autre client"
+  },
+  "Source verification failed: {}": {
+    "en": "Source verification failed: {}",
+    "fr": "Échec de la vérification des sources : {0}"
+  },
+  "Split the video into one short shot before reconstruction.": {
+    "en": "Split the video into one short shot before reconstruction.",
+    "fr": "Découpez la vidéo en un seul plan court avant la reconstruction."
+  },
+  "StereoPilot produced no file in {}": {
+    "en": "StereoPilot produced no file in {}",
+    "fr": "StereoPilot n’a produit aucun fichier dans {0}"
+  },
+  "Supported meshes: GLB, glTF, OBJ, PLY, STL, OFF": {
+    "en": "Supported meshes: GLB, glTF, OBJ, PLY, STL, OFF",
+    "fr": "Maillages pris en charge : GLB, glTF, OBJ, PLY, STL, OFF"
+  },
+  "Supported video extensions: MP4, MOV, MKV, AVI.": {
+    "en": "Supported video extensions: MP4, MOV, MKV, AVI.",
+    "fr": "Extensions vidéo prises en charge : MP4, MOV, MKV, AVI."
+  },
+  "Supported video extensions: {}": {
+    "en": "Supported video extensions: {}",
+    "fr": "Extensions vidéo prises en charge : {0}"
+  },
+  "Supported video formats: MP4, AVI, MOV, MKV.": {
+    "en": "Supported video formats: MP4, AVI, MOV, MKV.",
+    "fr": "Formats vidéo pris en charge : MP4, AVI, MOV, MKV."
+  },
+  "Symbolic links are not allowed in a component": {
+    "en": "Symbolic links are not allowed in a component",
+    "fr": "Lien symbolique interdit dans un composant"
+  },
+  "Symbolic links are not allowed: {}": {
+    "en": "Symbolic links are not allowed: {}",
+    "fr": "Les liens symboliques ne sont pas autorisés : {0}"
+  },
+  "Symbolic links are refused in node pack archives": {
+    "en": "Symbolic links are refused in node pack archives",
+    "fr": "Les liens symboliques sont refusés dans les archives de paquets de nœuds"
+  },
+  "Task artifacts have been deleted": {
+    "en": "Task artifacts have been deleted",
+    "fr": "Les artefacts de la tâche ont été supprimés"
+  },
+  "Task finished": {
+    "en": "Task finished",
+    "fr": "Tâche terminée"
+  },
+  "Task workspace was redirected; cleanup refused": {
+    "en": "Task workspace was redirected; cleanup refused",
+    "fr": "L’espace de travail de la tâche a été redirigé ; nettoyage refusé"
+  },
+  "Temporal Gaussian sequence requires temporal depth.": {
+    "en": "Temporal Gaussian sequence requires temporal depth.",
+    "fr": "La séquence gaussienne temporelle nécessite une profondeur temporelle."
+  },
+  "Temporary input no longer resolves inside this job": {
+    "en": "Temporary input no longer resolves inside this job",
+    "fr": "L’entrée temporaire ne se résout plus dans cette tâche"
+  },
+  "Texture/buffer outside the mesh folder": {
+    "en": "Texture/buffer outside the mesh folder",
+    "fr": "Texture ou tampon en dehors du dossier du maillage"
+  },
+  "The StereoCrafter checkout is incomplete: {} is missing.": {
+    "en": "The StereoCrafter checkout is incomplete: {} is missing.",
+    "fr": "Le checkout de StereoCrafter est incomplet : élément manquant : {0}."
+  },
+  "The StereoPilot checkout is incomplete: sample.py or toml/infer.toml is missing.": {
+    "en": "The StereoPilot checkout is incomplete: sample.py or toml/infer.toml is missing.",
+    "fr": "Le checkout de StereoPilot est incomplet : sample.py ou toml/infer.toml est manquant."
+  },
+  "The Tool process cannot read the source or write its private input copy": {
+    "en": "The Tool process cannot read the source or write its private input copy",
+    "fr": "Le processus du Tool ne peut pas lire la source ni écrire sa copie d’entrée privée"
+  },
+  "The Video Depth Anything checkout is missing: {}": {
+    "en": "The Video Depth Anything checkout is missing: {}",
+    "fr": "Le checkout de Video Depth Anything est introuvable : {0}"
+  },
+  "The adapter contains no compatible LoRA keys for this engine": {
+    "en": "The adapter contains no compatible LoRA keys for this engine",
+    "fr": "L’adaptateur ne contient aucune clé LoRA compatible avec ce moteur"
+  },
+  "The application archive is too large": {
+    "en": "The application archive is too large",
+    "fr": "L’archive de l’application est trop volumineuse"
+  },
+  "The application has not authorised this model download": {
+    "en": "The application has not authorised this model download",
+    "fr": "L’application n’a pas autorisé ce téléchargement de modèle"
+  },
+  "The base URL must start with http:// or https://": {
+    "en": "The base URL must start with http:// or https://",
+    "fr": "L’URL de base doit commencer par http:// ou https://"
+  },
+  "The bridge refused the token. Paste the connection string of the current Colab session again.": {
+    "en": "The bridge refused the token. Paste the connection string of the current Colab session again.",
+    "fr": "Le pont a refusé le jeton. Collez à nouveau la chaîne de connexion de la session Colab actuelle."
+  },
+  "The checkpoint resolution does not match its base variant": {
+    "en": "The checkpoint resolution does not match its base variant",
+    "fr": "La résolution du checkpoint ne correspond pas à sa variante de base"
+  },
+  "The depth checkpoint is missing: {}": {
+    "en": "The depth checkpoint is missing: {}",
+    "fr": "Le checkpoint de profondeur est introuvable : {0}"
+  },
+  "The detector supplied conflicting declarations for one model path": {
+    "en": "The detector supplied conflicting declarations for one model path",
+    "fr": "Le détecteur a fourni des déclarations contradictoires pour un même chemin de modèle"
+  },
+  "The downloaded file does not match the bridge result; run again.": {
+    "en": "The downloaded file does not match the bridge result; run again.",
+    "fr": "Le fichier téléchargé ne correspond pas au résultat du pont ; relancez."
+  },
+  "The embedded ComfyUI engine is not installed. Install it from the Server tab.": {
+    "en": "The embedded ComfyUI engine is not installed. Install it from the Server tab.",
+    "fr": "Le moteur ComfyUI intégré n’est pas installé. Installez-le depuis l’onglet Serveur."
+  },
+  "The embedded ComfyUI engine is not installed. Run install_engine or use the Server tab.": {
+    "en": "The embedded ComfyUI engine is not installed. Run install_engine or use the Server tab.",
+    "fr": "Le moteur ComfyUI intégré n’est pas installé. Exécutez install_engine ou utilisez l’onglet Serveur."
+  },
+  "The encoder is already closed.": {
+    "en": "The encoder is already closed.",
+    "fr": "L’encodeur est déjà fermé."
+  },
+  "The encoder stopped accepting frames: {}": {
+    "en": "The encoder stopped accepting frames: {}",
+    "fr": "L’encodeur n’accepte plus d’images : {0}"
+  },
+  "The engine environment cannot import Video Depth Anything: {}": {
+    "en": "The engine environment cannot import Video Depth Anything: {}",
+    "fr": "L’environnement du moteur ne peut pas importer Video Depth Anything : {0}"
+  },
+  "The host did not remove the local duplicate": {
+    "en": "The host did not remove the local duplicate",
+    "fr": "L’hôte n’a pas supprimé le doublon local"
+  },
+  "The httpx package is required for HTTP providers.": {
+    "en": "The httpx package is required for HTTP providers.",
+    "fr": "Le paquet httpx est requis pour les fournisseurs HTTP."
+  },
+  "The inpainting stage produced no file in {}": {
+    "en": "The inpainting stage produced no file in {}",
+    "fr": "L’étape d’inpainting n’a produit aucun fichier dans {0}"
+  },
+  "The model list was not JSON.": {
+    "en": "The model list was not JSON.",
+    "fr": "La liste des modèles n’était pas au format JSON."
+  },
+  "The output size must fit the selected packing and an 8192-pixel canvas.": {
+    "en": "The output size must fit the selected packing and an 8192-pixel canvas.",
+    "fr": "La taille de sortie doit être compatible avec l’agencement sélectionné et tenir dans un canevas de 8192 pixels."
+  },
+  "The platform CyToolsCore wheel is missing from runtime/packages.": {
+    "en": "The platform CyToolsCore wheel is missing from runtime/packages.",
+    "fr": "Le wheel CyToolsCore de la plateforme est absent de runtime/packages."
+  },
+  "The private engine interpreter is missing. Run \"app/Install.ps1 -Engine\" or use the Installation tab of the interface.": {
+    "en": "The private engine interpreter is missing. Run \"app/Install.ps1 -Engine\" or use the Installation tab of the interface.",
+    "fr": "L’interpréteur privé du moteur est introuvable. Exécutez « app/Install.ps1 -Engine » ou utilisez l’onglet Installation de l’interface."
+  },
+  "The provider returned no text.": {
+    "en": "The provider returned no text.",
+    "fr": "Le fournisseur n’a renvoyé aucun texte."
+  },
+  "The release is missing {}": {
+    "en": "The release is missing {}",
+    "fr": "Élément manquant dans la version publiée : {0}"
+  },
+  "The release must provide cytools-app.zip and cytools-app.zip.sha256 (see app/UPDATES.md).": {
+    "en": "The release must provide cytools-app.zip and cytools-app.zip.sha256 (see app/UPDATES.md).",
+    "fr": "La version publiée doit fournir cytools-app.zip et cytools-app.zip.sha256 (voir app/UPDATES.md)."
+  },
+  "The requested aspect ratio cannot be routed through the verified VSR intermediate without downscaling ({}x{}).": {
+    "en": "The requested aspect ratio cannot be routed through the verified VSR intermediate without downscaling ({}x{}).",
+    "fr": "Le rapport d’aspect demandé ne peut pas passer par l’intermédiaire VSR vérifié sans réduction de taille ({0}x{1})."
+  },
+  "The required shared model is {}": {
+    "en": "The required shared model is {}",
+    "fr": "Modèle partagé requis non prêt (état : {0})"
+  },
+  "The result download keeps failing through the tunnel.": {
+    "en": "The result download keeps failing through the tunnel.",
+    "fr": "Le téléchargement du résultat échoue de manière répétée via le tunnel."
+  },
+  "The retained shared model is no longer ready": {
+    "en": "The retained shared model is no longer ready",
+    "fr": "Le modèle partagé conservé n’est plus prêt"
+  },
+  "The retained shared model must be a separate installation": {
+    "en": "The retained shared model must be a separate installation",
+    "fr": "Le modèle partagé conservé doit être une installation distincte"
+  },
+  "The scene has no shot. Add an H3 Shot actor in Unreal and export again.": {
+    "en": "The scene has no shot. Add an H3 Shot actor in Unreal and export again.",
+    "fr": "La scène ne contient aucun plan. Ajoutez un acteur H3 Shot dans Unreal et exportez à nouveau."
+  },
+  "The selected PyTorch build or driver does not provide {} compute.": {
+    "en": "The selected PyTorch build or driver does not provide {} compute.",
+    "fr": "La version de PyTorch ou le pilote sélectionné ne fournit pas le calcul {0}."
+  },
+  "The selected excerpt is outside the video.": {
+    "en": "The selected excerpt is outside the video.",
+    "fr": "L’extrait sélectionné est en dehors de la vidéo."
+  },
+  "The selected input range contained no decoded frames.": {
+    "en": "The selected input range contained no decoded frames.",
+    "fr": "La plage d’entrée sélectionnée ne contenait aucune image décodée."
+  },
+  "The selected scale makes the output exceed 8192 pixels per side.": {
+    "en": "The selected scale makes the output exceed 8192 pixels per side.",
+    "fr": "Avec l’échelle sélectionnée, la sortie dépasse 8192 pixels de côté."
+  },
+  "The selected upscaler is {}x. Set scale to 0 or {}.": {
+    "en": "The selected upscaler is {}x. Set scale to 0 or {}.",
+    "fr": "L’agrandisseur sélectionné est en {0}x. Réglez scale sur 0 ou {1}."
+  },
+  "The server lacks nodes used by this workflow: {}": {
+    "en": "The server lacks nodes used by this workflow: {}",
+    "fr": "Le serveur ne dispose pas de nœuds utilisés par ce workflow : {0}"
+  },
+  "The shared model reference was not saved": {
+    "en": "The shared model reference was not saved",
+    "fr": "La référence au modèle partagé n’a pas été enregistrée"
+  },
+  "The splatting stage produced no file.": {
+    "en": "The splatting stage produced no file.",
+    "fr": "L’étape de splatting n’a produit aucun fichier."
+  },
+  "The st3d box could not be read back after writing": {
+    "en": "The st3d box could not be read back after writing",
+    "fr": "La boîte st3d n’a pas pu être relue après l’écriture"
+  },
+  "The staged application is invalid": {
+    "en": "The staged application is invalid",
+    "fr": "L’application préparée est invalide"
+  },
+  "The staged checkout is incomplete": {
+    "en": "The staged checkout is incomplete",
+    "fr": "Le checkout préparé est incomplet"
+  },
+  "The start timestamp must be inside the source video.": {
+    "en": "The start timestamp must be inside the source video.",
+    "fr": "L’horodatage de début doit se situer dans la vidéo source."
+  },
+  "The trim range must include part of the video.": {
+    "en": "The trim range must include part of the video.",
+    "fr": "La plage de découpe doit inclure une partie de la vidéo."
+  },
+  "The tunnel answers but the bridge does not (HTTP {}). Is the Colab session still running?": {
+    "en": "The tunnel answers but the bridge does not (HTTP {}). Is the Colab session still running?",
+    "fr": "Le tunnel répond mais pas le pont (HTTP {0}). La session Colab est-elle toujours en cours d’exécution ?"
+  },
+  "The upscaler must have a native scale between 2x and 4x.": {
+    "en": "The upscaler must have a native scale between 2x and 4x.",
+    "fr": "L’agrandisseur doit avoir une échelle native comprise entre 2x et 4x."
+  },
+  "The upstream engine produced no usable frame.": {
+    "en": "The upstream engine produced no usable frame.",
+    "fr": "Le moteur amont n’a produit aucune image utilisable."
+  },
+  "The upstream script exceeded its time budget.": {
+    "en": "The upstream script exceeded its time budget.",
+    "fr": "Le script amont a dépassé son délai maximal."
+  },
+  "The video cannot be decoded.": {
+    "en": "The video cannot be decoded.",
+    "fr": "La vidéo ne peut pas être décodée."
+  },
+  "The video stream declares no usable picture size.": {
+    "en": "The video stream declares no usable picture size.",
+    "fr": "Le flux vidéo ne déclare aucune taille d’image utilisable."
+  },
+  "The video track has no {} box": {
+    "en": "The video track has no {} box",
+    "fr": "La piste vidéo n’a pas de boîte {0}"
+  },
+  "The visual sample entry is too short to carry child boxes": {
+    "en": "The visual sample entry is too short to carry child boxes",
+    "fr": "L’entrée d’échantillon visuel est trop courte pour contenir des boîtes enfants"
+  },
+  "This Colab session runs an older bridge without films; regenerate the notebook from the Colab tab and start it again.": {
+    "en": "This Colab session runs an older bridge without films; regenerate the notebook from the Colab tab and start it again.",
+    "fr": "Cette session Colab exécute un ancien pont sans films ; régénérez le notebook depuis l’onglet Colab et relancez-le."
+  },
+  "This checkpoint carries no RRDB body.": {
+    "en": "This checkpoint carries no RRDB body.",
+    "fr": "Ce checkpoint ne contient aucun corps RRDB."
+  },
+  "This checkpoint does not contain a state dictionary.": {
+    "en": "This checkpoint does not contain a state dictionary.",
+    "fr": "Ce checkpoint ne contient pas de dictionnaire d’état."
+  },
+  "This checkpoint has no conv_first tensor: it is not an RRDBNet.": {
+    "en": "This checkpoint has no conv_first tensor: it is not an RRDBNet.",
+    "fr": "Ce checkpoint n’a pas de tenseur conv_first : ce n’est pas un RRDBNet."
+  },
+  "This file already carries an st3d box": {
+    "en": "This file already carries an st3d box",
+    "fr": "Ce fichier contient déjà une boîte st3d"
+  },
+  "This file has no video stream.": {
+    "en": "This file has no video stream.",
+    "fr": "Ce fichier ne contient aucun flux vidéo."
+  },
+  "This key was sealed with DPAPI and can only be read on the Windows account that stored it.": {
+    "en": "This key was sealed with DPAPI and can only be read on the Windows account that stored it.",
+    "fr": "Cette clé a été scellée avec DPAPI et ne peut être lue que sur le compte Windows qui l’a enregistrée."
+  },
+  "This optional bundle requires Windows.": {
+    "en": "This optional bundle requires Windows.",
+    "fr": "Ce module optionnel nécessite Windows."
+  },
+  "This release does not contain a recognized VideoStudio application.": {
+    "en": "This release does not contain a recognized VideoStudio application.",
+    "fr": "Cette version ne contient pas d’application VideoStudio reconnue."
+  },
+  "This release needs another runtime: a full installation is required.": {
+    "en": "This release needs another runtime: a full installation is required.",
+    "fr": "Cette version nécessite un autre runtime : une installation complète est requise."
+  },
+  "Timeouts must be finite positive seconds": {
+    "en": "Timeouts must be finite positive seconds",
+    "fr": "Les délais maximaux doivent être des durées finies et positives en secondes"
+  },
+  "Too few sparse points to align temporal depth to SfM.": {
+    "en": "Too few sparse points to align temporal depth to SfM.",
+    "fr": "Trop peu de points épars pour aligner la profondeur temporelle sur le SfM."
+  },
+  "Too many mesh companions": {
+    "en": "Too many mesh companions",
+    "fr": "Trop de fichiers associés au maillage"
+  },
+  "Tool host callback failed": {
+    "en": "Tool host callback failed",
+    "fr": "Le rappel de l’hôte du Tool a échoué"
+  },
+  "Tool must configure its input root": {
+    "en": "Tool must configure its input root",
+    "fr": "Le Tool doit configurer sa racine d’entrée"
+  },
+  "Truncated 64 bit box header": {
+    "en": "Truncated 64 bit box header",
+    "fr": "En-tête de boîte 64 bits tronqué"
+  },
+  "Truncated response": {
+    "en": "Truncated response",
+    "fr": "Réponse tronquée"
+  },
+  "Unable to decode frame {}": {
+    "en": "Unable to decode frame {}",
+    "fr": "Impossible de décoder l’image {0}"
+  },
+  "Unable to decode source frame {}.": {
+    "en": "Unable to decode source frame {}.",
+    "fr": "Impossible de décoder l’image source {0}."
+  },
+  "Unable to determine a frame rate. Set fps explicitly.": {
+    "en": "Unable to determine a frame rate. Set fps explicitly.",
+    "fr": "Impossible de déterminer la fréquence d’images. Définissez fps explicitement."
+  },
+  "Unexpected ComfyUI source archive.": {
+    "en": "Unexpected ComfyUI source archive.",
+    "fr": "Archive source de ComfyUI inattendue."
+  },
+  "Unexpected asset URL": {
+    "en": "Unexpected asset URL",
+    "fr": "URL de ressource inattendue"
+  },
+  "Unexpected git revision after checkout.": {
+    "en": "Unexpected git revision after checkout.",
+    "fr": "Révision git inattendue après le checkout."
+  },
+  "Unexpected input width in conv_first: {}": {
+    "en": "Unexpected input width in conv_first: {}",
+    "fr": "Largeur d’entrée inattendue dans conv_first : {0}"
+  },
+  "Unhandled size mode {}": {
+    "en": "Unhandled size mode {}",
+    "fr": "Mode de taille non géré : {0}"
+  },
+  "Unknown C4G maintenance action": {
+    "en": "Unknown C4G maintenance action",
+    "fr": "Action de maintenance C4G inconnue"
+  },
+  "Unknown ComfyUI compute or memory option.": {
+    "en": "Unknown ComfyUI compute or memory option.",
+    "fr": "Option de calcul ou de mémoire ComfyUI inconnue."
+  },
+  "Unknown ComfyUI mode.": {
+    "en": "Unknown ComfyUI mode.",
+    "fr": "Mode ComfyUI inconnu."
+  },
+  "Unknown DLSS Super Resolution mode": {
+    "en": "Unknown DLSS Super Resolution mode",
+    "fr": "Mode DLSS Super Resolution inconnu"
+  },
+  "Unknown Gaussian component.": {
+    "en": "Unknown Gaussian component.",
+    "fr": "Composant gaussien inconnu."
+  },
+  "Unknown MiniMax H3 setting.": {
+    "en": "Unknown MiniMax H3 setting.",
+    "fr": "Paramètre MiniMax H3 inconnu."
+  },
+  "Unknown VideoStudio engine.": {
+    "en": "Unknown VideoStudio engine.",
+    "fr": "Moteur VideoStudio inconnu."
+  },
+  "Unknown backend {}": {
+    "en": "Unknown backend {}",
+    "fr": "Moteur inconnu : {0}"
+  },
+  "Unknown depth backbone: {}": {
+    "en": "Unknown depth backbone: {}",
+    "fr": "Backbone de profondeur inconnu : {0}"
+  },
+  "Unknown depth component.": {
+    "en": "Unknown depth component.",
+    "fr": "Composant de profondeur inconnu."
+  },
+  "Unknown download storage mode": {
+    "en": "Unknown download storage mode",
+    "fr": "Mode de stockage des téléchargements inconnu"
+  },
+  "Unknown eye mode: {}": {
+    "en": "Unknown eye mode: {}",
+    "fr": "Mode d’œil inconnu : {0}"
+  },
+  "Unknown installation command": {
+    "en": "Unknown installation command",
+    "fr": "Commande d’installation inconnue"
+  },
+  "Unknown layout: {}": {
+    "en": "Unknown layout: {}",
+    "fr": "Disposition inconnue : {0}"
+  },
+  "Unknown local access profile": {
+    "en": "Unknown local access profile",
+    "fr": "Profil d’accès local inconnu"
+  },
+  "Unknown maintenance action": {
+    "en": "Unknown maintenance action",
+    "fr": "Action de maintenance inconnue"
+  },
+  "Unknown maintenance action: {}": {
+    "en": "Unknown maintenance action: {}",
+    "fr": "Action de maintenance inconnue : {0}"
+  },
+  "Unknown method: {}": {
+    "en": "Unknown method: {}",
+    "fr": "Méthode inconnue : {0}"
+  },
+  "Unknown model category.": {
+    "en": "Unknown model category.",
+    "fr": "Catégorie de modèle inconnue."
+  },
+  "Unknown node ids in bypass_nodes: {}": {
+    "en": "Unknown node ids in bypass_nodes: {}",
+    "fr": "Identifiants de nœuds inconnus dans bypass_nodes : {0}"
+  },
+  "Unknown operation": {
+    "en": "Unknown operation",
+    "fr": "Opération inconnue"
+  },
+  "Unknown operation: {}": {
+    "en": "Unknown operation: {}",
+    "fr": "Opération inconnue : {0}"
+  },
+  "Unknown optical flow quality": {
+    "en": "Unknown optical flow quality",
+    "fr": "Qualité de flux optique inconnue"
+  },
+  "Unknown or repeated workflow binding: {}.{}": {
+    "en": "Unknown or repeated workflow binding: {}.{}",
+    "fr": "Liaison de workflow inconnue ou répétée : {0}.{1}"
+  },
+  "Unknown output format {}. Valid: {}": {
+    "en": "Unknown output format {}. Valid: {}",
+    "fr": "Format de sortie inconnu : {0}. Valeurs valides : {1}"
+  },
+  "Unknown preset {}. Valid: {}": {
+    "en": "Unknown preset {}. Valid: {}",
+    "fr": "Préréglage inconnu : {0}. Valeurs valides : {1}"
+  },
+  "Unknown priority": {
+    "en": "Unknown priority",
+    "fr": "Priorité inconnue"
+  },
+  "Unknown private runtime binding method": {
+    "en": "Unknown private runtime binding method",
+    "fr": "Méthode de liaison privée du runtime inconnue"
+  },
+  "Unknown prompt provider.": {
+    "en": "Unknown prompt provider.",
+    "fr": "Fournisseur de prompt inconnu."
+  },
+  "Unknown provider: {}": {
+    "en": "Unknown provider: {}",
+    "fr": "Fournisseur inconnu : {0}"
+  },
+  "Unknown quality mode {}": {
+    "en": "Unknown quality mode {}",
+    "fr": "Mode de qualité inconnu : {0}"
+  },
+  "Unknown quality {}. Valid: {}": {
+    "en": "Unknown quality {}. Valid: {}",
+    "fr": "Qualité inconnue : {0}. Valeurs valides : {1}"
+  },
+  "Unknown release level": {
+    "en": "Unknown release level",
+    "fr": "Niveau de version inconnu"
+  },
+  "Unknown resize method": {
+    "en": "Unknown resize method",
+    "fr": "Méthode de redimensionnement inconnue"
+  },
+  "Unknown setting: {}": {
+    "en": "Unknown setting: {}",
+    "fr": "Paramètre inconnu : {0}"
+  },
+  "Unknown stereo layout or VR projection": {
+    "en": "Unknown stereo layout or VR projection",
+    "fr": "Disposition stéréo ou projection VR inconnue"
+  },
+  "Unknown update action.": {
+    "en": "Unknown update action.",
+    "fr": "Action de mise à jour inconnue."
+  },
+  "Unknown worker action: {}": {
+    "en": "Unknown worker action: {}",
+    "fr": "Action de worker inconnue : {0}"
+  },
+  "Unknown workflow \"{}\"": {
+    "en": "Unknown workflow \"{}\"",
+    "fr": "Workflow inconnu : « {0} »"
+  },
+  "Unload the local model before removing its duplicate": {
+    "en": "Unload the local model before removing its duplicate",
+    "fr": "Déchargez le modèle local avant de supprimer son doublon"
+  },
+  "Unrecognised workflow: expected a ComfyUI graph (nodes/links) or an API prompt (class_type entries)": {
+    "en": "Unrecognised workflow: expected a ComfyUI graph (nodes/links) or an API prompt (class_type entries)",
+    "fr": "Workflow non reconnu : graphe ComfyUI (nodes/links) ou prompt d’API (entrées class_type) attendu"
+  },
+  "Unsafe archive path: {}": {
+    "en": "Unsafe archive path: {}",
+    "fr": "Chemin d’archive dangereux : {0}"
+  },
+  "Unsafe bundle archive path": {
+    "en": "Unsafe bundle archive path",
+    "fr": "Chemin d’archive de paquet dangereux"
+  },
+  "Unsafe or duplicate archive entry: {}": {
+    "en": "Unsafe or duplicate archive entry: {}",
+    "fr": "Entrée d’archive dangereuse ou en double : {0}"
+  },
+  "Unseen completion currently requires fixed-camera mode. Disable it for COLMAP reconstruction.": {
+    "en": "Unseen completion currently requires fixed-camera mode. Disable it for COLMAP reconstruction.",
+    "fr": "La complétion des zones invisibles nécessite actuellement le mode caméra fixe. Désactivez-la pour la reconstruction COLMAP."
+  },
+  "Unsupported communication settings": {
+    "en": "Unsupported communication settings",
+    "fr": "Paramètres de communication non pris en charge"
+  },
+  "Unsupported configuration format/version": {
+    "en": "Unsupported configuration format/version",
+    "fr": "Format ou version de configuration non pris en charge"
+  },
+  "Unsupported input file extension": {
+    "en": "Unsupported input file extension",
+    "fr": "Extension de fichier d’entrée non prise en charge"
+  },
+  "Unsupported model format for this Tool": {
+    "en": "Unsupported model format for this Tool",
+    "fr": "Format de modèle non pris en charge par ce Tool"
+  },
+  "Unsupported output format: {}": {
+    "en": "Unsupported output format: {}",
+    "fr": "Format de sortie non pris en charge : {0}"
+  },
+  "Unsupported scale or keyframe spacing": {
+    "en": "Unsupported scale or keyframe spacing",
+    "fr": "Échelle ou espacement des images clés non pris en charge"
+  },
+  "Upload of {} failed with HTTP {}": {
+    "en": "Upload of {} failed with HTTP {}",
+    "fr": "Échec de l’envoi de {0} avec HTTP {1}"
+  },
+  "Use a GitHub repository written as owner/repository.": {
+    "en": "Use a GitHub repository written as owner/repository.",
+    "fr": "Indiquez un dépôt GitHub sous la forme propriétaire/dépôt."
+  },
+  "Use a direct public HTTPS file URL without credentials or temporary tokens.": {
+    "en": "Use a direct public HTTPS file URL without credentials or temporary tokens.",
+    "fr": "Utilisez l’URL HTTPS publique et directe d’un fichier, sans identifiants ni jetons temporaires."
+  },
+  "Use a fresh output folder for each restoration.": {
+    "en": "Use a fresh output folder for each restoration.",
+    "fr": "Utilisez un nouveau dossier de sortie pour chaque restauration."
+  },
+  "Use an HTTP(S) server address without embedded credentials or query.": {
+    "en": "Use an HTTP(S) server address without embedded credentials or query.",
+    "fr": "Utilisez une adresse de serveur HTTP(S) sans identifiants intégrés ni paramètres de requête."
+  },
+  "Use the HTTPS URL of a GitHub release ZIP.": {
+    "en": "Use the HTTPS URL of a GitHub release ZIP.",
+    "fr": "Utilisez l’URL HTTPS d’un ZIP de version GitHub."
+  },
+  "Use tile_size 0 or at least 64, and fps 0 or at least 1.": {
+    "en": "Use tile_size 0 or at least 64, and fps 0 or at least 1.",
+    "fr": "Utilisez tile_size 0 ou au moins 64, et fps 0 ou au moins 1."
+  },
+  "Video cadence disagrees with metadata": {
+    "en": "Video cadence disagrees with metadata",
+    "fr": "La cadence de la vidéo ne correspond pas aux métadonnées"
+  },
+  "Video decoding ended before its declared duration.": {
+    "en": "Video decoding ended before its declared duration.",
+    "fr": "Le décodage de la vidéo s’est terminé avant sa durée déclarée."
+  },
+  "Video ended while seeking the selected frame.": {
+    "en": "Video ended while seeking the selected frame.",
+    "fr": "La vidéo s’est terminée pendant la recherche de l’image sélectionnée."
+  },
+  "Video escapes the bundle": {
+    "en": "Video escapes the bundle",
+    "fr": "La vidéo sort du lot"
+  },
+  "Video has no usable frame count or frame rate.": {
+    "en": "Video has no usable frame count or frame rate.",
+    "fr": "La vidéo n’a pas de nombre d’images ni de fréquence d’images exploitables."
+  },
+  "Video metadata exceeds 4 MiB.": {
+    "en": "Video metadata exceeds 4 MiB.",
+    "fr": "Les métadonnées de la vidéo dépassent 4 Mio."
+  },
+  "VideoStudio needs {} GiB of scratch space for this segment.": {
+    "en": "VideoStudio needs {} GiB of scratch space for this segment.",
+    "fr": "VideoStudio a besoin de {0} Gio d’espace temporaire pour ce segment."
+  },
+  "VsrEngine used outside its context manager": {
+    "en": "VsrEngine used outside its context manager",
+    "fr": "VsrEngine utilisé en dehors de son gestionnaire de contexte"
+  },
+  "Wait for the worker to stop before exporting": {
+    "en": "Wait for the worker to stop before exporting",
+    "fr": "Attendez l’arrêt du worker avant d’exporter"
+  },
+  "Wait timeout must be positive": {
+    "en": "Wait timeout must be positive",
+    "fr": "Le délai maximal d’attente doit être positif"
+  },
+  "Waiting deadline exceeded; job may still be active": {
+    "en": "Waiting deadline exceeded; job may still be active",
+    "fr": "Délai d’attente dépassé ; la tâche est peut-être encore active"
+  },
+  "Worker already registered": {
+    "en": "Worker already registered",
+    "fr": "Worker déjà enregistré"
+  },
+  "Worker already running": {
+    "en": "Worker already running",
+    "fr": "Worker déjà en cours d’exécution"
+  },
+  "Worker exited with code {}": {
+    "en": "Worker exited with code {}",
+    "fr": "Le worker s’est arrêté avec le code {0}"
+  },
+  "Worker output must be one JSON value": {
+    "en": "Worker output must be one JSON value",
+    "fr": "La sortie du worker doit être une seule valeur JSON"
+  },
+  "Worker response deadline exceeded": {
+    "en": "Worker response deadline exceeded",
+    "fr": "Délai de réponse du worker dépassé"
+  },
+  "Workflow JSON exceeds 8 MiB.": {
+    "en": "Workflow JSON exceeds 8 MiB.",
+    "fr": "Le JSON du workflow dépasse 8 Mio."
+  },
+  "Workflow artifacts exceed the 32 GiB download limit.": {
+    "en": "Workflow artifacts exceed the 32 GiB download limit.",
+    "fr": "Les fichiers produits par le workflow dépassent la limite de téléchargement de 32 Gio."
+  },
+  "Workflow execution deadline exceeded": {
+    "en": "Workflow execution deadline exceeded",
+    "fr": "Délai maximal d’exécution du workflow dépassé"
+  },
+  "Workflow file is larger than 64 MiB": {
+    "en": "Workflow file is larger than 64 MiB",
+    "fr": "Le fichier de workflow dépasse 64 Mio"
+  },
+  "Workflow file not found: {}": {
+    "en": "Workflow file not found: {}",
+    "fr": "Fichier de workflow introuvable : {0}"
+  },
+  "Workflow graph file is missing or invalid": {
+    "en": "Workflow graph file is missing or invalid",
+    "fr": "Le fichier de graphe du workflow est manquant ou invalide"
+  },
+  "Workflow is invalid: {}": {
+    "en": "Workflow is invalid: {}",
+    "fr": "Le workflow est invalide : {0}"
+  },
+  "Workflow must be a non-empty JSON object": {
+    "en": "Workflow must be a non-empty JSON object",
+    "fr": "Le workflow doit être un objet JSON non vide"
+  },
+  "Workflow must be valid JSON.": {
+    "en": "Workflow must be valid JSON.",
+    "fr": "Le workflow doit être un JSON valide."
+  },
+  "Workflow produced more than 2048 output artifacts.": {
+    "en": "Workflow produced more than 2048 output artifacts.",
+    "fr": "Le workflow a produit plus de 2048 fichiers de sortie."
+  },
+  "Wrong Tool identity in the release.": {
+    "en": "Wrong Tool identity in the release.",
+    "fr": "Identité de Tool incorrecte dans la version publiée."
+  },
+  "XPU device {} is unavailable.": {
+    "en": "XPU device {} is unavailable.",
+    "fr": "Périphérique XPU {0} indisponible."
+  },
+  "[Errno 13] Permission denied: {}": {
+    "en": "[Errno 13] Permission denied: {}",
+    "fr": "Accès refusé : {0}"
+  },
+  "[Errno 17] File exists: {}": {
+    "en": "[Errno 17] File exists: {}",
+    "fr": "Le fichier existe déjà : {0}"
+  },
+  "[Errno 2] No such file or directory: {}": {
+    "en": "[Errno 2] No such file or directory: {}",
+    "fr": "Fichier ou dossier introuvable : {0}"
+  },
+  "[WinError 10061] No connection could be made because the target machine actively refused it": {
+    "en": "[WinError 10061] No connection could be made because the target machine actively refused it",
+    "fr": "Connexion impossible : la machine cible l’a refusée (serveur arrêté ?)"
+  },
+  "auto cannot be mixed with explicit GPU IDs": {
+    "en": "auto cannot be mixed with explicit GPU IDs",
+    "fr": "auto ne peut pas être combiné avec des ID de GPU explicites"
+  },
+  "backend must be external or embedded": {
+    "en": "backend must be external or embedded",
+    "fr": "backend doit valoir external ou embedded"
+  },
+  "bundle.json missing from the archive": {
+    "en": "bundle.json missing from the archive",
+    "fr": "bundle.json absent de l’archive"
+  },
+  "bypass_nodes is only available for workflows imported from the ComfyUI editor format": {
+    "en": "bypass_nodes is only available for workflows imported from the ComfyUI editor format",
+    "fr": "bypass_nodes n’est disponible que pour les workflows importés depuis le format de l’éditeur ComfyUI"
+  },
+  "command must be a nonempty argv list": {
+    "en": "command must be a nonempty argv list",
+    "fr": "command doit être une liste argv non vide"
+  },
+  "could not convert string to float: {}": {
+    "en": "could not convert string to float: {}",
+    "fr": "Nombre invalide : {0}"
+  },
+  "cyvr_engine.exe is not built": {
+    "en": "cyvr_engine.exe is not built",
+    "fr": "cyvr_engine.exe n’est pas compilé"
+  },
+  "ffmpeg could not read a video stream from this file: {}": {
+    "en": "ffmpeg could not read a video stream from this file: {}",
+    "fr": "ffmpeg n’a pas pu lire de flux vidéo dans ce fichier : {0}"
+  },
+  "ffmpeg decode failed ({}): {}": {
+    "en": "ffmpeg decode failed ({}): {}",
+    "fr": "Échec du décodage ffmpeg ({0}) : {1}"
+  },
+  "ffmpeg encode failed ({}): {}": {
+    "en": "ffmpeg encode failed ({}): {}",
+    "fr": "Échec de l’encodage ffmpeg ({0}) : {1}"
+  },
+  "ffmpeg encoder died: {}": {
+    "en": "ffmpeg encoder died: {}",
+    "fr": "L’encodeur ffmpeg s’est arrêté brutalement : {0}"
+  },
+  "ffmpeg failed while encoding: {}": {
+    "en": "ffmpeg failed while encoding: {}",
+    "fr": "Échec de ffmpeg pendant l’encodage : {0}"
+  },
+  "ffmpeg failed: {}": {
+    "en": "ffmpeg failed: {}",
+    "fr": "Échec de ffmpeg : {0}"
+  },
+  "ffmpeg mux failed: {}": {
+    "en": "ffmpeg mux failed: {}",
+    "fr": "Échec du multiplexage ffmpeg : {0}"
+  },
+  "ffmpeg was stopped (cancelled or timed out).": {
+    "en": "ffmpeg was stopped (cancelled or timed out).",
+    "fr": "ffmpeg a été arrêté (annulation ou délai dépassé)."
+  },
+  "ffprobe could not read this file: {}": {
+    "en": "ffprobe could not read this file: {}",
+    "fr": "ffprobe n’a pas pu lire ce fichier : {0}"
+  },
+  "ffprobe returned unreadable output: {}": {
+    "en": "ffprobe returned unreadable output: {}",
+    "fr": "ffprobe a renvoyé une sortie illisible : {0}"
+  },
+  "gsplat reconstruction requires an NVIDIA CUDA GPU. Analysis runs on CPU.": {
+    "en": "gsplat reconstruction requires an NVIDIA CUDA GPU. Analysis runs on CPU.",
+    "fr": "La reconstruction gsplat nécessite un GPU NVIDIA CUDA. L’analyse s’exécute sur le CPU."
+  },
+  "invalid literal for int() with base 10: {}": {
+    "en": "invalid literal for int() with base 10: {}",
+    "fr": "Nombre entier invalide : {0}"
+  },
+  "keep must be a boolean": {
+    "en": "keep must be a boolean",
+    "fr": "keep doit être un booléen"
+  },
+  "manageResources permission required": {
+    "en": "manageResources permission required",
+    "fr": "Autorisation manageResources requise"
+  },
+  "memory must be one of {}.": {
+    "en": "memory must be one of {}.",
+    "fr": "memory doit valoir l’une des valeurs suivantes : {0}."
+  },
+  "segment_frames must be positive": {
+    "en": "segment_frames must be positive",
+    "fr": "segment_frames doit être positif"
+  },
+  "temporary must be boolean; retention must be 1..86400 seconds": {
+    "en": "temporary must be boolean; retention must be 1..86400 seconds",
+    "fr": "temporary doit être un booléen ; retention doit être compris entre 1 et 86400 secondes"
+  },
+  "timed out": {
+    "en": "timed out",
+    "fr": "Délai dépassé"
+  },
+  "torch backend requested but CUDA is unavailable": {
+    "en": "torch backend requested but CUDA is unavailable",
+    "fr": "Moteur torch demandé, mais CUDA est indisponible"
+  },
+  "uv is missing. Install uv before repairing the private SHARP runtime.": {
+    "en": "uv is missing. Install uv before repairing the private SHARP runtime.",
+    "fr": "uv est absent. Installez uv avant de réparer le runtime privé SHARP."
+  },
+  "{} already exists": {
+    "en": "{} already exists",
+    "fr": "{0} existe déjà"
+  },
+  "{} clips need {} transitions, not {}.": {
+    "en": "{} clips need {} transitions, not {}.",
+    "fr": "{0} clips nécessitent {1} transitions, et non {2}."
+  },
+  "{} device {} is unavailable.": {
+    "en": "{} device {} is unavailable.",
+    "fr": "Périphérique {0} {1} indisponible."
+  },
+  "{} does not exist.": {
+    "en": "{} does not exist.",
+    "fr": "{0} n’existe pas."
+  },
+  "{} does not match {}": {
+    "en": "{} does not match {}",
+    "fr": "{0} ne respecte pas le format {1}"
+  },
+  "{} does not support {} on {}.": {
+    "en": "{} does not support {} on {}.",
+    "fr": "{0} ne prend pas en charge {1} sur {2}."
+  },
+  "{} exists but is not a git checkout; move it away first": {
+    "en": "{} exists but is not a git checkout; move it away first",
+    "fr": "{0} existe mais n’est pas un checkout git ; déplacez-le d’abord"
+  },
+  "{} exited with code {}. See adapter/backend.log.": {
+    "en": "{} exited with code {}. See adapter/backend.log.",
+    "fr": "{0} s’est arrêté avec le code {1}. Consultez adapter/backend.log."
+  },
+  "{} failed with exit code {}: {}": {
+    "en": "{} failed with exit code {}: {}",
+    "fr": "Échec de {0} avec le code de sortie {1} : {2}"
+  },
+  "{} has non-unique elements": {
+    "en": "{} has non-unique elements",
+    "fr": "{0} contient des éléments en double"
+  },
+  "{} is HDR or high-bit-depth (pix_fmt={}, transfer={}). RTX VSR processes 8-bit SDR only. Choose the tonemap policy to convert to SDR bt709 first, which will visibly change the grade.": {
+    "en": "{} is HDR or high-bit-depth (pix_fmt={}, transfer={}). RTX VSR processes 8-bit SDR only. Choose the tonemap policy to convert to SDR bt709 first, which will visibly change the grade.",
+    "fr": "{0} est en HDR ou en profondeur de couleur élevée (pix_fmt={1}, transfer={2}). RTX VSR ne traite que la SDR 8 bits. Choisissez la politique de tone mapping pour convertir d’abord en SDR bt709, ce qui modifiera visiblement l’étalonnage."
+  },
+  "{} is a required property": {
+    "en": "{} is a required property",
+    "fr": "Le champ {0} est obligatoire"
+  },
+  "{} is greater than or equal to the maximum of {}": {
+    "en": "{} is greater than or equal to the maximum of {}",
+    "fr": "{0} doit être strictement inférieur à {1}"
+  },
+  "{} is greater than the maximum of {}": {
+    "en": "{} is greater than the maximum of {}",
+    "fr": "{0} est supérieur au maximum ({1})"
+  },
+  "{} is less than or equal to the minimum of {}": {
+    "en": "{} is less than or equal to the minimum of {}",
+    "fr": "{0} doit être strictement supérieur à {1}"
+  },
+  "{} is less than the minimum of {}": {
+    "en": "{} is less than the minimum of {}",
+    "fr": "{0} est inférieur au minimum ({1})"
+  },
+  "{} is missing. Configure FFmpeg in Components.": {
+    "en": "{} is missing. Configure FFmpeg in Components.",
+    "fr": "{0} introuvable. Configurez FFmpeg dans Composants."
+  },
+  "{} is not a multiple of {}": {
+    "en": "{} is not a multiple of {}",
+    "fr": "{0} n’est pas un multiple de {1}"
+  },
+  "{} is not a readable .uproject file.": {
+    "en": "{} is not a readable .uproject file.",
+    "fr": "{0} n’est pas un fichier .uproject lisible."
+  },
+  "{} is not a readable image, video or audio file.": {
+    "en": "{} is not a readable image, video or audio file.",
+    "fr": "{0} n’est pas un fichier image, vidéo ou audio lisible."
+  },
+  "{} is not an Unreal scene package ({}).": {
+    "en": "{} is not an Unreal scene package ({}).",
+    "fr": "{0} n’est pas un paquet de scène Unreal ({1})."
+  },
+  "{} is not of type {}": {
+    "en": "{} is not of type {}",
+    "fr": "{0} n’est pas du type attendu : {1}"
+  },
+  "{} is not one of {}": {
+    "en": "{} is not one of {}",
+    "fr": "{0} ne fait pas partie des valeurs autorisées : {1}"
+  },
+  "{} is not readable JSON: {}": {
+    "en": "{} is not readable JSON: {}",
+    "fr": "{0} n’est pas un JSON lisible : {1}"
+  },
+  "{} is not readable.": {
+    "en": "{} is not readable.",
+    "fr": "{0} n’est pas lisible."
+  },
+  "{} is not usable on this GPU. ffmpeg lists encoders its build supports, not ones the hardware has (AV1 encode needs Ada or newer). Pick a different output format.": {
+    "en": "{} is not usable on this GPU. ffmpeg lists encoders its build supports, not ones the hardware has (AV1 encode needs Ada or newer). Pick a different output format.",
+    "fr": "{0} n’est pas utilisable sur ce GPU. ffmpeg liste les encodeurs pris en charge par sa compilation, pas ceux dont dispose le matériel (l’encodage AV1 nécessite Ada ou plus récent). Choisissez un autre format de sortie."
+  },
+  "{} is not valid JSON: {}": {
+    "en": "{} is not valid JSON: {}",
+    "fr": "{0} n’est pas un JSON valide : {1}"
+  },
+  "{} is not valid under any of the given schemas": {
+    "en": "{} is not valid under any of the given schemas",
+    "fr": "{0} ne correspond à aucun format autorisé"
+  },
+  "{} is too long": {
+    "en": "{} is too long",
+    "fr": "{0} est trop long"
+  },
+  "{} is too short": {
+    "en": "{} is too short",
+    "fr": "{0} est trop court"
+  },
+  "{} lasts {} s; H3 references must last 2 to 15 s.": {
+    "en": "{} lasts {} s; H3 references must last 2 to 15 s.",
+    "fr": "{0} dure {1} s ; les références H3 doivent durer de 2 à 15 s."
+  },
+  "{} needs an entry id.": {
+    "en": "{} needs an entry id.",
+    "fr": "{0} : un identifiant d’entrée est requis."
+  },
+  "{} needs an existing absolute path to a compatible model.": {
+    "en": "{} needs an existing absolute path to a compatible model.",
+    "fr": "{0} : indiquez le chemin absolu existant d’un modèle compatible."
+  },
+  "{} not found. In Components, install FFmpeg, add FFmpeg to PATH, or place {} in the application's bin/ folder.": {
+    "en": "{} not found. In Components, install FFmpeg, add FFmpeg to PATH, or place {} in the application's bin/ folder.",
+    "fr": "{0} introuvable. Dans Composants, installez FFmpeg, ajoutez FFmpeg au PATH ou placez {1} dans le dossier bin/ de l’application."
+  },
+  "{} processes at native resolution only; use size_mode=SCALE with scale=1.0.": {
+    "en": "{} processes at native resolution only; use size_mode=SCALE with scale=1.0.",
+    "fr": "{0} ne traite qu’en résolution native ; utilisez size_mode=SCALE avec scale=1.0."
+  },
+  "{} returned HTTP {}": {
+    "en": "{} returned HTTP {}",
+    "fr": "{0} a renvoyé HTTP {1}"
+  },
+  "{} should be non-empty": {
+    "en": "{} should be non-empty",
+    "fr": "{0} ne doit pas être vide"
+  },
+  "{}.{} requires exactly one file or value.": {
+    "en": "{}.{} requires exactly one file or value.",
+    "fr": "{0}.{1} exige exactement un fichier ou une valeur."
+  },
+  "{}: a sequence needs at least one shot.": {
+    "en": "{}: a sequence needs at least one shot.",
+    "fr": "{0} : une séquence nécessite au moins un plan."
+  },
+  "{}: choose a checkpoint that preserves image size (1x).": {
+    "en": "{}: choose a checkpoint that preserves image size (1x).",
+    "fr": "{0} : choisissez un checkpoint qui conserve la taille de l’image (1x)."
+  },
+  "{}: choose a single-image restoration or super-resolution architecture.": {
+    "en": "{}: choose a single-image restoration or super-resolution architecture.",
+    "fr": "{0} : choisissez une architecture de restauration ou de super-résolution d’image unique."
+  },
+  "{}: choose an existing .safetensors, .pth or .pt weights file.": {
+    "en": "{}: choose an existing .safetensors, .pth or .pt weights file.",
+    "fr": "{0} : choisissez un fichier de poids .safetensors, .pth ou .pt existant."
+  },
+  "{}: repeat count must be 1..100.": {
+    "en": "{}: repeat count must be 1..100.",
+    "fr": "{0} : le nombre de répétitions doit être compris entre 1 et 100."
+  },
+  "{}: the bridge expects more bytes than the file has.": {
+    "en": "{}: the bridge expects more bytes than the file has.",
+    "fr": "{0} : le pont attend plus d’octets que n’en contient le fichier."
+  },
+  "{}: the checkpoint must preserve either RGB or luminance channels.": {
+    "en": "{}: the checkpoint must preserve either RGB or luminance channels.",
+    "fr": "{0} : le checkpoint doit conserver soit les canaux RVB, soit la luminance."
+  },
+  "{}: the file must contain an image model weights dictionary.": {
+    "en": "{}: the file must contain an image model weights dictionary.",
+    "fr": "{0} : le fichier doit contenir un dictionnaire de poids de modèle d’image."
+  },
+  "{}: unsupported file type {}.": {
+    "en": "{}: unsupported file type {}.",
+    "fr": "{0} : type de fichier non pris en charge : {1}."
+  },
+  "{}: wrong digest. Run Repair again.": {
+    "en": "{}: wrong digest. Run Repair again.",
+    "fr": "{0} : empreinte incorrecte. Relancez Réparer."
+  },
+  "{}: {} does not exist.": {
+    "en": "{}: {} does not exist.",
+    "fr": "{0} : {1} n’existe pas."
+  },
+  "{}x is beyond anything useful ({}x{} -> {}x{}). Check the requested output size.": {
+    "en": "{}x is beyond anything useful ({}x{} -> {}x{}). Check the requested output size.",
+    "fr": "Un facteur de {0}x n’a aucune utilité ({1}x{2} -> {3}x{4}). Vérifiez la taille de sortie demandée."
+  }
+}

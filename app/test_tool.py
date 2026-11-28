@@ -1,6 +1,7 @@
 from contextlib import contextmanager
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import os
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
@@ -155,16 +156,17 @@ class VideoStudioTests(unittest.TestCase):
             self.assertEqual((motion['width'], motion['height'], motion['codec']), (256, 144, 'h264'))
             self.assertAlmostEqual(motion['duration'], .5, places=1)
 
-    def test_installed_h3_extract(self):
+    def test_embedded_h3_extract(self):
         if not component_command('h3', SETTINGS)[1]:
             self.skipTest('MiniMax H3 component unavailable')
         with self.runtime() as (root, runtime, actor, session):
             result = self.run_job(runtime, actor, session, 'h3_extract_frame', {'video': self.fixture(root), 'time': 0.25})
             self.assertTrue(Path(result['image']).is_file())
 
-    def test_installed_stereo_package(self):
-        if not component_command('stereo', SETTINGS)[1]:
-            self.skipTest('Stereo 3D component unavailable')
+    def test_embedded_stereo_package(self):
+        root, _ = component_command('stereo', SETTINGS)
+        if not (root / 'data/settings/engine.json').is_file():
+            self.skipTest('Install the optional depth and stereo runtime to test packing')
         with self.runtime() as (root, runtime, actor, session):
             source = self.fixture(root)
             result = self.run_job(runtime, actor, session, 'stereo_package_stereo',
@@ -197,21 +199,82 @@ class VideoStudioTests(unittest.TestCase):
             self.assertEqual((root / 'app/version').read_text(), 'old')
             self.assertEqual((root / 'data/settings.json').read_text(), 'keep')
 
-    def test_installed_cyvr_resize(self):
-        if not component_command('cyvr', SETTINGS)[1]:
-            self.skipTest('CyVR Video Enhancer component unavailable')
+    def test_embedded_nvidia_resize(self):
+        if not component_command('nvidia', SETTINGS)[1]:
+            self.skipTest('The optional RTX Video engine requires Windows')
         with self.runtime() as (root, runtime, actor, session):
-            result = self.run_job(runtime, actor, session, 'cyvr_enhance',
+            result = self.run_job(runtime, actor, session, 'enhance_nvidia',
                                   {'source': self.fixture(root), 'rtx_vsr': False,
                                    'size_mode': 'exact', 'width': 320, 'height': 192, 'format': 'prores_422'})
             self.assertEqual((result['width'], result['height'], result['codec']), (320, 192, 'prores'))
 
-    def test_installed_gaussian_analysis(self):
+    def test_embedded_gaussian_analysis(self):
         if not component_command('gaussian', SETTINGS)[1]:
-            self.skipTest('VideoToGaussian component unavailable')
+            self.skipTest('Gaussian engine unavailable')
         with self.runtime() as (root, runtime, actor, session):
             result = self.run_job(runtime, actor, session, 'gaussian_analyze_video', {'video_file': self.fixture(root)})
             self.assertTrue(Path(result['report_file']).is_file())
+
+    def test_cuda_restoration_with_two_official_checkpoints(self):
+        python = os.environ.get('VIDEOSTUDIO_TEST_RESTORATION_PYTHON')
+        directory = os.environ.get('VIDEOSTUDIO_TEST_RESTORATION_WEIGHTS')
+        if not python or not directory:
+            self.skipTest('Set the restoration interpreter and official weight directory to test CUDA')
+        weights = Path(directory).resolve()
+        config = {**SETTINGS, 'restorationPython': python}
+        child_path = os.environ.get('VIDEOSTUDIO_TEST_RESTORATION_SUPPORT')
+        inherited = {'PYTHONPATH': child_path} if child_path else {}
+        with patch('tool.load', return_value=config), patch.dict(os.environ, inherited), self.runtime() as (
+            root, runtime, actor, session
+        ):
+            devices = self.run_job(runtime, actor, session, 'inspect_restoration_devices', {})
+            self.assertTrue(any(device['backend'] == 'cuda' for device in devices['devices']))
+            source = self.fixture(root)
+            result = self.run_job(runtime, actor, session, 'restore_video_gpu', {
+                'source': source, 'artifact_model': str(weights/'006_colorCAR_DFWB_s126w7_SwinIR-M_jpeg10.pth'),
+                'upscale_model': str(weights/'realesr-general-x4v3.pth'), 'device': 'cuda',
+                'frame_limit': 8, 'batch_size': 4, 'tile_size': 128,
+            })
+            self.assertEqual((result['width'], result['height'], result['frames']), (640, 384, 8))
+            self.assertEqual([model['role'] for model in result['model_stages']], ['artifact_model', 'upscale_model'])
+            self.assertTrue(result['model_stages'][0]['external_tiling'])
+            self.assertEqual(result['device']['backend'], 'cuda')
+            self.assertGreater(result['peak_allocated_bytes'], 0)
+            probe = self.run_job(runtime, actor, session, 'probe_video', {'source': result['video_file']})
+            self.assertTrue(any(stream['codec_type'] == 'audio' for stream in probe['streams']))
+            self.assertLess(abs(probe['duration'] - 8/24), 0.06)
+            report = Path(result['report_file'])
+            self.assertEqual(json.loads(report.read_text('utf-8'))['device']['backend'], 'cuda')
+            runtime.finish_task(actor, session)
+            self.assertFalse(report.exists())
+            self.assertTrue(Path(source).exists())
+
+    def test_restoration_memory_retry_keeps_frame_order(self):
+        from io import BytesIO
+        import sys
+        from types import SimpleNamespace
+        from restoration_worker import apply_batch
+
+        plan = SimpleNamespace(batch=4, peak_batch=0)
+
+        def shrink():
+            plan.batch = 2
+            return True
+
+        def process(frames, check):
+            if len(frames) == 4:
+                raise RuntimeError('out of memory')
+            return frames
+
+        plan.shrink = shrink
+        events = []
+        pipeline = SimpleNamespace(plan=plan, apply=process,
+                                   target=SimpleNamespace(clear=lambda: events.append('cache cleared')))
+        buffer = BytesIO()
+        with patch.dict(sys.modules, {'restoration_models': SimpleNamespace(memory_error=lambda exc: True)}):
+            count = apply_batch(pipeline, b'123456', lambda: None, buffer, events.append)
+        self.assertEqual((count, buffer.getvalue(), plan.peak_batch), (6, b'123456', 2))
+        self.assertEqual(events, ['cache cleared', 2, 4, 6])
 
 
 if __name__ == '__main__':

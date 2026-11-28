@@ -1,0 +1,2377 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "1.0",
+  "id": "cy.tool.minimax_h3",
+  "name": "CyTools_MiniMaxH3",
+  "version": "0.1.0",
+  "description": "MiniMax H3-Base video+audio generation driven from a desktop application, an Unreal Engine plugin, workflows, the CLI and MCP; inference runs on Google Colab GPUs through a bridge.",
+  "vendor": "Cyberalien",
+  "author": "Cyberalien",
+  "executable": "runtime/python/Scripts/python.exe app/tool.py",
+  "categories": [
+    "video",
+    "audio",
+    "generation"
+  ],
+  "tags": [
+    "minimax",
+    "h3",
+    "text-to-video",
+    "image-to-video",
+    "reference-to-video",
+    "controlnet",
+    "unreal",
+    "colab"
+  ],
+  "capabilities": [
+    "jobs",
+    "cancellation",
+    "progress"
+  ],
+  "backends": [
+    {
+      "id": "h3-bridge",
+      "name": "MiniMax H3 GPU bridge (ComfyUI on Google Colab or a Linux GPU)",
+      "version": "1.0.0",
+      "concurrentInference": true,
+      "maxConcurrentInference": 8,
+      "models": [
+        {
+          "id": "minimax-h3-base-fl2va",
+          "name": "MiniMax H3-Base FL2VA (T2VA / first-last frame)",
+          "version": "bf92c4091e33",
+          "source": "https://huggingface.co/Comfy-Org/MiniMax-H3",
+          "license": "MiniMax H3 Community License Agreement",
+          "location": "Remote",
+          "runsLocally": false,
+          "precisions": [
+            "bf16",
+            "pruned_bf16",
+            "int8",
+            "pruned_int8",
+            "pruned_fp8"
+          ],
+          "capabilities": [
+            "t2va",
+            "fl2va",
+            "timed-guides"
+          ]
+        },
+        {
+          "id": "minimax-h3-base-ref2va",
+          "name": "MiniMax H3-Base Ref2VA (omni-reference)",
+          "version": "bf92c4091e33",
+          "source": "https://huggingface.co/Comfy-Org/MiniMax-H3",
+          "license": "MiniMax H3 Community License Agreement",
+          "location": "Remote",
+          "runsLocally": false,
+          "precisions": [
+            "bf16",
+            "pruned_bf16",
+            "int8",
+            "pruned_int8",
+            "pruned_fp8"
+          ],
+          "capabilities": [
+            "ref2va",
+            "controlnet-union",
+            "timed-guides"
+          ]
+        }
+      ],
+      "platforms": [
+        {
+          "os": "Windows",
+          "architecture": "x64",
+          "status": "Experimental",
+          "computeBackends": [
+            "CPU"
+          ],
+          "notes": "Client of a remote bridge. GPU host: Google Colab or Linux x64 + NVIDIA CUDA running app/colab/h3_bridge. Graphs checked against ComfyUI v0.37.0 validation; no GPU generation executed by this build yet."
+        },
+        {
+          "os": "Linux",
+          "architecture": "x64",
+          "status": "Experimental",
+          "computeBackends": [
+            "CPU"
+          ],
+          "notes": "Client of a remote bridge. GPU host: Google Colab or Linux x64 + NVIDIA CUDA running app/colab/h3_bridge. Graphs checked against ComfyUI v0.37.0 validation; no GPU generation executed by this build yet."
+        }
+      ]
+    }
+  ],
+  "platforms": [
+    {
+      "os": "Windows",
+      "architecture": "x64",
+      "status": "Experimental",
+      "computeBackends": [
+        "CPU"
+      ],
+      "notes": "The desktop Tool is light: generation runs on the GPU bridge (Google Colab or any Linux NVIDIA machine running app/colab/h3_bridge). Nothing heavy runs on this computer."
+    },
+    {
+      "os": "Linux",
+      "architecture": "x64",
+      "status": "Experimental",
+      "computeBackends": [
+        "CPU"
+      ],
+      "notes": "Launcher script provided, not executed on Linux."
+    }
+  ],
+  "interfaces": [
+    "Native",
+    "CLI",
+    "JSONL",
+    "HTTP",
+    "MCP",
+    "ImGui"
+  ],
+  "runtimeRequirements": [],
+  "concurrency": {
+    "policy": "Concurrent",
+    "maxWorkers": 4
+  },
+  "operations": [
+    {
+      "id": "generate_video",
+      "name": "Generate video (MiniMax H3-Base)",
+      "description": "Generate a 4-15 s video with its stereo sound on the GPU bridge: text only (T2VA), from a first and/or last frame (FL2VA), from references (Ref2VA), with timed guides and an optional ControlNet video. Local files are uploaded automatically; the result MP4 and its last frame are returned.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string",
+            "enum": [
+              "t2va",
+              "fl2va",
+              "ref2va"
+            ],
+            "default": "t2va",
+            "x-cy-kind": "Enum",
+            "description": "t2va = text only; fl2va = first and/or last frame (set automatically when a frame is given); ref2va = omni-reference (set automatically when references or a control video are given)."
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60000,
+            "x-cy-kind": "MultilineString",
+            "description": "What happens, shot by shot. H3 follows its prompt guide best: integrated_multimodal_description / overall_soundscape / non_diegetic_music; dialogue as <d>[English] line</d>."
+          },
+          "duration": {
+            "type": "number",
+            "minimum": 4.0,
+            "maximum": 15.0,
+            "default": 5,
+            "x-cy-kind": "Float",
+            "description": "Seconds (4-15). Snapped up to the 17k+5 frame grid at 24 fps."
+          },
+          "aspect": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "21:9",
+              "16:9",
+              "4:3",
+              "1:1",
+              "3:4",
+              "9:16"
+            ],
+            "default": "auto",
+            "x-cy-kind": "Enum",
+            "description": "auto follows the first/last frame, else 16:9."
+          },
+          "short_edge": {
+            "type": "integer",
+            "minimum": 256,
+            "maximum": 1440,
+            "multipleOf": 32,
+            "default": 768,
+            "x-cy-kind": "Integer",
+            "description": "Short edge in pixels. 768 is the trained size; 544 is about 2x faster for drafts."
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 256,
+            "maximum": 2560,
+            "multipleOf": 32,
+            "x-cy-kind": "Integer",
+            "x-cy-ui": {
+              "advanced": true
+            },
+            "description": "Explicit width (with height), overrides aspect/short_edge."
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 256,
+            "maximum": 2560,
+            "multipleOf": 32,
+            "x-cy-kind": "Integer",
+            "x-cy-ui": {
+              "advanced": true
+            },
+            "description": "Explicit height (with width)."
+          },
+          "seed": {
+            "type": "integer",
+            "minimum": -1,
+            "maximum": 9007199254740991,
+            "default": -1,
+            "x-cy-kind": "Seed",
+            "description": "-1 draws a random seed (reported in the outputs)."
+          },
+          "steps": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "x-cy-kind": "Integer",
+            "description": "Denoising steps. Default 20 (base), 4 or 8 with a turbo LoRA."
+          },
+          "sampler": {
+            "type": "string",
+            "enum": [
+              "res_multistep",
+              "euler",
+              "euler_ancestral",
+              "dpmpp_2m",
+              "uni_pc",
+              "lcm"
+            ],
+            "default": "res_multistep",
+            "x-cy-kind": "Enum",
+            "x-cy-ui": {
+              "advanced": true
+            },
+            "description": "ComfyUI sampler (templates use res_multistep)."
+          },
+          "scheduler": {
+            "type": "string",
+            "enum": [
+              "simple",
+              "normal",
+              "beta",
+              "linear_quadratic",
+              "sgm_uniform"
+            ],
+            "default": "simple",
+            "x-cy-kind": "Enum",
+            "x-cy-ui": {
+              "advanced": true
+            },
+            "description": "Sigma schedule."
+          },
+          "shift_video": {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 100,
+            "x-cy-kind": "Float",
+            "x-cy-ui": {
+              "advanced": true
+            },
+            "description": "Video sigma shift (checkpoint default 12)."
+          },
+          "shift_audio": {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 100,
+            "x-cy-kind": "Float",
+            "x-cy-ui": {
+              "advanced": true
+            },
+            "description": "Audio sigma shift (checkpoint default 3)."
+          },
+          "first_frame": {
+            "type": "string",
+            "x-cy-kind": "Image",
+            "description": "Image the video starts from (FL2VA). Absolute paths are imported automatically.",
+            "maxLength": 4096
+          },
+          "last_frame": {
+            "type": "string",
+            "x-cy-kind": "Image",
+            "description": "Image the video ends on (FL2VA).",
+            "maxLength": 4096
+          },
+          "guides": {
+            "type": "array",
+            "maxItems": 16,
+            "x-cy-kind": "Array",
+            "description": "Timed anchors: an image, a short clip, an audio clip or a clip with its sound pinned at a time of the video (negative times count from the end).",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "file"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "image",
+                    "video",
+                    "audio",
+                    "video_audio"
+                  ],
+                  "default": "image"
+                },
+                "file": {
+                  "type": "string",
+                  "x-cy-kind": "File",
+                  "description": "Guide file.",
+                  "maxLength": 4096
+                },
+                "time": {
+                  "type": "number",
+                  "minimum": -15,
+                  "maximum": 15,
+                  "default": 0
+                },
+                "frame": {
+                  "type": "integer",
+                  "minimum": -400,
+                  "maximum": 400
+                }
+              }
+            }
+          },
+          "references": {
+            "type": "object",
+            "additionalProperties": false,
+            "x-cy-kind": "Object",
+            "description": "Ref2VA references, in the order the prompt names them (<Picture 1>, <Video 1>, <Audio 1>): at most 9 images, 3 videos, 3 audio clips, 12 files in total.",
+            "properties": {
+              "images": {
+                "type": "array",
+                "maxItems": 9,
+                "items": {
+                  "type": "string",
+                  "x-cy-kind": "Image",
+                  "description": "Reference image.",
+                  "maxLength": 4096
+                }
+              },
+              "videos": {
+                "type": "array",
+                "maxItems": 3,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "file"
+                  ],
+                  "properties": {
+                    "file": {
+                      "type": "string",
+                      "x-cy-kind": "Video",
+                      "description": "Reference video (2-15 s, re-timed to 24 fps).",
+                      "maxLength": 4096
+                    },
+                    "with_audio": {
+                      "type": "boolean",
+                      "default": true
+                    }
+                  }
+                }
+              },
+              "audios": {
+                "type": "array",
+                "maxItems": 3,
+                "items": {
+                  "type": "string",
+                  "x-cy-kind": "Audio",
+                  "description": "Reference audio (2-15 s).",
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "ref_image_size": {
+            "type": "string",
+            "enum": [
+              "match",
+              "max"
+            ],
+            "default": "match",
+            "x-cy-kind": "Enum",
+            "x-cy-ui": {
+              "advanced": true
+            },
+            "description": "match = reference images at the canvas area; max = up to 2048 px."
+          },
+          "control": {
+            "type": "object",
+            "additionalProperties": false,
+            "x-cy-kind": "Object",
+            "description": "Fun ControlNet Union: guide the motion with a depth, pose, HED, MLSD or Canny video (or colour video + preprocess canny), or inpaint with a mask video.",
+            "properties": {
+              "video": {
+                "type": "string",
+                "x-cy-kind": "Video",
+                "description": "Control video (resized to the canvas, 24 fps).",
+                "maxLength": 4096
+              },
+              "preprocess": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "canny"
+                ],
+                "default": "none"
+              },
+              "canny_low": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 0.99,
+                "default": 0.4
+              },
+              "canny_high": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 0.99,
+                "default": 0.8
+              },
+              "strength": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10,
+                "default": 1.0
+              },
+              "start": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0.0
+              },
+              "end": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 1.0
+              },
+              "mask": {
+                "type": "string",
+                "x-cy-kind": "Video",
+                "description": "Inpainting mask video (white = regenerate).",
+                "maxLength": 4096
+              },
+              "source_video": {
+                "type": "string",
+                "x-cy-kind": "Video",
+                "description": "Video behind the mask.",
+                "maxLength": 4096
+              },
+              "version": {
+                "type": "string",
+                "enum": [
+                  "2.0",
+                  "1.0"
+                ],
+                "default": "2.0"
+              }
+            }
+          },
+          "acceleration": {
+            "type": "string",
+            "enum": [
+              "none",
+              "turbo4",
+              "turbo8"
+            ],
+            "default": "none",
+            "x-cy-kind": "Enum",
+            "description": "none = H3-Base as released; turbo4/turbo8 = lightx2v distillation LoRAs."
+          },
+          "loras": {
+            "type": "array",
+            "maxItems": 8,
+            "x-cy-kind": "Array",
+            "x-cy-ui": {
+              "advanced": true
+            },
+            "description": "Extra LoRA files present in the bridge LoRA folder.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "strength": {
+                  "type": "number",
+                  "minimum": -4,
+                  "maximum": 4,
+                  "default": 1.0
+                }
+              }
+            }
+          },
+          "precision": {
+            "type": "object",
+            "additionalProperties": false,
+            "x-cy-kind": "Object",
+            "x-cy-ui": {
+              "advanced": true
+            },
+            "description": "Weights precision; auto follows the GPU profile of the bridge.",
+            "properties": {
+              "transformer": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "bf16",
+                  "pruned_bf16",
+                  "int8",
+                  "pruned_int8",
+                  "pruned_fp8"
+                ],
+                "default": "auto"
+              },
+              "text_encoder": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "bf16",
+                  "int8",
+                  "nvfp4"
+                ],
+                "default": "auto"
+              },
+              "video_vae": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "fp16",
+                  "int8"
+                ],
+                "default": "auto"
+              }
+            }
+          },
+          "text_encoder_device": {
+            "type": "string",
+            "enum": [
+              "default",
+              "cpu"
+            ],
+            "default": "default",
+            "x-cy-kind": "Enum",
+            "x-cy-ui": {
+              "advanced": true
+            },
+            "description": "cpu keeps the 32B text encoder off small GPUs (slow)."
+          },
+          "crf": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 51,
+            "x-cy-kind": "Float",
+            "x-cy-ui": {
+              "advanced": true
+            },
+            "description": "H.264 quality of the output (lower = better). Empty = ComfyUI default."
+          },
+          "connection": {
+            "type": "string",
+            "maxLength": 64,
+            "x-cy-kind": "String",
+            "x-cy-ui": {
+              "advanced": true
+            },
+            "description": "Named bridge connection; empty = default connection."
+          },
+          "output_name": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "x-cy-kind": "String",
+            "x-cy-ui": {
+              "advanced": true
+            },
+            "description": "File name of the result inside the job."
+          }
+        },
+        "required": [
+          "prompt"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "video": {
+            "type": "string",
+            "x-cy-kind": "Video"
+          },
+          "lastFrame": {
+            "type": "string"
+          },
+          "task": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "seed": {
+            "type": "integer"
+          },
+          "steps": {
+            "type": "integer"
+          },
+          "width": {
+            "type": "integer"
+          },
+          "height": {
+            "type": "integer"
+          },
+          "frames": {
+            "type": "integer"
+          },
+          "duration": {
+            "type": "number"
+          },
+          "fps": {
+            "type": "integer"
+          },
+          "gpu": {
+            "type": "string"
+          },
+          "generationSeconds": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "samplingSeconds": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "bridgeJobId": {
+            "type": "string"
+          },
+          "connection": {
+            "type": "string"
+          },
+          "models": {
+            "type": "object"
+          },
+          "precision": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "video",
+          "task",
+          "seed",
+          "width",
+          "height",
+          "frames",
+          "duration"
+        ]
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912,
+        "diskBytes": 2147483648
+      },
+      "supportedBackends": [
+        "h3-bridge"
+      ],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true
+    },
+    {
+      "id": "run_workflow",
+      "name": "Run a workflow",
+      "description": "Run a workflow (JSON file path, a name from data/workflows, or an inline object): chained generations, frame extraction, trims and concatenation, as one job.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workflow": {
+            "type": [
+              "string",
+              "object"
+            ],
+            "x-cy-kind": "File",
+            "description": "Workflow file (absolute path or name in data/workflows) or object."
+          },
+          "inputs": {
+            "type": "object",
+            "x-cy-kind": "Object",
+            "description": "Values of the workflow inputs."
+          },
+          "connection": {
+            "type": "string",
+            "maxLength": 64,
+            "x-cy-kind": "String",
+            "x-cy-ui": {
+              "advanced": true
+            },
+            "description": "Named bridge connection; empty = default connection."
+          }
+        },
+        "required": [
+          "workflow"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "video": {
+            "type": "string",
+            "x-cy-kind": "Video"
+          },
+          "image": {
+            "type": "string"
+          },
+          "lastFrame": {
+            "type": "string"
+          },
+          "output": {
+            "type": "string"
+          },
+          "steps": {
+            "type": "object"
+          },
+          "report": {
+            "type": "string"
+          },
+          "workflowFile": {
+            "type": "string"
+          },
+          "scene": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "output",
+          "steps",
+          "report"
+        ]
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912,
+        "diskBytes": 2147483648
+      },
+      "supportedBackends": [
+        "h3-bridge"
+      ],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true
+    },
+    {
+      "id": "generate_from_unreal_scene",
+      "name": "Generate from an Unreal scene",
+      "description": "Turn a scene package exported by the CyMiniMaxH3 Unreal plugin (scene.json + renders) into a workflow and run it: one generation per shot, camera path and dialogue written into the prompts, keyframes and control passes from the scene, then one film.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scene": {
+            "type": "string",
+            "x-cy-kind": "Directory",
+            "maxLength": 4096,
+            "description": "Folder (or scene.json) exported by the Unreal plugin."
+          },
+          "shots": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only these shot ids."
+          },
+          "chain": {
+            "type": "boolean",
+            "description": "Start each shot from the previous generated last frame."
+          },
+          "transition": {
+            "type": "string",
+            "enum": [
+              "cut",
+              "crossfade"
+            ]
+          },
+          "use_interpretation": {
+            "type": "boolean",
+            "default": true,
+            "description": "Use the prompts of interpretation.json (rules, LLM rewrite or your edits) when it matches this export."
+          },
+          "rewrite": {
+            "type": "string",
+            "enum": [
+              "none",
+              "llm"
+            ],
+            "default": "none",
+            "description": "none = rules only; llm = rewrite the rules text with an LLM (checked)."
+          },
+          "provider": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "LLM provider id (list_llm_providers); empty = the one chosen in the application."
+          },
+          "model": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "transport": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "instructions": {
+            "type": "string",
+            "maxLength": 4000,
+            "x-cy-kind": "MultilineString",
+            "description": "Extra direction for the rewrite (tone, genre, era...)."
+          },
+          "memory": {
+            "type": "string",
+            "enum": [
+              "off",
+              "references",
+              "references_first_frame"
+            ],
+            "description": "Spatial memory: reuse frames of earlier shots that saw the same place as references (and as first frame when the camera returns to almost the same framing). Default from scene.json, else references."
+          },
+          "memory_max_refs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9
+          },
+          "memory_threshold": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1.5
+          },
+          "memory_characters": {
+            "type": "boolean",
+            "description": "Reuse the best earlier view of characters without a reference image."
+          },
+          "memory_interval": {
+            "type": "number",
+            "minimum": 0.25,
+            "maximum": 5,
+            "description": "Seconds between remembered frames."
+          },
+          "connection": {
+            "type": "string",
+            "maxLength": 64,
+            "x-cy-kind": "String",
+            "x-cy-ui": {
+              "advanced": true
+            },
+            "description": "Named bridge connection; empty = default connection."
+          }
+        },
+        "required": [
+          "scene"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "video": {
+            "type": "string",
+            "x-cy-kind": "Video"
+          },
+          "image": {
+            "type": "string"
+          },
+          "lastFrame": {
+            "type": "string"
+          },
+          "output": {
+            "type": "string"
+          },
+          "steps": {
+            "type": "object"
+          },
+          "report": {
+            "type": "string"
+          },
+          "workflowFile": {
+            "type": "string"
+          },
+          "scene": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "output",
+          "steps",
+          "report"
+        ]
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912,
+        "diskBytes": 2147483648
+      },
+      "supportedBackends": [
+        "h3-bridge"
+      ],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true
+    },
+    {
+      "id": "generate_film",
+      "name": "Generate a multi-segment film",
+      "description": "Generate a whole film planned by CyTools Storyboard (film.json): one MiniMax H3 segment per panel, each starting on the previous segment's last frames so places, characters, light and sound continue across cuts (Timeline Director Drift-Control), rendered segment by segment to disk on the GPU. Unchanged segments of earlier runs of the same film are reused: an interrupted film resumes, an edited segment re-samples only itself and what follows.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "film": {
+            "type": "string",
+            "x-cy-kind": "File",
+            "maxLength": 4096,
+            "description": "film.json exported by CyTools Storyboard (or its folder); its pictures sit next to it."
+          },
+          "model": {
+            "type": "string",
+            "enum": [
+              "community_turbo8",
+              "official"
+            ],
+            "default": "community_turbo8",
+            "description": "community_turbo8: MATLOWAI fused turbo int8 transformer (8 steps, int8 GPUs); official: Comfy-Org Ref2VA transformer at the profile precision (20 steps)."
+          },
+          "steps": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 100,
+            "description": "Default 8 (turbo) or 20."
+          },
+          "sampler": {
+            "type": "string",
+            "enum": [
+              "res_multistep",
+              "euler",
+              "euler_ancestral",
+              "dpmpp_2m",
+              "uni_pc",
+              "lcm"
+            ]
+          },
+          "scheduler": {
+            "type": "string",
+            "enum": [
+              "simple",
+              "normal",
+              "beta",
+              "linear_quadratic",
+              "sgm_uniform"
+            ]
+          },
+          "seed": {
+            "type": "integer",
+            "minimum": -1,
+            "maximum": 9007199254740991,
+            "default": -1,
+            "description": "-1 = random."
+          },
+          "segment_seeds": {
+            "type": [
+              "object",
+              "string"
+            ],
+            "description": "Other seeds for some segments: {\"3\": 1234} or \"3:1234, 5:99\"; the following segments are re-sampled."
+          },
+          "second_pass": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "SelfLift two-stage sampling; null = from the film."
+          },
+          "second_pass_high_steps": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99
+          },
+          "acceleration": {
+            "type": "string",
+            "enum": [
+              "none",
+              "turbo4"
+            ],
+            "description": "Official model only."
+          },
+          "precision": {
+            "type": "object",
+            "properties": {
+              "transformer": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "bf16",
+                  "pruned_bf16",
+                  "int8",
+                  "pruned_int8",
+                  "pruned_fp8"
+                ]
+              },
+              "text_encoder": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "bf16",
+                  "int8",
+                  "nvfp4"
+                ]
+              },
+              "video_vae": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "fp16",
+                  "int8"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "text_encoder_device": {
+            "type": "string",
+            "enum": [
+              "default",
+              "cpu"
+            ]
+          },
+          "continue_audio": {
+            "type": "boolean",
+            "default": true,
+            "description": "Carry the sound across seams."
+          },
+          "ref_image_size": {
+            "type": "string",
+            "enum": [
+              "match",
+              "max"
+            ]
+          },
+          "reuse": {
+            "type": "boolean",
+            "default": true,
+            "description": "Reuse the unchanged finished segments of earlier runs of this film on the GPU machine (resume, re-take)."
+          },
+          "lossless": {
+            "type": "boolean",
+            "default": false,
+            "description": "Also download film_lossless.mkv (FFV1 + PCM, large)."
+          },
+          "film_name": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "Name of the film on the GPU machine (default: title); runs of the same name share their segments."
+          },
+          "connection": {
+            "type": "string",
+            "maxLength": 64,
+            "x-cy-kind": "String",
+            "x-cy-ui": {
+              "advanced": true
+            },
+            "description": "Named bridge connection; empty = default connection."
+          },
+          "output_name": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "x-cy-kind": "String",
+            "x-cy-ui": {
+              "advanced": true
+            },
+            "description": "File name of the result inside the job."
+          }
+        },
+        "required": [
+          "film"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "video": {
+            "type": "string",
+            "x-cy-kind": "Video"
+          },
+          "lossless": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "film": {
+            "type": "string"
+          },
+          "width": {
+            "type": "integer"
+          },
+          "height": {
+            "type": "integer"
+          },
+          "frames": {
+            "type": "integer"
+          },
+          "duration": {
+            "type": "number"
+          },
+          "fps": {
+            "type": "integer"
+          },
+          "segments": {
+            "type": "integer"
+          },
+          "reusedSegments": {
+            "type": "integer"
+          },
+          "segmentSeconds": {
+            "type": "array"
+          },
+          "seed": {
+            "type": "integer"
+          },
+          "segmentSeeds": {
+            "type": "object"
+          },
+          "model": {
+            "type": "string"
+          },
+          "steps": {
+            "type": "integer"
+          },
+          "gpu": {
+            "type": "string"
+          },
+          "generationSeconds": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "bridgeJobId": {
+            "type": "string"
+          },
+          "connection": {
+            "type": "string"
+          },
+          "remoteRunFolder": {
+            "type": "string"
+          },
+          "models": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "video",
+          "frames"
+        ]
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912,
+        "diskBytes": 2147483648
+      },
+      "supportedBackends": [
+        "h3-bridge"
+      ],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true
+    },
+    {
+      "id": "validate_film",
+      "name": "Check a multi-segment film",
+      "description": "Check a film.json with the same rules as the GPU side (segment windows on the 5 + 17n grid, overlaps, pictures) and summarise it: segments, real durations, prompts, estimated time. Uploads nothing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "film": {
+            "type": "string",
+            "x-cy-kind": "File",
+            "maxLength": 4096,
+            "description": "film.json exported by CyTools Storyboard (or its folder); its pictures sit next to it."
+          },
+          "model": {
+            "type": "string",
+            "enum": [
+              "community_turbo8",
+              "official"
+            ],
+            "default": "community_turbo8",
+            "description": "community_turbo8: MATLOWAI fused turbo int8 transformer (8 steps, int8 GPUs); official: Comfy-Org Ref2VA transformer at the profile precision (20 steps)."
+          },
+          "steps": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 100,
+            "description": "Default 8 (turbo) or 20."
+          },
+          "sampler": {
+            "type": "string",
+            "enum": [
+              "res_multistep",
+              "euler",
+              "euler_ancestral",
+              "dpmpp_2m",
+              "uni_pc",
+              "lcm"
+            ]
+          },
+          "scheduler": {
+            "type": "string",
+            "enum": [
+              "simple",
+              "normal",
+              "beta",
+              "linear_quadratic",
+              "sgm_uniform"
+            ]
+          },
+          "seed": {
+            "type": "integer",
+            "minimum": -1,
+            "maximum": 9007199254740991,
+            "default": -1,
+            "description": "-1 = random."
+          },
+          "segment_seeds": {
+            "type": [
+              "object",
+              "string"
+            ],
+            "description": "Other seeds for some segments: {\"3\": 1234} or \"3:1234, 5:99\"; the following segments are re-sampled."
+          },
+          "second_pass": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "SelfLift two-stage sampling; null = from the film."
+          },
+          "second_pass_high_steps": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99
+          },
+          "acceleration": {
+            "type": "string",
+            "enum": [
+              "none",
+              "turbo4"
+            ],
+            "description": "Official model only."
+          },
+          "precision": {
+            "type": "object",
+            "properties": {
+              "transformer": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "bf16",
+                  "pruned_bf16",
+                  "int8",
+                  "pruned_int8",
+                  "pruned_fp8"
+                ]
+              },
+              "text_encoder": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "bf16",
+                  "int8",
+                  "nvfp4"
+                ]
+              },
+              "video_vae": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "fp16",
+                  "int8"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "text_encoder_device": {
+            "type": "string",
+            "enum": [
+              "default",
+              "cpu"
+            ]
+          },
+          "continue_audio": {
+            "type": "boolean",
+            "default": true,
+            "description": "Carry the sound across seams."
+          },
+          "ref_image_size": {
+            "type": "string",
+            "enum": [
+              "match",
+              "max"
+            ]
+          },
+          "reuse": {
+            "type": "boolean",
+            "default": true,
+            "description": "Reuse the unchanged finished segments of earlier runs of this film on the GPU machine (resume, re-take)."
+          },
+          "film_name": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "Name of the film on the GPU machine (default: title); runs of the same name share their segments."
+          }
+        },
+        "required": [
+          "film"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "film": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "width": {
+            "type": "integer"
+          },
+          "height": {
+            "type": "integer"
+          },
+          "frames": {
+            "type": "integer"
+          },
+          "duration": {
+            "type": "number"
+          },
+          "segments": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "model": {
+            "type": "string"
+          },
+          "steps": {
+            "type": "integer"
+          },
+          "secondPass": {
+            "type": "boolean"
+          },
+          "estimatedSeconds": {
+            "type": "integer"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "segments"
+        ]
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912,
+        "diskBytes": 2147483648
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": false
+    },
+    {
+      "id": "spatial_memory",
+      "name": "Spatial memory of a level",
+      "description": "List, pin, unpin, delete or clear the frames and character views remembered for a project and level. Remembered frames are reused as references when a later shot sees the same place.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scene": {
+            "type": "string",
+            "x-cy-kind": "Directory",
+            "maxLength": 4096,
+            "description": "A scene package of the level (its project and level are used)."
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "list",
+              "pin",
+              "unpin",
+              "delete",
+              "clear"
+            ],
+            "default": "list"
+          },
+          "entry": {
+            "type": "string",
+            "description": "Entry id for pin/unpin/delete."
+          },
+          "place": {
+            "type": "string",
+            "description": "For clear: only frames showing this actor/location id."
+          }
+        },
+        "required": [
+          "scene"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "root": {
+            "type": "string"
+          },
+          "frames": {
+            "type": "integer"
+          },
+          "characters": {
+            "type": "integer"
+          },
+          "pinned": {
+            "type": "integer"
+          },
+          "entries": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "entries"
+        ]
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912,
+        "diskBytes": 2147483648
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": false
+    },
+    {
+      "id": "interpret_unreal_scene",
+      "name": "Interpret an Unreal blocking",
+      "description": "Read a scene package and write, per shot, what the schematic blocking means: layout (where set pieces and characters are in the frame, how far) and a timeline of events (enters, walks towards/away/across, stops, turns, leaves), the camera motion, dialogue, in the MiniMax H3 prompt layout. Rules first; rewrite=\"llm\" asks an LLM to turn it into fluent prose, then checks that sections, dialogue, labels and cut times are intact (falls back to the rules text otherwise). Saves interpretation.json next to scene.json; prompts edited by the user are kept. No generation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scene": {
+            "type": "string",
+            "x-cy-kind": "Directory",
+            "maxLength": 4096,
+            "description": "Folder (or scene.json) exported by the Unreal plugin."
+          },
+          "shots": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reset_edits": {
+            "type": "boolean",
+            "default": false,
+            "description": "Discard the prompts edited by hand and write them again."
+          },
+          "rewrite": {
+            "type": "string",
+            "enum": [
+              "none",
+              "llm"
+            ],
+            "default": "none",
+            "description": "none = rules only; llm = rewrite the rules text with an LLM (checked)."
+          },
+          "provider": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "LLM provider id (list_llm_providers); empty = the one chosen in the application."
+          },
+          "model": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "transport": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "instructions": {
+            "type": "string",
+            "maxLength": 4000,
+            "x-cy-kind": "MultilineString",
+            "description": "Extra direction for the rewrite (tone, genre, era...)."
+          }
+        },
+        "required": [
+          "scene"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "scene": {
+            "type": "string"
+          },
+          "interpretation": {
+            "type": "string"
+          },
+          "shots": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "shots"
+        ]
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912,
+        "diskBytes": 2147483648
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true
+    },
+    {
+      "id": "edit_scene_prompt",
+      "name": "Edit the prompt of an Unreal shot",
+      "description": "Replace the prompt that will be used for one shot of a scene package; later interpretations keep it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scene": {
+            "type": "string",
+            "x-cy-kind": "Directory",
+            "maxLength": 4096
+          },
+          "shot": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60000,
+            "x-cy-kind": "MultilineString"
+          }
+        },
+        "required": [
+          "scene",
+          "shot",
+          "prompt"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "shots": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "shots"
+        ]
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912,
+        "diskBytes": 2147483648
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": false
+    },
+    {
+      "id": "list_llm_providers",
+      "name": "List LLM providers",
+      "description": "Providers available for the prompt rewrite, with their availability on this machine.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "detect": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "providers": {
+            "type": "array"
+          },
+          "settings": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "providers"
+        ]
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912,
+        "diskBytes": 2147483648
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": false
+    },
+    {
+      "id": "validate_request",
+      "name": "Check a generation request",
+      "description": "Normalise a generation request exactly as the GPU side will (canvas, frame count, task), and, when a bridge is reachable, list missing model files and an estimated duration. Uploads nothing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string",
+            "enum": [
+              "t2va",
+              "fl2va",
+              "ref2va"
+            ],
+            "default": "t2va",
+            "x-cy-kind": "Enum",
+            "description": "t2va = text only; fl2va = first and/or last frame (set automatically when a frame is given); ref2va = omni-reference (set automatically when references or a control video are given)."
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60000,
+            "x-cy-kind": "MultilineString",
+            "description": "What happens, shot by shot. H3 follows its prompt guide best: integrated_multimodal_description / overall_soundscape / non_diegetic_music; dialogue as <d>[English] line</d>."
+          },
+          "duration": {
+            "type": "number",
+            "minimum": 4.0,
+            "maximum": 15.0,
+            "default": 5,
+            "x-cy-kind": "Float",
+            "description": "Seconds (4-15). Snapped up to the 17k+5 frame grid at 24 fps."
+          },
+          "aspect": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "21:9",
+              "16:9",
+              "4:3",
+              "1:1",
+              "3:4",
+              "9:16"
+            ],
+            "default": "auto",
+            "x-cy-kind": "Enum",
+            "description": "auto follows the first/last frame, else 16:9."
+          },
+          "short_edge": {
+            "type": "integer",
+            "minimum": 256,
+            "maximum": 1440,
+            "multipleOf": 32,
+            "default": 768,
+            "x-cy-kind": "Integer",
+            "description": "Short edge in pixels. 768 is the trained size; 544 is about 2x faster for drafts."
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 256,
+            "maximum": 2560,
+            "multipleOf": 32,
+            "x-cy-kind": "Integer",
+            "x-cy-ui": {
+              "advanced": true
+            },
+            "description": "Explicit width (with height), overrides aspect/short_edge."
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 256,
+            "maximum": 2560,
+            "multipleOf": 32,
+            "x-cy-kind": "Integer",
+            "x-cy-ui": {
+              "advanced": true
+            },
+            "description": "Explicit height (with width)."
+          },
+          "seed": {
+            "type": "integer",
+            "minimum": -1,
+            "maximum": 9007199254740991,
+            "default": -1,
+            "x-cy-kind": "Seed",
+            "description": "-1 draws a random seed (reported in the outputs)."
+          },
+          "steps": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "x-cy-kind": "Integer",
+            "description": "Denoising steps. Default 20 (base), 4 or 8 with a turbo LoRA."
+          },
+          "sampler": {
+            "type": "string",
+            "enum": [
+              "res_multistep",
+              "euler",
+              "euler_ancestral",
+              "dpmpp_2m",
+              "uni_pc",
+              "lcm"
+            ],
+            "default": "res_multistep",
+            "x-cy-kind": "Enum",
+            "x-cy-ui": {
+              "advanced": true
+            },
+            "description": "ComfyUI sampler (templates use res_multistep)."
+          },
+          "scheduler": {
+            "type": "string",
+            "enum": [
+              "simple",
+              "normal",
+              "beta",
+              "linear_quadratic",
+              "sgm_uniform"
+            ],
+            "default": "simple",
+            "x-cy-kind": "Enum",
+            "x-cy-ui": {
+              "advanced": true
+            },
+            "description": "Sigma schedule."
+          },
+          "shift_video": {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 100,
+            "x-cy-kind": "Float",
+            "x-cy-ui": {
+              "advanced": true
+            },
+            "description": "Video sigma shift (checkpoint default 12)."
+          },
+          "shift_audio": {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 100,
+            "x-cy-kind": "Float",
+            "x-cy-ui": {
+              "advanced": true
+            },
+            "description": "Audio sigma shift (checkpoint default 3)."
+          },
+          "first_frame": {
+            "type": "string",
+            "x-cy-kind": "Image",
+            "description": "Image the video starts from (FL2VA). Absolute paths are imported automatically.",
+            "maxLength": 4096
+          },
+          "last_frame": {
+            "type": "string",
+            "x-cy-kind": "Image",
+            "description": "Image the video ends on (FL2VA).",
+            "maxLength": 4096
+          },
+          "guides": {
+            "type": "array",
+            "maxItems": 16,
+            "x-cy-kind": "Array",
+            "description": "Timed anchors: an image, a short clip, an audio clip or a clip with its sound pinned at a time of the video (negative times count from the end).",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "file"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "image",
+                    "video",
+                    "audio",
+                    "video_audio"
+                  ],
+                  "default": "image"
+                },
+                "file": {
+                  "type": "string",
+                  "x-cy-kind": "File",
+                  "description": "Guide file.",
+                  "maxLength": 4096
+                },
+                "time": {
+                  "type": "number",
+                  "minimum": -15,
+                  "maximum": 15,
+                  "default": 0
+                },
+                "frame": {
+                  "type": "integer",
+                  "minimum": -400,
+                  "maximum": 400
+                }
+              }
+            }
+          },
+          "references": {
+            "type": "object",
+            "additionalProperties": false,
+            "x-cy-kind": "Object",
+            "description": "Ref2VA references, in the order the prompt names them (<Picture 1>, <Video 1>, <Audio 1>): at most 9 images, 3 videos, 3 audio clips, 12 files in total.",
+            "properties": {
+              "images": {
+                "type": "array",
+                "maxItems": 9,
+                "items": {
+                  "type": "string",
+                  "x-cy-kind": "Image",
+                  "description": "Reference image.",
+                  "maxLength": 4096
+                }
+              },
+              "videos": {
+                "type": "array",
+                "maxItems": 3,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "file"
+                  ],
+                  "properties": {
+                    "file": {
+                      "type": "string",
+                      "x-cy-kind": "Video",
+                      "description": "Reference video (2-15 s, re-timed to 24 fps).",
+                      "maxLength": 4096
+                    },
+                    "with_audio": {
+                      "type": "boolean",
+                      "default": true
+                    }
+                  }
+                }
+              },
+              "audios": {
+                "type": "array",
+                "maxItems": 3,
+                "items": {
+                  "type": "string",
+                  "x-cy-kind": "Audio",
+                  "description": "Reference audio (2-15 s).",
+                  "maxLength": 4096
+                }
+              }
+            }
+          },
+          "ref_image_size": {
+            "type": "string",
+            "enum": [
+              "match",
+              "max"
+            ],
+            "default": "match",
+            "x-cy-kind": "Enum",
+            "x-cy-ui": {
+              "advanced": true
+            },
+            "description": "match = reference images at the canvas area; max = up to 2048 px."
+          },
+          "control": {
+            "type": "object",
+            "additionalProperties": false,
+            "x-cy-kind": "Object",
+            "description": "Fun ControlNet Union: guide the motion with a depth, pose, HED, MLSD or Canny video (or colour video + preprocess canny), or inpaint with a mask video.",
+            "properties": {
+              "video": {
+                "type": "string",
+                "x-cy-kind": "Video",
+                "description": "Control video (resized to the canvas, 24 fps).",
+                "maxLength": 4096
+              },
+              "preprocess": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "canny"
+                ],
+                "default": "none"
+              },
+              "canny_low": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 0.99,
+                "default": 0.4
+              },
+              "canny_high": {
+                "type": "number",
+                "minimum": 0.01,
+                "maximum": 0.99,
+                "default": 0.8
+              },
+              "strength": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10,
+                "default": 1.0
+              },
+              "start": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 0.0
+              },
+              "end": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "default": 1.0
+              },
+              "mask": {
+                "type": "string",
+                "x-cy-kind": "Video",
+                "description": "Inpainting mask video (white = regenerate).",
+                "maxLength": 4096
+              },
+              "source_video": {
+                "type": "string",
+                "x-cy-kind": "Video",
+                "description": "Video behind the mask.",
+                "maxLength": 4096
+              },
+              "version": {
+                "type": "string",
+                "enum": [
+                  "2.0",
+                  "1.0"
+                ],
+                "default": "2.0"
+              }
+            }
+          },
+          "acceleration": {
+            "type": "string",
+            "enum": [
+              "none",
+              "turbo4",
+              "turbo8"
+            ],
+            "default": "none",
+            "x-cy-kind": "Enum",
+            "description": "none = H3-Base as released; turbo4/turbo8 = lightx2v distillation LoRAs."
+          },
+          "loras": {
+            "type": "array",
+            "maxItems": 8,
+            "x-cy-kind": "Array",
+            "x-cy-ui": {
+              "advanced": true
+            },
+            "description": "Extra LoRA files present in the bridge LoRA folder.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "strength": {
+                  "type": "number",
+                  "minimum": -4,
+                  "maximum": 4,
+                  "default": 1.0
+                }
+              }
+            }
+          },
+          "precision": {
+            "type": "object",
+            "additionalProperties": false,
+            "x-cy-kind": "Object",
+            "x-cy-ui": {
+              "advanced": true
+            },
+            "description": "Weights precision; auto follows the GPU profile of the bridge.",
+            "properties": {
+              "transformer": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "bf16",
+                  "pruned_bf16",
+                  "int8",
+                  "pruned_int8",
+                  "pruned_fp8"
+                ],
+                "default": "auto"
+              },
+              "text_encoder": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "bf16",
+                  "int8",
+                  "nvfp4"
+                ],
+                "default": "auto"
+              },
+              "video_vae": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "fp16",
+                  "int8"
+                ],
+                "default": "auto"
+              }
+            }
+          },
+          "text_encoder_device": {
+            "type": "string",
+            "enum": [
+              "default",
+              "cpu"
+            ],
+            "default": "default",
+            "x-cy-kind": "Enum",
+            "x-cy-ui": {
+              "advanced": true
+            },
+            "description": "cpu keeps the 32B text encoder off small GPUs (slow)."
+          },
+          "crf": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 51,
+            "x-cy-kind": "Float",
+            "x-cy-ui": {
+              "advanced": true
+            },
+            "description": "H.264 quality of the output (lower = better). Empty = ComfyUI default."
+          },
+          "connection": {
+            "type": "string",
+            "maxLength": 64,
+            "x-cy-kind": "String",
+            "x-cy-ui": {
+              "advanced": true
+            },
+            "description": "Named bridge connection; empty = default connection."
+          },
+          "output_name": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "x-cy-kind": "String",
+            "x-cy-ui": {
+              "advanced": true
+            },
+            "description": "File name of the result inside the job."
+          },
+          "check_bridge": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "required": [
+          "prompt"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "bridge": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "request"
+        ]
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912,
+        "diskBytes": 2147483648
+      },
+      "supportedBackends": [
+        "h3-bridge"
+      ],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": false
+    },
+    {
+      "id": "extract_frame",
+      "name": "Extract a frame",
+      "description": "Save one frame of a video as PNG (negative time or frame -1 = from the end).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "video": {
+            "type": "string",
+            "x-cy-kind": "Video",
+            "description": "Video file.",
+            "maxLength": 4096
+          },
+          "time": {
+            "type": "number",
+            "description": "Seconds; negative counts from the end."
+          },
+          "frame": {
+            "type": "integer",
+            "description": "Frame index; -1 = last frame."
+          }
+        },
+        "required": [
+          "video"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "image": {
+            "type": "string",
+            "x-cy-kind": "Image"
+          }
+        },
+        "required": [
+          "image"
+        ]
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912,
+        "diskBytes": 2147483648
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": false
+    },
+    {
+      "id": "concat_videos",
+      "name": "Join videos",
+      "description": "Concatenate clips (picture and sound) with cuts or crossfades.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "videos": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "items": {
+              "type": "string",
+              "x-cy-kind": "Video",
+              "description": "Clip.",
+              "maxLength": 4096
+            }
+          },
+          "transition": {
+            "type": "string",
+            "enum": [
+              "cut",
+              "crossfade"
+            ],
+            "default": "cut"
+          },
+          "crossfade": {
+            "type": "number",
+            "minimum": 0.05,
+            "maximum": 5,
+            "default": 0.5
+          }
+        },
+        "required": [
+          "videos"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "video": {
+            "type": "string",
+            "x-cy-kind": "Video"
+          },
+          "duration": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "video"
+        ]
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912,
+        "diskBytes": 2147483648
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": false
+    },
+    {
+      "id": "bridge_status",
+      "name": "GPU bridge status",
+      "description": "State of the configured GPU bridge: GPU, profile, engine, installed model files, disk, queue. Model installation itself is done by the user in the application (licence confirmation).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "connection": {
+            "type": "string",
+            "maxLength": 64,
+            "x-cy-kind": "String",
+            "x-cy-ui": {
+              "advanced": true
+            },
+            "description": "Named bridge connection; empty = default connection."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "connection": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "health": {
+            "type": "object"
+          },
+          "models": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "connection"
+        ]
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912,
+        "diskBytes": 2147483648
+      },
+      "supportedBackends": [
+        "h3-bridge"
+      ],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": false
+    },
+    {
+      "id": "list_workflows",
+      "name": "List workflows",
+      "description": "Workflows shipped with the Tool and saved by the user.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "workflows": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "workflows"
+        ]
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912,
+        "diskBytes": 2147483648
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": false
+    },
+    {
+      "id": "inspect_environment",
+      "name": "Inspect environment",
+      "description": "Licence confirmation, configured connections, local ffmpeg and versions. No network call.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912,
+        "diskBytes": 2147483648
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": false
+    }
+  ],
+  "standaloneExecutable": "CyTools_MiniMaxH3.exe",
+  "distributionStatus": "Development build: see LISEZ-MOI.md for what was executed"
+}

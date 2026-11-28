@@ -46,6 +46,11 @@ def load(path,manifest):
     if value.get('format')!='cytools-generation-config' or value.get('schemaVersion')!=1: raise ValueError('Unsupported configuration format/version')
     if value.get('toolId')!=manifest['id']: raise ValueError('Configuration belongs to a different Tool')
     if not isinstance(value.get('parameters'),dict) or not isinstance(value.get('uiState',{}),dict): raise ValueError('Invalid configuration fields')
+    operation=value.get('operationId','')
+    if operation=='cyvr_enhance':
+        value['operationId']='enhance_nvidia'
+    elif operation.startswith('comfyflow_'):
+        value['operationId']='workflow_'+operation.removeprefix('comfyflow_')
     if not any(o['id']==value.get('operationId') for o in manifest['operations']): raise ValueError('Unknown operation')
     # A draft is loadable, but replay always validates the current operation schema.
     return clean(value)

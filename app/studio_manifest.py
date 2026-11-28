@@ -2,7 +2,8 @@
 import copy
 import json
 
-from studio_settings import APP, COMPONENTS, component_root, load
+from restoration_spec import PROPERTIES as RESTORE_INPUTS
+from studio_settings import APP, COMPONENTS
 
 MIB = 1024 ** 2
 GIB = 1024 ** 3
@@ -11,7 +12,8 @@ COMPONENT_OPS = {
     'h3': (
         'generate_video', 'run_workflow', 'generate_from_unreal_scene', 'generate_film',
         'validate_film', 'validate_request', 'extract_frame', 'concat_videos',
-        'bridge_status', 'list_workflows', 'inspect_environment',
+        'bridge_status', 'list_workflows', 'inspect_environment', 'interpret_unreal_scene',
+        'edit_scene_prompt', 'spatial_memory', 'list_llm_providers',
     ),
     'gaussian': (
         'reconstruct_scene', 'analyze_video', 'backend_status', 'generate_four_d_views',
@@ -21,7 +23,8 @@ COMPONENT_OPS = {
         'convert_stereo3d', 'analyze_video', 'estimate_depth', 'upscale_video', 'package_stereo',
         'diagnose_backend', 'model_library_list', 'model_library_register',
     ),
-    'comfyflow': ('import_workflow', 'list_workflows', 'inspect_workflow', 'run_workflow', 'server_status'),
+    'workflow': ('import_workflow', 'list_workflows', 'inspect_workflow', 'run_workflow',
+                 'extract_workflow', 'export_bundle', 'remove_workflow', 'server_status'),
 }
 H3_FILES = [
     'first_frame', 'last_frame', 'guides.*.file', 'references.images.*',
@@ -36,6 +39,7 @@ PATHS = {
     'gaussian_reconstruct_scene': ['video_file'], 'gaussian_analyze_video': ['video_file'],
     'gaussian_generate_four_d_views': ['video_file'], 'gaussian_generate_sharp_video': ['video_file'],
     'gaussian_generate_c4g_video': ['video_file'],
+    'workflow_extract_workflow': ['path'],
 }
 TERMINAL = frozenset(('Completed', 'Failed', 'Cancelled'))
 
@@ -102,6 +106,14 @@ ENCODE = {
 }
 VIDEO_OUT = {'video_file': filename(), 'width': field('integer'), 'height': field('integer'),
              'duration': field('number'), 'codec': field('string')}
+RESTORE_OUT = {
+    **VIDEO_OUT, 'frames': field('integer'), 'fps': field('number'), 'processing_fps': field('number'),
+    'device': field('object'), 'batch_size': field('integer'), 'largest_batch': field('integer'),
+    'tile_size': field('integer'),
+    'memory_retries': field('integer'), 'memory_budget_bytes': {'type': ['integer', 'null']},
+    'peak_allocated_bytes': {'type': ['integer', 'null']}, 'model_stages': field('array', items=field('object')),
+    'report_file': filename('File'),
+}
 COMFY_OUT = {'prompt_id': field('string'), 'artifacts': field('array', items=obj(
     {'node': field('string'), 'file': filename('File'), 'mime_type': field('string')},
     ('node', 'file', 'mime_type')))}
@@ -110,8 +122,16 @@ CYVR_INPUTS = {
     **SOURCE, **RANGE, 'width': WH, 'height': WH,
     'size_mode': choice(('preset', 'scale', 'exact', 'fit'), 'scale'),
     'preset': field('string', '1080p'), 'scale': field('number', 2, minimum=0.25, maximum=8),
-    'layout': GEOMETRY['layout'], 'swap_eyes': GEOMETRY['swap_eyes'],
-    'projection': choice(('flat', '180', '360', 'fisheye180'), 'flat'),
+    'layout': {**GEOMETRY['layout'], 'title': 'Video layout',
+               'description': 'Use mono for standard single-view video. Choose stereo packing for footage with two eyes.',
+               'x-cy-ui': {'enumLabels': {'mono': 'Mono (standard video)', 'sbs': 'Side by side',
+                                         'hsbs': 'Half side by side', 'tb': 'Top and bottom', 'htb': 'Half top and bottom'}}},
+    'swap_eyes': GEOMETRY['swap_eyes'],
+    'projection': {**choice(('flat', '180', '360', 'fisheye180'), 'flat'),
+                   'title': 'Projection',
+                   'description': 'Use flat for standard footage. Select a VR projection to match the source.',
+                   'x-cy-ui': {'enumLabels': {'flat': 'Flat (standard video)', '180': 'VR 180°',
+                                             '360': 'VR 360°', 'fisheye180': 'Fisheye 180°'}}},
     'format': choice(('h264', 'hevc', 'hevc_mkv', 'prores_lt', 'prores_422', 'prores_hq', 'dnxhr_hq'), 'prores_422'),
     'encoder_preset': choice((f'p{i}' for i in range(1, 8)), 'p5'),
     'cq': field('integer', 21, minimum=0, maximum=51),
@@ -176,17 +196,22 @@ def native_operations():
                    'timeout_seconds': field('integer', 3600, minimum=10, maximum=86400)},
                   ('workflow',), COMFY_OUT, paths=('workflow', 'bindings.*.file'), permissions=('network',),
                   group=('comfy-engine', 'video-models'), ram=384 * MIB, disk=GIB),
-        operation('cyvr_enhance', 'RTX Video / DLSS (CyVR)', 'Run the CyVR video engine with independent, ordered effects and a VR-aware output.',
+        operation('enhance_nvidia', 'RTX Video / DLSS', 'Enhance standard video with RTX Video, DLSS and ordered effects. Stereo packing and VR projections are selectable for matching footage.',
                   CYVR_INPUTS, SOURCE, VIDEO_OUT, paths=('source',), group=('video-models',),
                   ram=2 * GIB, disk=4 * GIB, win_only=True),
+        operation('restore_video_gpu', 'Restore and upscale video', 'Reduce compression artifacts, upscale and enhance SDR frames with selectable models and adaptive PyTorch compute.',
+                  RESTORE_INPUTS, ('source',), RESTORE_OUT, paths=('source',), group=('video-models', 'media-encode'),
+                  permissions=('filesystemExternal',), ram=GIB, disk=256 * MIB),
+        operation('inspect_restoration_devices', 'Inspect restoration devices', 'List available CPU and GPU backends and their current device memory.',
+                  {}, (), {'torch_version': field('string'), 'devices': field('array', items=field('object'))},
+                  group=('video-models',), ram=512 * MIB),
     ]
 
 
 def build():
-    settings = load()
     operations, backends = native_operations(), []
     for component, ids in COMPONENT_OPS.items():
-        path = component_root(component, settings) / 'app/CyTool.json'
+        path = APP / 'engines' / component / 'app/CyTool.json'
         source = json.loads(path.read_text(encoding='utf-8-sig'))
         by_id = {op['id']: op for op in source['operations']}
         selected = [copy.deepcopy(by_id[op]) for op in ids]
@@ -202,21 +227,27 @@ def build():
             original = op['id']
             identifier = f'{component}_{original}'
             op['id'] = identifier
-            op['name'] = f"{dict(h3='MiniMax H3', gaussian='Gaussian', stereo='Stereo 3D', comfyflow='ComfyFlow')[component]} - {op['name']}"
+            op['name'] = f"{COMPONENTS[component]} - {op['name']}"
             op['platforms'] = platforms(linux='Unknown')
             op['extensions'] = {'videoStudio': {'component': component, 'operation': original,
                                                 'inputFiles': PATHS.get(identifier, [])}}
             op['supportsProgress'] = True
             op['exclusiveGroups'] = ['video-models'] if component != 'h3' else ['h3-bridge']
             op.setdefault('permissions', [])
-            if component in ('h3', 'comfyflow'):
+            if component in ('h3', 'workflow'):
                 op['permissions'] = sorted(set(op['permissions']) | {'network'})
-            if identifier in ('stereo_model_library_register', 'comfyflow_import_workflow'):
+            if identifier in ('stereo_model_library_register', 'workflow_import_workflow'):
                 op['permissions'] = sorted(set(op['permissions']) | {'filesystemExternal'})
+            if identifier in ('h3_run_workflow', 'h3_generate_film', 'h3_validate_film',
+                              'h3_generate_from_unreal_scene', 'h3_interpret_unreal_scene',
+                              'h3_edit_scene_prompt', 'h3_spatial_memory'):
+                op['permissions'] = sorted(set(op['permissions']) | {'filesystemExternal'})
+            if identifier in ('workflow_extract_workflow', 'workflow_export_bundle'):
+                op['inputSchema']['properties'].pop('destination', None)
             operations.append(op)
     return {
         'schemaVersion': 1, 'protocolVersion': '1.0', 'id': 'cy.tool.videostudio',
-        'name': 'CyTools_VideoStudio', 'displayName': 'CyTools VideoStudio', 'version': '0.1.1',
+        'name': 'CyTools_VideoStudio', 'displayName': 'CyTools VideoStudio', 'version': '0.3.1',
         'description': 'Desktop video studio for AI generation, ComfyUI workflows, motion design, RTX/DLSS upscaling, stereo 3D and Gaussian splats. Built on CyToolsCore with MCP, SDK and CLI access.',
         'vendor': 'Cyberalien', 'license': 'AGPL-3.0-only',
         'licenseUrl': 'https://spdx.org/licenses/AGPL-3.0-only.html',
@@ -226,7 +257,7 @@ def build():
         'interfaces': ['Native', 'CLI', 'JSONL', 'HTTP', 'MCP', 'ImGui'],
         'concurrency': {'policy': 'MultiWorker', 'maxWorkers': 2},
         'operations': operations, 'backends': backends, 'standaloneExecutable': 'CyTools_VideoStudio.exe',
-        'extensions': {'sourceComponents': {key: url for key, (_, url) in COMPONENTS.items()}},
+        'extensions': {'embeddedEngines': list(COMPONENTS)},
     }
 
 

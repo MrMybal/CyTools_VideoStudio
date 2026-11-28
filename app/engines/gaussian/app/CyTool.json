@@ -1,0 +1,1284 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": "1.0",
+  "id": "cy.tools.video_to_gaussian",
+  "name": "CyTools_VideoToGaussian",
+  "version": "0.5.0",
+  "description": "C4G/T4GS compact 4D reconstruction and SHARP sequences, with a navigable Gaussian player.",
+  "vendor": "Cyberalien",
+  "author": "Cyberalien",
+  "executable": "runtime/python/Scripts/python.exe app/tool.py",
+  "categories": [
+    "3d",
+    "video"
+  ],
+  "tags": [
+    "gaussian-splatting",
+    "experimental"
+  ],
+  "capabilities": [
+    "jobs",
+    "cancellation"
+  ],
+  "backends": [
+    {
+      "id": "gsplat-local",
+      "name": "gsplat 1.5.3 / local scene adapter (experimental)",
+      "version": "1.5.3",
+      "threadSafe": false,
+      "shareableModelInstance": false,
+      "concurrentInference": false,
+      "maxConcurrentInference": 1,
+      "computeBackends": [
+        "CUDA"
+      ],
+      "models": []
+    },
+    {
+      "id": "four-d-anyone",
+      "name": "4DAnyone official source / private runtime",
+      "version": "source-pinned",
+      "threadSafe": false,
+      "shareableModelInstance": false,
+      "concurrentInference": false,
+      "maxConcurrentInference": 1,
+      "computeBackends": [
+        "CUDA"
+      ],
+      "models": []
+    },
+    {
+      "id": "sharp-cuda",
+      "name": "Apple SHARP / private CUDA runtime",
+      "version": "aed6527",
+      "threadSafe": false,
+      "shareableModelInstance": false,
+      "concurrentInference": false,
+      "maxConcurrentInference": 1,
+      "computeBackends": [
+        "CUDA"
+      ],
+      "models": []
+    },
+    {
+      "id": "c4g-cuda",
+      "name": "C4G / T4GS CUDA (experimental)",
+      "version": "bf7014a",
+      "threadSafe": false,
+      "shareableModelInstance": false,
+      "concurrentInference": false,
+      "maxConcurrentInference": 1,
+      "computeBackends": [
+        "CUDA"
+      ],
+      "models": []
+    }
+  ],
+  "platforms": [
+    {
+      "os": "Windows",
+      "architecture": "x64",
+      "status": "Experimental",
+      "computeBackends": [
+        "CPU",
+        "CUDA"
+      ]
+    },
+    {
+      "os": "Linux",
+      "architecture": "x64",
+      "status": "Unknown",
+      "computeBackends": [
+        "CPU"
+      ]
+    },
+    {
+      "os": "macOS",
+      "architecture": "ARM64",
+      "status": "Unknown",
+      "computeBackends": [
+        "CPU"
+      ]
+    }
+  ],
+  "interfaces": [
+    "Native",
+    "CLI",
+    "JSONL",
+    "HTTP",
+    "MCP",
+    "ImGui"
+  ],
+  "runtimeRequirements": [],
+  "concurrency": {
+    "policy": "Sequential",
+    "maxWorkers": 1
+  },
+  "operations": [
+    {
+      "id": "reconstruct_scene",
+      "name": "Legacy Gaussian preview (experimental)",
+      "description": "Reconstruct Gaussian scene",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "video_file": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Absolute local MP4/MOV/MKV/AVI path; automatically imported into a private job.",
+            "x-cy-kind": "File",
+            "title": "Input video"
+          },
+          "sampling": {
+            "type": "string",
+            "default": "fixed",
+            "description": "Frame selection policy.",
+            "enum": [
+              "all",
+              "skip",
+              "fixed",
+              "adaptive",
+              "rate"
+            ],
+            "title": "Frame selection"
+          },
+          "max_frames": {
+            "type": "integer",
+            "description": "Maximum selected frames across the whole clip.",
+            "minimum": 3,
+            "maximum": 10000,
+            "title": "Maximum frames"
+          },
+          "sampling_fps": {
+            "type": "number",
+            "default": 2.0,
+            "description": "Requested frequency for rate mode (no silent truncation); adaptive candidate frequency.",
+            "minimum": 0.1,
+            "maximum": 60,
+            "title": "Sampling FPS"
+          },
+          "frame_skip": {
+            "type": "integer",
+            "default": 15,
+            "description": "Select every Nth frame in skip mode.",
+            "minimum": 1,
+            "maximum": 1000,
+            "title": "Frame skip"
+          },
+          "target_resolution": {
+            "type": "integer",
+            "description": "Maximum decoded frame edge in pixels, without upscaling.",
+            "minimum": 128,
+            "maximum": 1920,
+            "title": "Input resolution (long edge)"
+          },
+          "blur_threshold": {
+            "type": "number",
+            "default": 10.0,
+            "description": "Reject frames with Laplacian variance below this threshold.",
+            "minimum": 0,
+            "maximum": 10000,
+            "title": "Blur threshold"
+          },
+          "adaptive_min_motion": {
+            "type": "number",
+            "default": 0.002,
+            "description": "Minimum normalized image motion for adaptive sampling.",
+            "minimum": 0,
+            "maximum": 1,
+            "title": "Adaptive motion threshold"
+          },
+          "dynamic_threshold": {
+            "type": "number",
+            "default": 0.15,
+            "description": "Heuristic residual motion fraction used for auto classification.",
+            "minimum": 0,
+            "maximum": 1,
+            "title": "Dynamic detection threshold"
+          },
+          "max_duration_seconds": {
+            "type": "number",
+            "default": 180.0,
+            "description": "Maximum source duration before requiring a shorter clip.",
+            "minimum": 1,
+            "maximum": 1800,
+            "title": "Duration limit (seconds)"
+          },
+          "temporal_representation": {
+            "type": "string",
+            "default": "sequence",
+            "description": "Sequence preserves fixed-camera temporal samples as independently fitted 3D Gaussian frames; quadratic is the legacy sparse approximation.",
+            "enum": [
+              "sequence",
+              "quadratic"
+            ],
+            "title": "Temporal representation"
+          },
+          "sequence_fps": {
+            "type": "number",
+            "default": 24.0,
+            "description": "Retained temporal samples per second (capped by source FPS). No artificial frame interpolation.",
+            "minimum": 24,
+            "maximum": 60,
+            "title": "Sequence FPS"
+          },
+          "sequence_steps": {
+            "type": "integer",
+            "default": 20,
+            "description": "Gaussian optimizer steps for each temporal sample.",
+            "minimum": 0,
+            "maximum": 200,
+            "title": "Optimization steps per frame"
+          },
+          "sequence_max_frames": {
+            "type": "integer",
+            "default": 1500,
+            "description": "Hard temporal frame limit; excess fails rather than decimating.",
+            "minimum": 3,
+            "maximum": 10000,
+            "title": "Sequence frame limit"
+          },
+          "camera_mode": {
+            "type": "string",
+            "default": "auto",
+            "description": "Auto selects fixed-camera hypothesis for low image motion; fixed does not claim measured camera poses.",
+            "enum": [
+              "auto",
+              "fixed",
+              "colmap"
+            ],
+            "title": "Camera reconstruction"
+          },
+          "scene_mode": {
+            "type": "string",
+            "default": "auto",
+            "description": "Dynamic uses experimental quadratic Gaussian motion, not a validated articulated 4D model.",
+            "enum": [
+              "auto",
+              "static",
+              "dynamic"
+            ],
+            "title": "Scene mode"
+          },
+          "complete_unseen": {
+            "type": "boolean",
+            "default": true,
+            "description": "Generate unseen appearance locally and infer its geometry. Currently fixed-camera mode only.",
+            "title": "Imagine unseen regions"
+          },
+          "completion_prompt": {
+            "type": "string",
+            "default": "A photorealistic 360 degree interior panorama of a coherent lived-in room, continuous architecture, natural lighting, detailed furniture, no people",
+            "description": "Describe the continuation of the observed environment. Used by local diffusion only.",
+            "maxLength": 3000,
+            "title": "Scene continuation description"
+          },
+          "completion_steps": {
+            "type": "integer",
+            "description": "Diffusion inference steps.",
+            "minimum": 1,
+            "maximum": 100,
+            "title": "Completion steps"
+          },
+          "completion_guidance": {
+            "type": "number",
+            "default": 7.5,
+            "description": "Diffusion text guidance scale.",
+            "minimum": 1,
+            "maximum": 20,
+            "title": "Completion guidance"
+          },
+          "completion_view_resolution": {
+            "type": "integer",
+            "default": 256,
+            "description": "Square virtual views sampled from generated panorama.",
+            "minimum": 128,
+            "maximum": 512,
+            "title": "Generated view size"
+          },
+          "assumed_fov_degrees": {
+            "type": "number",
+            "default": 70.0,
+            "description": "Assumed horizontal FOV for fixed camera; not measured from video.",
+            "minimum": 20,
+            "maximum": 140,
+            "title": "Assumed horizontal FOV"
+          },
+          "assumed_scene_depth": {
+            "type": "number",
+            "default": 4.0,
+            "description": "Arbitrary median scene depth for monocular fixed-camera geometry, not measured meters.",
+            "minimum": 0.1,
+            "maximum": 100,
+            "title": "Assumed median depth"
+          },
+          "fixed_motion_threshold": {
+            "type": "number",
+            "default": 25.0,
+            "description": "Pixel RGB difference from temporal median for fixed-camera moving masks.",
+            "minimum": 1,
+            "maximum": 255,
+            "title": "Fixed camera motion threshold"
+          },
+          "fallback_static": {
+            "type": "boolean",
+            "default": true,
+            "description": "Allow explicit static fallback if dynamic lacks depth; warning recorded.",
+            "title": "Allow static fallback"
+          },
+          "background_static_priority": {
+            "type": "boolean",
+            "default": true,
+            "description": "Downweight residual-motion pixels for static training.",
+            "title": "Prioritize static background"
+          },
+          "depth_mode": {
+            "type": "string",
+            "default": "video_depth_anything",
+            "description": "Temporal depth constrains Gaussian positions and training, not only a depth-map output.",
+            "enum": [
+              "none",
+              "video_depth_anything"
+            ],
+            "title": "Depth backend"
+          },
+          "depth_model_path": {
+            "type": "string",
+            "default": "",
+            "description": "Optional local VDA-Small-compatible state dict. Architecture checked with strict loading; never copied into job.",
+            "title": "Compatible local depth weights"
+          },
+          "depth_input_size": {
+            "type": "integer",
+            "default": 252,
+            "description": "VDA inference short edge before aspect ratio adjustment.",
+            "minimum": 140,
+            "maximum": 518,
+            "title": "Depth input size"
+          },
+          "depth_weight": {
+            "type": "number",
+            "default": 0.05,
+            "description": "Relative depth loss weight.",
+            "minimum": 0,
+            "maximum": 2,
+            "title": "Depth constraint weight"
+          },
+          "gaussian_count": {
+            "type": "integer",
+            "description": "Fixed training population initialized from SfM or inferred dense geometry.",
+            "minimum": 1000,
+            "maximum": 500000,
+            "title": "Gaussian count"
+          },
+          "sh_degree": {
+            "type": "integer",
+            "default": 1,
+            "description": "Spherical harmonic degree used in training and PLY; viewer previews SH0.",
+            "minimum": 0,
+            "maximum": 3,
+            "title": "SH degree"
+          },
+          "quality_preset": {
+            "type": "string",
+            "default": "custom",
+            "description": "Fills absent numeric quality fields only; explicit values always override the preset. See app/presets.py for exact values.",
+            "enum": [
+              "draft",
+              "balanced",
+              "high",
+              "custom"
+            ],
+            "title": "Quality preset"
+          },
+          "training_iterations": {
+            "type": "integer",
+            "description": "Number of actual optimizer steps.",
+            "minimum": 1,
+            "maximum": 30000,
+            "title": "Training iterations"
+          },
+          "position_lr": {
+            "type": "number",
+            "default": 0.00016,
+            "description": "Position learning rate scaled by scene extent.",
+            "minimum": 1e-06,
+            "maximum": 0.01,
+            "title": "Position learning rate"
+          },
+          "motion_lr": {
+            "type": "number",
+            "default": 0.0005,
+            "description": "Experimental deformation learning rate scaled by scene extent.",
+            "minimum": 1e-06,
+            "maximum": 0.01,
+            "title": "Motion learning rate"
+          },
+          "motion_regularization": {
+            "type": "number",
+            "default": 0.01,
+            "description": "Quadratic trajectory regularization weight.",
+            "minimum": 0,
+            "maximum": 10,
+            "title": "Motion regularization"
+          },
+          "temporal_window": {
+            "type": "number",
+            "default": 0.035,
+            "description": "Normalized temporal visibility standard deviation for dynamic Gaussian seeds.",
+            "minimum": 0.01,
+            "maximum": 1,
+            "title": "Temporal window"
+          },
+          "seed": {
+            "type": "integer",
+            "default": 42,
+            "description": "Random seed for initialization and local completion.",
+            "minimum": 0,
+            "maximum": 2147483647,
+            "title": "Seed"
+          },
+          "gpu_index": {
+            "type": "integer",
+            "default": 0,
+            "description": "CUDA device index; reconstruction requires CUDA. Analysis uses CPU.",
+            "minimum": 0,
+            "maximum": 15,
+            "title": "CUDA GPU index"
+          },
+          "cpu_threads": {
+            "type": "integer",
+            "default": 4,
+            "description": "COLMAP CPU thread count.",
+            "minimum": 1,
+            "maximum": 32,
+            "title": "CPU threads"
+          },
+          "sfm_features": {
+            "type": "integer",
+            "default": 8192,
+            "description": "Maximum SIFT features per frame.",
+            "minimum": 1024,
+            "maximum": 32768,
+            "title": "SIFT features"
+          },
+          "min_registered_fraction": {
+            "type": "number",
+            "default": 0.6,
+            "description": "Minimum registered-camera fraction in COLMAP mode.",
+            "minimum": 0.1,
+            "maximum": 1,
+            "title": "Minimum registered cameras"
+          },
+          "export_format": {
+            "type": "string",
+            "default": "both",
+            "description": "PLY is always exported; splat adds common static SH0 format. NPZ retains temporal data.",
+            "enum": [
+              "ply",
+              "splat",
+              "both"
+            ],
+            "title": "Export format"
+          },
+          "build_pc_viewer": {
+            "type": "boolean",
+            "default": true,
+            "description": "Bundle local browser viewer alongside native ImGui viewport.",
+            "title": "Build PC viewer"
+          },
+          "build_quest_viewer": {
+            "type": "boolean",
+            "default": true,
+            "description": "Bundle WebXR viewer, requiring trusted HTTPS or localhost; headset validation is separate.",
+            "title": "Build Quest viewer"
+          }
+        },
+        "required": [
+          "video_file"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "camera_mode": {
+                  "const": "fixed"
+                }
+              },
+              "required": [
+                "camera_mode"
+              ]
+            },
+            "then": {
+              "properties": {
+                "depth_mode": {
+                  "const": "video_depth_anything"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "camera_mode": {
+                  "const": "colmap"
+                }
+              },
+              "required": [
+                "camera_mode"
+              ]
+            },
+            "then": {
+              "properties": {
+                "complete_unseen": {
+                  "const": false
+                }
+              }
+            }
+          }
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "scene_file": {
+            "type": "string"
+          },
+          "gaussian_file": {
+            "type": "string"
+          },
+          "native_file": {
+            "type": "string"
+          },
+          "report_file": {
+            "type": "string"
+          },
+          "viewer_file": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "gaussian_count": {
+            "type": "integer"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "scene_file",
+          "gaussian_file",
+          "native_file",
+          "report_file",
+          "mode",
+          "gaussian_count",
+          "warnings"
+        ],
+        "additionalProperties": false
+      },
+      "resourceRequirements": {
+        "ramBytes": 2147483648
+      },
+      "supportedBackends": [
+        "gsplat-local"
+      ],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "exclusiveGroups": [
+        "gpu"
+      ]
+    },
+    {
+      "id": "analyze_video",
+      "name": "Analyze video",
+      "description": "Analyze video",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "video_file": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Absolute local MP4/MOV/MKV/AVI path; automatically imported into a private job.",
+            "x-cy-kind": "File",
+            "title": "Input video"
+          },
+          "sampling": {
+            "type": "string",
+            "default": "fixed",
+            "description": "Frame selection policy.",
+            "enum": [
+              "all",
+              "skip",
+              "fixed",
+              "adaptive",
+              "rate"
+            ],
+            "title": "Frame selection"
+          },
+          "max_frames": {
+            "type": "integer",
+            "default": 24,
+            "description": "Maximum selected frames across the whole clip.",
+            "minimum": 3,
+            "maximum": 10000,
+            "title": "Maximum frames"
+          },
+          "sampling_fps": {
+            "type": "number",
+            "default": 2.0,
+            "description": "Requested frequency for rate mode (no silent truncation); adaptive candidate frequency.",
+            "minimum": 0.1,
+            "maximum": 60,
+            "title": "Sampling FPS"
+          },
+          "frame_skip": {
+            "type": "integer",
+            "default": 15,
+            "description": "Select every Nth frame in skip mode.",
+            "minimum": 1,
+            "maximum": 1000,
+            "title": "Frame skip"
+          },
+          "target_resolution": {
+            "type": "integer",
+            "default": 640,
+            "description": "Maximum decoded frame edge in pixels, without upscaling.",
+            "minimum": 128,
+            "maximum": 1920,
+            "title": "Input resolution (long edge)"
+          },
+          "blur_threshold": {
+            "type": "number",
+            "default": 10.0,
+            "description": "Reject frames with Laplacian variance below this threshold.",
+            "minimum": 0,
+            "maximum": 10000,
+            "title": "Blur threshold"
+          },
+          "adaptive_min_motion": {
+            "type": "number",
+            "default": 0.002,
+            "description": "Minimum normalized image motion for adaptive sampling.",
+            "minimum": 0,
+            "maximum": 1,
+            "title": "Adaptive motion threshold"
+          },
+          "dynamic_threshold": {
+            "type": "number",
+            "default": 0.15,
+            "description": "Heuristic residual motion fraction used for auto classification.",
+            "minimum": 0,
+            "maximum": 1,
+            "title": "Dynamic detection threshold"
+          },
+          "max_duration_seconds": {
+            "type": "number",
+            "default": 180.0,
+            "description": "Maximum source duration before requiring a shorter clip.",
+            "minimum": 1,
+            "maximum": 1800,
+            "title": "Duration limit (seconds)"
+          }
+        },
+        "required": [
+          "video_file"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "report_file": {
+            "type": "string"
+          },
+          "analysis": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "report_file",
+          "analysis"
+        ],
+        "additionalProperties": false
+      },
+      "resourceRequirements": {
+        "ramBytes": 1073741824
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true
+    },
+    {
+      "id": "backend_status",
+      "name": "Backend status",
+      "description": "Backend status",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "resourceRequirements": {
+        "ramBytes": 1048576
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true
+    },
+    {
+      "id": "generate_four_d_views",
+      "name": "4DAnyone - generate synchronized views",
+      "description": "4DAnyone - generate synchronized views",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "video_file": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Absolute local MP4/MOV/MKV/AVI path; automatically imported into a private job.",
+            "x-cy-kind": "File",
+            "title": "Input video"
+          },
+          "views_per_layer": {
+            "type": "integer",
+            "default": 6,
+            "description": "Target views per pitch ring; total views must be divisible by six.",
+            "minimum": 1,
+            "maximum": 96,
+            "title": "Views per layer"
+          },
+          "layer_pitches": {
+            "type": "array",
+            "default": [
+              15
+            ],
+            "description": "Distinct camera pitch angles in degrees.",
+            "items": {
+              "type": "integer",
+              "minimum": -15,
+              "maximum": 45
+            },
+            "minItems": 1,
+            "maxItems": 10,
+            "uniqueItems": true,
+            "title": "Pitch layers"
+          },
+          "start_yaw": {
+            "type": "integer",
+            "default": 0,
+            "description": "First camera yaw in degrees.",
+            "minimum": -360,
+            "maximum": 360,
+            "title": "Starting yaw"
+          },
+          "yaw_span": {
+            "type": "integer",
+            "default": 360,
+            "description": "Angular coverage in degrees.",
+            "minimum": 1,
+            "maximum": 360,
+            "title": "Yaw coverage"
+          },
+          "enable_rcp": {
+            "type": "boolean",
+            "default": true,
+            "description": "Use reference context packing.",
+            "title": "Reference context packing"
+          },
+          "enable_tcr": {
+            "type": "boolean",
+            "default": true,
+            "description": "Use target context routing.",
+            "title": "Target context routing"
+          },
+          "enable_turbo": {
+            "type": "boolean",
+            "default": true,
+            "description": "Use the official distilled Turbo LoRA (CC BY-NC-SA 4.0); false selects Base.",
+            "title": "Turbo model"
+          },
+          "gpu_ids": {
+            "type": "array",
+            "default": [
+              0
+            ],
+            "description": "CUDA devices used by the actual upstream pipeline.",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 15
+            },
+            "minItems": 1,
+            "maxItems": 16,
+            "uniqueItems": true,
+            "title": "CUDA devices"
+          },
+          "attention_backend": {
+            "type": "string",
+            "default": "auto",
+            "description": "Auto uses SDPA on cards with at most 24 GiB. Other implementations must already be installed.",
+            "enum": [
+              "auto",
+              "sdpa",
+              "sageattention",
+              "flash_attn_3"
+            ],
+            "title": "Attention backend"
+          },
+          "preserve_source_fps": {
+            "type": "boolean",
+            "default": true,
+            "description": "Use upstream auto FPS selection; target_fps applies only when false.",
+            "title": "Preserve source cadence"
+          },
+          "target_fps": {
+            "type": "number",
+            "default": 30,
+            "description": "Requested output cadence if preserve_source_fps is false.",
+            "minimum": 24,
+            "maximum": 120,
+            "title": "Target FPS"
+          },
+          "start_time": {
+            "type": "number",
+            "default": 0,
+            "description": "Start on original timeline in seconds. Native model processes exactly 121 frames per call.",
+            "minimum": 0,
+            "maximum": 86400,
+            "title": "Clip start (seconds)"
+          },
+          "seed": {
+            "type": "integer",
+            "default": 42,
+            "description": "Random seed for initialization and local completion.",
+            "minimum": 0,
+            "maximum": 2147483647,
+            "title": "Seed"
+          },
+          "checkpoint_path": {
+            "type": "string",
+            "default": "",
+            "description": "Optional compatible local 4DAnyone checkpoint; not embedded in recipes.",
+            "title": "Local 4DAnyone checkpoint"
+          },
+          "mhr70_regressor_path": {
+            "type": "string",
+            "default": "",
+            "description": "Optional compatible local SMPL-X to MHR70 regressor.",
+            "title": "Local body regressor"
+          }
+        },
+        "required": [
+          "video_file"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "bundle_directory": {
+            "type": "string"
+          },
+          "metadata_file": {
+            "type": "string"
+          },
+          "cameras_file": {
+            "type": "string"
+          },
+          "video_files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "output_kind": {
+            "const": "synchronized_multiview_videos"
+          },
+          "navigable_scene": {
+            "const": false
+          },
+          "summary": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "bundle_directory",
+          "metadata_file",
+          "cameras_file",
+          "video_files",
+          "output_kind",
+          "navigable_scene",
+          "summary"
+        ],
+        "additionalProperties": false
+      },
+      "resourceRequirements": {
+        "ramBytes": 17179869184,
+        "vramBytes": {
+          "0": 23622320128
+        },
+        "diskBytes": 10737418240
+      },
+      "supportedBackends": [
+        "four-d-anyone"
+      ],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "exclusiveGroups": [
+        "gpu"
+      ]
+    },
+    {
+      "id": "four_d_anyone_status",
+      "name": "4DAnyone - installation diagnostics",
+      "description": "4DAnyone - installation diagnostics",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true
+    },
+    {
+      "id": "generate_sharp_video",
+      "name": "SHARP video - navigable sequence",
+      "description": "Predict one Gaussian scene per selected video frame. No camera tracking, hidden completion or temporal training.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "video_file": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Input video",
+            "description": "Absolute local MP4/MOV/AVI/MKV path, automatically imported privately.",
+            "x-cy-kind": "File"
+          },
+          "start_seconds": {
+            "type": "number",
+            "default": 0.0,
+            "title": "Start time (seconds)",
+            "description": "Start of the selected excerpt.",
+            "minimum": 0,
+            "maximum": 86400
+          },
+          "duration_seconds": {
+            "type": "number",
+            "default": 2.0,
+            "title": "Excerpt duration (seconds)",
+            "description": "0 selects the rest of the video. Maximum frames remains a hard limit.",
+            "minimum": 0,
+            "maximum": 3600
+          },
+          "sampling_fps": {
+            "type": "number",
+            "default": 0.0,
+            "title": "SHARP sampling FPS",
+            "description": "0 preserves native FPS; a positive value is capped by source FPS. No invented frames.",
+            "minimum": 0,
+            "maximum": 120
+          },
+          "max_frames": {
+            "type": "integer",
+            "default": 240,
+            "title": "Maximum frames",
+            "description": "Rejects a larger selection before inference. Never silently truncates the clip.",
+            "minimum": 1,
+            "maximum": 2000
+          },
+          "target_resolution": {
+            "type": "integer",
+            "default": 768,
+            "title": "Input resolution (long edge)",
+            "description": "Decode resolution without upscaling. SHARP internally predicts at 1536 x 1536.",
+            "minimum": 128,
+            "maximum": 1920
+          },
+          "focal_length_mm": {
+            "type": "number",
+            "default": 30.0,
+            "title": "Assumed focal length (35 mm equivalent)",
+            "description": "Camera focal length assumption; video metadata does not provide calibration.",
+            "minimum": 10,
+            "maximum": 200
+          },
+          "gpu_index": {
+            "type": "integer",
+            "default": 0,
+            "title": "GPU index",
+            "description": "CUDA device for generation and the saved viewer.",
+            "minimum": 0,
+            "maximum": 15
+          },
+          "cpu_threads": {
+            "type": "integer",
+            "default": 4,
+            "title": "CPU threads",
+            "description": "CPU decoding and Torch thread limit.",
+            "minimum": 1,
+            "maximum": 16
+          },
+          "checkpoint_path": {
+            "type": "string",
+            "default": "",
+            "title": "Local SHARP checkpoint",
+            "description": "Optional compatible .pt checkpoint, loaded weights-only and checked strictly. Weights are not embedded in configuration."
+          },
+          "export_ply": {
+            "type": "boolean",
+            "default": false,
+            "title": "Export each frame as PLY",
+            "description": "Also save full Gaussian PLY frames; approximately doubles output storage."
+          }
+        },
+        "required": [
+          "video_file"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "scene_file": {
+            "type": "string",
+            "description": "Absolute scene.json path; open with CyTools Gaussian Player. References accompanying binary frames."
+          },
+          "report_file": {
+            "type": "string",
+            "description": "Absolute JSON report path, timings, actual pixels and limits."
+          },
+          "bundle_directory": {
+            "type": "string",
+            "description": "Directory containing the scene and all dependent frames."
+          },
+          "ply_files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Optional standard Gaussian PLY frame paths."
+          },
+          "output_kind": {
+            "const": "gaussian_sequence"
+          },
+          "summary": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "scene_file",
+          "report_file",
+          "bundle_directory",
+          "ply_files",
+          "output_kind",
+          "summary"
+        ],
+        "additionalProperties": false
+      },
+      "canCancel": true,
+      "canRunAsync": true,
+      "supportsProgress": true,
+      "permissions": [],
+      "supportedBackends": [
+        "sharp-cuda"
+      ],
+      "resourceRequirements": {
+        "ramBytes": 12884901888,
+        "vramBytes": {
+          "0": 10737418240
+        },
+        "diskBytes": 21474836480,
+        "cpuThreads": 4
+      },
+      "exclusiveGroups": [
+        "gpu"
+      ]
+    },
+    {
+      "id": "sharp_status",
+      "name": "SHARP installation status",
+      "description": "Check private runtime and official checkpoint presence; generation validates compatibility.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "permissions": [],
+      "supportedBackends": [],
+      "canCancel": false
+    },
+    {
+      "id": "generate_c4g_video",
+      "name": "C4G / T4GS - coherent 4D scene",
+      "description": "Compact timestamp-conditioned Gaussian reconstruction. 224x224 center crop; no generative hidden completion.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "video_file": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Input video",
+            "description": "Absolute local MP4/MOV/AVI/MKV path, automatically imported privately.",
+            "x-cy-kind": "File"
+          },
+          "start_seconds": {
+            "type": "number",
+            "default": 0.0,
+            "title": "Start time (seconds)",
+            "description": "Start of the selected excerpt.",
+            "minimum": 0,
+            "maximum": 86400
+          },
+          "duration_seconds": {
+            "type": "number",
+            "default": 2.0,
+            "title": "Excerpt duration (seconds)",
+            "description": "0 selects the rest of the video. Maximum frames remains a hard limit.",
+            "minimum": 0,
+            "maximum": 3600
+          },
+          "max_frames": {
+            "type": "integer",
+            "default": 240,
+            "title": "Maximum frames",
+            "description": "Rejects a larger selection before inference. Never silently truncates the clip.",
+            "minimum": 1,
+            "maximum": 7200
+          },
+          "gpu_index": {
+            "type": "integer",
+            "default": 0,
+            "title": "GPU index",
+            "description": "CUDA device for generation and the saved viewer.",
+            "minimum": 0,
+            "maximum": 15
+          },
+          "cpu_threads": {
+            "type": "integer",
+            "default": 4,
+            "title": "CPU threads",
+            "description": "CPU decoding and Torch thread limit.",
+            "minimum": 1,
+            "maximum": 16
+          },
+          "context_frames": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 16,
+            "default": 8,
+            "title": "Temporal context frames",
+            "description": "Images sampled across the entire excerpt. More context uses more GPU memory. Input is center-cropped to 224 x 224."
+          },
+          "output_fps": {
+            "type": "number",
+            "minimum": 24,
+            "maximum": 60,
+            "default": 24.0,
+            "title": "Animation FPS",
+            "description": "Model evaluates one Gaussian state per timestamp; this is not a measured viewer frame rate."
+          }
+        },
+        "required": [
+          "video_file"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "scene_file": {
+            "type": "string",
+            "description": "Absolute scene.json path; open with CyTools Gaussian Player. References accompanying binary frames."
+          },
+          "report_file": {
+            "type": "string",
+            "description": "Absolute JSON report path, timings, actual pixels and limits."
+          },
+          "bundle_directory": {
+            "type": "string",
+            "description": "Directory containing the scene and all dependent frames."
+          },
+          "output_kind": {
+            "const": "gaussian_sequence"
+          },
+          "summary": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "scene_file",
+          "report_file",
+          "bundle_directory",
+          "output_kind",
+          "summary"
+        ],
+        "additionalProperties": false
+      },
+      "canCancel": true,
+      "canRunAsync": true,
+      "supportsProgress": true,
+      "permissions": [],
+      "supportedBackends": [
+        "c4g-cuda"
+      ],
+      "resourceRequirements": {
+        "ramBytes": 12884901888,
+        "vramBytes": {
+          "0": 12884901888
+        },
+        "diskBytes": 1073741824,
+        "cpuThreads": 4
+      },
+      "exclusiveGroups": [
+        "gpu"
+      ]
+    },
+    {
+      "id": "c4g_status",
+      "name": "C4G installation status",
+      "description": "Check C4G source and official checkpoint presence.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "permissions": [],
+      "supportedBackends": [],
+      "canCancel": false
+    }
+  ],
+  "standaloneExecutable": "CyTools_VideoToGaussian.exe",
+  "distributionStatus": "Experimental Windows SHARP video sequence integration; Linux unknown; independent frames are not temporally optimized 4DGS."
+}

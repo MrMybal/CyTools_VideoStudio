@@ -1,7 +1,13 @@
 # Install the CyToolsCore wheel or local checkout first.
-cytools-core==0.12.0
+cytools-core==0.14.2
 imgui-bundle==1.92.900
 moderngl==5.12.0
 trimesh>=4.4,<6
 numpy>=1.26,<3
 Pillow>=10,<13
+requests>=2.32,<3
+websocket-client>=1.8,<2
+keyring>=25,<27
+opencv-python-headless==4.11.0.86
+truststore>=0.10,<1
+pywin32>=310,<400; sys_platform == "win32"

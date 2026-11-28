@@ -1,0 +1,6 @@
+# Install the appropriate torch/torchvision build first in the optional engine.
+spandrel==0.4.2
+numpy>=1.26,<3
+safetensors>=0.4,<1
+psutil>=6,<8
+jsonschema>=4.23,<5

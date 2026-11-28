@@ -88,9 +88,15 @@ class ComfyClient:
             raise CyToolError('ComfyProtocolError', 'ComfyUI returned an unexpected upload location.')
         return f'{subfolder}/{filename}'
 
-    def abort(self, context, prompt_id):
+    def abort(self, context, prompt_id, timeout=300.0):
         next_log = 0
+        deadline = time.monotonic() + timeout
         while True:
+            if time.monotonic() >= deadline:
+                # An unreachable server must not hold the job and its exclusion groups forever.
+                context.log(f'ComfyUI did not confirm the stop of prompt {prompt_id} within {timeout:.0f} s; '
+                            'it may still run on the server.', level='Error')
+                return
             try:
                 self.call('/queue', {'delete': [prompt_id]})
                 queue = self.call('/queue')
@@ -215,7 +221,7 @@ def load_graph(path):
     if not isinstance(graph, dict) or not graph or not all(
             isinstance(node, dict) and isinstance(node.get('class_type'), str) and isinstance(node.get('inputs'), dict)
             for node in graph.values()):
-        raise CyToolError('InvalidParameters', 'Export API Format in ComfyUI, or import the editor graph with ComfyFlow.')
+        raise CyToolError('InvalidParameters', 'Export API Format in ComfyUI, or import the editor graph into the VideoStudio workflow library.')
     return graph
 
 

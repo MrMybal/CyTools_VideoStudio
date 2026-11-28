@@ -1,0 +1,434 @@
+{
+  "schemaVersion": 1,
+  "note": "Sizes and SHA256 come from the Hugging Face file metadata of the pinned revision, or from the pinned GitHub release asset. A hash left null is not published by the provider for that file; verification then relies on the declared size and on the transport integrity of the provider. Hashes are never edited by hand.",
+  "packs": [
+    {
+      "id": "depth-vda-small",
+      "kind": "depth",
+      "name": "Video Depth Anything - Small (ViT-S)",
+      "engine": "video-depth-anything",
+      "encoder": "vits",
+      "repo": "depth-anything/Video-Depth-Anything-Small",
+      "revision": "256875362cff76724b920335dfb4b29dd611f66e",
+      "source": "https://huggingface.co/depth-anything/Video-Depth-Anything-Small",
+      "license": "Apache-2.0",
+      "licenseLink": "https://huggingface.co/depth-anything/Video-Depth-Anything-Small",
+      "commercialUse": "Apache-2.0 permits commercial use; read the licence yourself before relying on it.",
+      "gated": false,
+      "recommendedVramBytes": 6800000000,
+      "files": [
+        {
+          "role": "weights",
+          "path": "video_depth_anything_vits.pth",
+          "url": "https://huggingface.co/depth-anything/Video-Depth-Anything-Small/resolve/256875362cff76724b920335dfb4b29dd611f66e/video_depth_anything_vits.pth",
+          "sizeBytes": 116440756,
+          "sha256": "13379300b739e659f076a59d52e9801bd8d38c541a7e71f73bbca4dcfb013609",
+          "required": true
+        }
+      ],
+      "vramNote": "Upstream publishes 6.8 GB in fp16 for a 32 frame window at 518 pixels on an A100. The estimator scales it with the square of depth_input_size and with depth_window_frames."
+    },
+    {
+      "id": "depth-vda-base",
+      "kind": "depth",
+      "name": "Video Depth Anything - Base (ViT-B)",
+      "engine": "video-depth-anything",
+      "encoder": "vitb",
+      "repo": "depth-anything/Video-Depth-Anything-Base",
+      "revision": "7231d0c6e260f54f103eba5005d01f6efa4f43db",
+      "source": "https://huggingface.co/depth-anything/Video-Depth-Anything-Base",
+      "license": "CC-BY-NC-4.0",
+      "licenseLink": "https://huggingface.co/depth-anything/Video-Depth-Anything-Base",
+      "commercialUse": "Non-commercial only. Do not use this checkpoint for commercial work.",
+      "gated": false,
+      "recommendedVramBytes": 12000000000,
+      "files": [
+        {
+          "role": "weights",
+          "path": "video_depth_anything_vitb.pth",
+          "url": "https://huggingface.co/depth-anything/Video-Depth-Anything-Base/resolve/7231d0c6e260f54f103eba5005d01f6efa4f43db/video_depth_anything_vitb.pth",
+          "sizeBytes": 458247082,
+          "sha256": "775e578e8f9431ec0496514aa466bd0a1f67c28d0f518267809f35a43c04329b",
+          "required": true
+        }
+      ],
+      "vramNote": "Upstream publishes no figure for Base; this is a conservative interpolation between the Small and Large measurements and is not a measured value. The estimator scales it with the square of depth_input_size and with depth_window_frames."
+    },
+    {
+      "id": "depth-vda-large",
+      "kind": "depth",
+      "name": "Video Depth Anything - Large (ViT-L)",
+      "engine": "video-depth-anything",
+      "encoder": "vitl",
+      "repo": "depth-anything/Video-Depth-Anything-Large",
+      "revision": "7aafbcb5c6af0bac741aad2b6471894fb4761afa",
+      "source": "https://huggingface.co/depth-anything/Video-Depth-Anything-Large",
+      "license": "CC-BY-NC-4.0",
+      "licenseLink": "https://huggingface.co/depth-anything/Video-Depth-Anything-Large",
+      "commercialUse": "Non-commercial only. Do not use this checkpoint for commercial work.",
+      "gated": false,
+      "recommendedVramBytes": 23600000000,
+      "files": [
+        {
+          "role": "weights",
+          "path": "video_depth_anything_vitl.pth",
+          "url": "https://huggingface.co/depth-anything/Video-Depth-Anything-Large/resolve/7aafbcb5c6af0bac741aad2b6471894fb4761afa/video_depth_anything_vitl.pth",
+          "sizeBytes": 1538392012,
+          "sha256": "43df27c6b396042ba34ff7b798ab279f64d204d2e86d7a373968f8fa36d0e6fa",
+          "required": true
+        }
+      ],
+      "vramNote": "Upstream publishes 23.6 GB in fp16 for a 32 frame window at 518 pixels on an A100. The estimator scales it with the square of depth_input_size and with depth_window_frames."
+    },
+    {
+      "id": "upscale-realesrgan-x4plus",
+      "kind": "upscale",
+      "name": "Real-ESRGAN x4plus (general photographic)",
+      "engine": "real-esrgan",
+      "scale": 4,
+      "architecture": "RRDBNet",
+      "blocks": 23,
+      "featureChannels": 64,
+      "repo": "xinntao/Real-ESRGAN",
+      "revision": "v0.1.0",
+      "source": "https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.1.0",
+      "license": "BSD-3-Clause",
+      "licenseLink": "https://github.com/xinntao/Real-ESRGAN/blob/master/LICENSE",
+      "commercialUse": "BSD-3-Clause permits commercial use; read the licence yourself before relying on it.",
+      "gated": false,
+      "recommendedVramBytes": 4294967296,
+      "files": [
+        {
+          "role": "weights",
+          "path": "RealESRGAN_x4plus.pth",
+          "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth",
+          "sizeBytes": 67040989,
+          "sha256": null,
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "upscale-realesrgan-x2plus",
+      "kind": "upscale",
+      "name": "Real-ESRGAN x2plus (general photographic)",
+      "engine": "real-esrgan",
+      "scale": 2,
+      "architecture": "RRDBNet",
+      "blocks": 23,
+      "featureChannels": 64,
+      "repo": "xinntao/Real-ESRGAN",
+      "revision": "v0.2.1",
+      "source": "https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.2.1",
+      "license": "BSD-3-Clause",
+      "licenseLink": "https://github.com/xinntao/Real-ESRGAN/blob/master/LICENSE",
+      "commercialUse": "BSD-3-Clause permits commercial use; read the licence yourself before relying on it.",
+      "gated": false,
+      "recommendedVramBytes": 4294967296,
+      "files": [
+        {
+          "role": "weights",
+          "path": "RealESRGAN_x2plus.pth",
+          "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.1/RealESRGAN_x2plus.pth",
+          "sizeBytes": 67061725,
+          "sha256": "49fafd45f8fd7aa8d31ab2a22d14d91b536c34494a5cfe31eb5d89c2fa266abb",
+          "required": true,
+          "sha256Source": "computed locally from the official GitHub release asset on 2026-09-20 after checking its published size; GitHub publishes no digest for this asset"
+        }
+      ]
+    },
+    {
+      "id": "upscale-realesrgan-anime",
+      "kind": "upscale",
+      "name": "Real-ESRGAN x4plus anime 6B (drawn content)",
+      "engine": "real-esrgan",
+      "scale": 4,
+      "architecture": "RRDBNet",
+      "blocks": 6,
+      "featureChannels": 64,
+      "repo": "xinntao/Real-ESRGAN",
+      "revision": "v0.2.2.4",
+      "source": "https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.2.2.4",
+      "license": "BSD-3-Clause",
+      "licenseLink": "https://github.com/xinntao/Real-ESRGAN/blob/master/LICENSE",
+      "commercialUse": "BSD-3-Clause permits commercial use; read the licence yourself before relying on it.",
+      "gated": false,
+      "recommendedVramBytes": 3221225472,
+      "files": [
+        {
+          "role": "weights",
+          "path": "RealESRGAN_x4plus_anime_6B.pth",
+          "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.2.4/RealESRGAN_x4plus_anime_6B.pth",
+          "sizeBytes": 17938799,
+          "sha256": null,
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "stereocrafter-inpainting",
+      "kind": "stereo",
+      "name": "StereoCrafter stereo video inpainting U-Net",
+      "engine": "stereocrafter",
+      "repo": "TencentARC/StereoCrafter",
+      "revision": "512bbe01ceda2c76facc7d598f5d7be69ccad6bc",
+      "source": "https://huggingface.co/TencentARC/StereoCrafter",
+      "license": "No SPDX identifier is declared; the model card says \"other\" and the code repository carries License-Code.txt.",
+      "licenseLink": "https://github.com/TencentARC/StereoCrafter",
+      "commercialUse": "Unknown. Read the upstream licence before any commercial use.",
+      "gated": false,
+      "requires": [
+        "svd-img2vid-xt-1-1"
+      ],
+      "recommendedVramBytes": 12884901888,
+      "files": [
+        {
+          "role": "config",
+          "path": "config.json",
+          "url": "https://huggingface.co/TencentARC/StereoCrafter/resolve/512bbe01ceda2c76facc7d598f5d7be69ccad6bc/config.json",
+          "sizeBytes": 984,
+          "sha256": null,
+          "required": true
+        },
+        {
+          "role": "weights",
+          "path": "diffusion_pytorch_model.safetensors",
+          "url": "https://huggingface.co/TencentARC/StereoCrafter/resolve/512bbe01ceda2c76facc7d598f5d7be69ccad6bc/diffusion_pytorch_model.safetensors",
+          "sizeBytes": 3049441596,
+          "sha256": "5ebd4c581e94fe4a5230aa9a81d3079a106a0879beba3e51050b0678baf6fe89",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "svd-img2vid-xt-1-1",
+      "kind": "base",
+      "name": "Stable Video Diffusion img2vid XT 1.1 (VAE and image encoder used by StereoCrafter)",
+      "engine": "stereocrafter",
+      "repo": "stabilityai/stable-video-diffusion-img2vid-xt-1-1",
+      "revision": "043843887ccd51926e3efed36270444a838e7861",
+      "source": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt-1-1",
+      "license": "Stability AI Non-Commercial Research Community License",
+      "licenseLink": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt-1-1/blob/main/LICENSE.md",
+      "commercialUse": "Non-commercial research community licence. You must read and accept it yourself on the model page.",
+      "gated": true,
+      "gatedNote": "Access is granted per account after you personally accept the conditions on the model page. File hashes are not readable without that access, so this pack is verified by declared size only.",
+      "recommendedVramBytes": 8589934592,
+      "files": [
+        {
+          "role": "index",
+          "path": "model_index.json",
+          "url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt-1-1/resolve/043843887ccd51926e3efed36270444a838e7861/model_index.json",
+          "sizeBytes": 496,
+          "sha256": null,
+          "required": true
+        },
+        {
+          "role": "scheduler",
+          "path": "scheduler/scheduler_config.json",
+          "url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt-1-1/resolve/043843887ccd51926e3efed36270444a838e7861/scheduler/scheduler_config.json",
+          "sizeBytes": 533,
+          "sha256": null,
+          "required": true
+        },
+        {
+          "role": "feature-extractor",
+          "path": "feature_extractor/preprocessor_config.json",
+          "url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt-1-1/resolve/043843887ccd51926e3efed36270444a838e7861/feature_extractor/preprocessor_config.json",
+          "sizeBytes": 518,
+          "sha256": null,
+          "required": true
+        },
+        {
+          "role": "image-encoder-config",
+          "path": "image_encoder/config.json",
+          "url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt-1-1/resolve/043843887ccd51926e3efed36270444a838e7861/image_encoder/config.json",
+          "sizeBytes": 685,
+          "sha256": null,
+          "required": true
+        },
+        {
+          "role": "image-encoder",
+          "path": "image_encoder/model.fp16.safetensors",
+          "url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt-1-1/resolve/043843887ccd51926e3efed36270444a838e7861/image_encoder/model.fp16.safetensors",
+          "sizeBytes": 1264217240,
+          "sha256": null,
+          "required": true
+        },
+        {
+          "role": "vae-config",
+          "path": "vae/config.json",
+          "url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt-1-1/resolve/043843887ccd51926e3efed36270444a838e7861/vae/config.json",
+          "sizeBytes": 607,
+          "sha256": null,
+          "required": true
+        },
+        {
+          "role": "vae",
+          "path": "vae/diffusion_pytorch_model.fp16.safetensors",
+          "url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt-1-1/resolve/043843887ccd51926e3efed36270444a838e7861/vae/diffusion_pytorch_model.fp16.safetensors",
+          "sizeBytes": 195531910,
+          "sha256": null,
+          "required": true
+        },
+        {
+          "role": "unet-config",
+          "path": "unet/config.json",
+          "url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt-1-1/resolve/043843887ccd51926e3efed36270444a838e7861/unet/config.json",
+          "sizeBytes": 984,
+          "sha256": null,
+          "required": false
+        },
+        {
+          "role": "unet",
+          "path": "unet/diffusion_pytorch_model.fp16.safetensors",
+          "url": "https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt-1-1/resolve/043843887ccd51926e3efed36270444a838e7861/unet/diffusion_pytorch_model.fp16.safetensors",
+          "sizeBytes": 3049435836,
+          "sha256": null,
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "stereopilot",
+      "kind": "stereo",
+      "name": "StereoPilot feed-forward stereo conversion",
+      "engine": "stereopilot",
+      "repo": "KlingTeam/StereoPilot",
+      "revision": "f589e22a5e75d9dc0ece1c2d431881f0fec14994",
+      "source": "https://huggingface.co/KlingTeam/StereoPilot",
+      "license": "MIT",
+      "licenseLink": "https://github.com/KlingAIResearch/StereoPilot/blob/main/LICENSE",
+      "commercialUse": "MIT permits commercial use for the StereoPilot weights and code; the Wan2.1 base model carries its own licence.",
+      "gated": false,
+      "requires": [
+        "wan21-t2v-1_3b"
+      ],
+      "recommendedVramBytes": 24696061952,
+      "files": [
+        {
+          "role": "weights",
+          "path": "StereoPilot.safetensors",
+          "url": "https://huggingface.co/KlingTeam/StereoPilot/resolve/f589e22a5e75d9dc0ece1c2d431881f0fec14994/StereoPilot.safetensors",
+          "sizeBytes": 2838114384,
+          "sha256": "3b4df7bed09845d11bb90177ed5aacebeb270081ffd42d27c1d583075a2699d0",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "wan21-t2v-1_3b",
+      "kind": "base",
+      "name": "Wan2.1 T2V 1.3B (base model used by StereoPilot)",
+      "engine": "stereopilot",
+      "repo": "Wan-AI/Wan2.1-T2V-1.3B",
+      "revision": "37ec512624d61f7aa208f7ea8140a131f93afc9a",
+      "source": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B",
+      "license": "Apache-2.0",
+      "licenseLink": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B/blob/main/LICENSE.txt",
+      "commercialUse": "Apache-2.0 with the upstream acceptable-use terms in LICENSE.txt; read them yourself.",
+      "gated": false,
+      "recommendedVramBytes": 17179869184,
+      "files": [
+        {
+          "role": "config",
+          "path": "config.json",
+          "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B/resolve/37ec512624d61f7aa208f7ea8140a131f93afc9a/config.json",
+          "sizeBytes": 249,
+          "sha256": null,
+          "required": true
+        },
+        {
+          "role": "transformer",
+          "path": "diffusion_pytorch_model.safetensors",
+          "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B/resolve/37ec512624d61f7aa208f7ea8140a131f93afc9a/diffusion_pytorch_model.safetensors",
+          "sizeBytes": 5676070424,
+          "sha256": "96b6b242ca1c2f24e9d02cd6596066fab6d310e2d7538f33ae267cb18d957e8f",
+          "required": true
+        },
+        {
+          "role": "text-encoder",
+          "path": "models_t5_umt5-xxl-enc-bf16.pth",
+          "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B/resolve/37ec512624d61f7aa208f7ea8140a131f93afc9a/models_t5_umt5-xxl-enc-bf16.pth",
+          "sizeBytes": 11361920418,
+          "sha256": "7cace0da2b446bbbbc57d031ab6cf163a3d59b366da94e5afe36745b746fd81d",
+          "required": true
+        },
+        {
+          "role": "vae",
+          "path": "Wan2.1_VAE.pth",
+          "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B/resolve/37ec512624d61f7aa208f7ea8140a131f93afc9a/Wan2.1_VAE.pth",
+          "sizeBytes": 507609880,
+          "sha256": "38071ab59bd94681c686fa51d75a1968f64e470262043be31f7a094e442fd981",
+          "required": true
+        },
+        {
+          "role": "tokenizer-map",
+          "path": "google/umt5-xxl/special_tokens_map.json",
+          "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B/resolve/37ec512624d61f7aa208f7ea8140a131f93afc9a/google/umt5-xxl/special_tokens_map.json",
+          "sizeBytes": 6623,
+          "sha256": null,
+          "required": true
+        },
+        {
+          "role": "tokenizer-model",
+          "path": "google/umt5-xxl/spiece.model",
+          "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B/resolve/37ec512624d61f7aa208f7ea8140a131f93afc9a/google/umt5-xxl/spiece.model",
+          "sizeBytes": 4548313,
+          "sha256": "e3909a67b780650b35cf529ac782ad2b6b26e6d1f849d3fbb6a872905f452458",
+          "required": true
+        },
+        {
+          "role": "tokenizer",
+          "path": "google/umt5-xxl/tokenizer.json",
+          "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B/resolve/37ec512624d61f7aa208f7ea8140a131f93afc9a/google/umt5-xxl/tokenizer.json",
+          "sizeBytes": 16837417,
+          "sha256": "6e197b4d3dbd71da14b4eb255f4fa91c9c1f2068b20a2de2472967ca3d22602b",
+          "required": true
+        },
+        {
+          "role": "tokenizer-config",
+          "path": "google/umt5-xxl/tokenizer_config.json",
+          "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B/resolve/37ec512624d61f7aa208f7ea8140a131f93afc9a/google/umt5-xxl/tokenizer_config.json",
+          "sizeBytes": 61728,
+          "sha256": null,
+          "required": true
+        }
+      ]
+    }
+  ],
+  "engines": [
+    {
+      "id": "video-depth-anything",
+      "name": "Video Depth Anything",
+      "repository": "https://github.com/DepthAnything/Video-Depth-Anything",
+      "revision": "4f5ae23172ba60fd7bc11ef671cca678842c7072",
+      "license": "Apache-2.0 for the code; the Base and Large checkpoints are CC-BY-NC-4.0",
+      "licenseLink": "https://github.com/DepthAnything/Video-Depth-Anything/blob/main/LICENSE",
+      "marker": "video_depth_anything/video_depth.py",
+      "required": true
+    },
+    {
+      "id": "stereocrafter",
+      "name": "StereoCrafter",
+      "repository": "https://github.com/TencentARC/StereoCrafter",
+      "revision": "main",
+      "license": "No SPDX identifier is declared; read License-Code.txt in the repository.",
+      "licenseLink": "https://github.com/TencentARC/StereoCrafter",
+      "marker": "pipelines/stereo_video_inpainting.py",
+      "required": false,
+      "note": "Only the stereo inpainting stage is used. The forward-splatting CUDA extension of the upstream repository is not built: this Tool performs the splatting itself in PyTorch. No revision is pinned because upstream publishes no release; the installer records the revision it actually checked out."
+    },
+    {
+      "id": "stereopilot",
+      "name": "StereoPilot",
+      "repository": "https://github.com/KlingAIResearch/StereoPilot",
+      "revision": "main",
+      "license": "MIT",
+      "licenseLink": "https://github.com/KlingAIResearch/StereoPilot/blob/main/LICENSE",
+      "marker": "sample.py",
+      "required": false,
+      "note": "Upstream requires flash-attn, Python 3.12 and about 23 GiB of VRAM, and expects 81-frame 832x480 16 fps clips. No revision is pinned because upstream publishes no release; the installer records the revision it actually checked out."
+    }
+  ]
+}

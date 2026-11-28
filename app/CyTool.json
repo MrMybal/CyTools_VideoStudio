@@ -4,7 +4,7 @@
   "id": "cy.tool.videostudio",
   "name": "CyTools_VideoStudio",
   "displayName": "CyTools VideoStudio",
-  "version": "0.1.1",
+  "version": "0.3.2",
   "description": "Desktop video studio for AI generation, ComfyUI workflows, motion design, RTX/DLSS upscaling, stereo 3D and Gaussian splats. Built on CyToolsCore with MCP, SDK and CLI access.",
   "vendor": "Cyberalien",
   "license": "AGPL-3.0-only",
@@ -936,9 +936,9 @@
       ]
     },
     {
-      "id": "cyvr_enhance",
-      "name": "RTX Video / DLSS (CyVR)",
-      "description": "Run the CyVR video engine with independent, ordered effects and a VR-aware output.",
+      "id": "enhance_nvidia",
+      "name": "RTX Video / DLSS",
+      "description": "Enhance standard video with RTX Video, DLSS and ordered effects. Stereo packing and VR projections are selectable for matching footage.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -997,7 +997,18 @@
               "hsbs",
               "tb",
               "htb"
-            ]
+            ],
+            "title": "Video layout",
+            "description": "Use mono for standard single-view video. Choose stereo packing for footage with two eyes.",
+            "x-cy-ui": {
+              "enumLabels": {
+                "mono": "Mono (standard video)",
+                "sbs": "Side by side",
+                "hsbs": "Half side by side",
+                "tb": "Top and bottom",
+                "htb": "Half top and bottom"
+              }
+            }
           },
           "swap_eyes": {
             "type": "boolean",
@@ -1011,7 +1022,17 @@
               "180",
               "360",
               "fisheye180"
-            ]
+            ],
+            "title": "Projection",
+            "description": "Use flat for standard footage. Select a VR projection to match the source.",
+            "x-cy-ui": {
+              "enumLabels": {
+                "flat": "Flat (standard video)",
+                "180": "VR 180°",
+                "360": "VR 360°",
+                "fisheye180": "Fisheye 180°"
+              }
+            }
           },
           "format": {
             "type": "string",
@@ -1331,6 +1352,459 @@
           "inputFiles": [
             "source"
           ]
+        }
+      },
+      "exclusiveGroups": [
+        "video-models"
+      ]
+    },
+    {
+      "id": "restore_video_gpu",
+      "name": "Restore and upscale video",
+      "description": "Reduce compression artifacts, upscale and enhance SDR frames with selectable models and adaptive PyTorch compute.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "x-cy-kind": "Video"
+          },
+          "artifact_model": {
+            "type": "string",
+            "default": "",
+            "description": "Scale-1 model to reduce block artifacts and ringing before resizing. Use an absolute path or sha256:<digest> from CyModelHub.",
+            "x-cy-kind": "File"
+          },
+          "upscale_model": {
+            "type": "string",
+            "default": "",
+            "description": "Super-resolution model. Zero scale follows its native scale. Use an absolute path or sha256:<digest> from CyModelHub.",
+            "x-cy-kind": "File"
+          },
+          "detail_model": {
+            "type": "string",
+            "default": "",
+            "description": "Optional scale-1 restoration model applied after upscaling. Use an absolute path or sha256:<digest> from CyModelHub.",
+            "x-cy-kind": "File"
+          },
+          "scale": {
+            "type": "integer",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 4,
+            "description": "0 uses the upscale model scale, or 1 without a model. Without weights, scales above 1 use bicubic resizing."
+          },
+          "detail_strength": {
+            "type": "number",
+            "default": 0.2,
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Strength of the edge enhancement applied after the models."
+          },
+          "device": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "cuda",
+              "rocm",
+              "xpu",
+              "mps",
+              "cpu"
+            ],
+            "default": "auto",
+            "description": "Auto selects an available accelerator, falling back to CPU if none is available."
+          },
+          "gpu_index": {
+            "type": "integer",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 31,
+            "description": "Device index in the GPU worker environment."
+          },
+          "precision": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "fp32",
+              "fp16",
+              "bf16"
+            ],
+            "default": "auto",
+            "description": "Auto uses a fast precision supported by the hardware and checkpoint."
+          },
+          "vram_fraction": {
+            "type": "number",
+            "default": 0.82,
+            "minimum": 0.1,
+            "maximum": 0.97,
+            "description": "Fraction of GPU memory currently free that the worker can use for this run."
+          },
+          "batch_size": {
+            "type": "integer",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 32,
+            "description": "0 lets the worker select a batch size for the available memory."
+          },
+          "tile_size": {
+            "type": "integer",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 2048,
+            "description": "0 picks a tile size for the available memory. Explicit tiles must be at least 64 pixels."
+          },
+          "tile_overlap": {
+            "type": "integer",
+            "default": 24,
+            "minimum": 0,
+            "maximum": 96,
+            "description": "Context pixels around model tiles. Increase it to reduce edge seams."
+          },
+          "start_seconds": {
+            "type": "number",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 86400,
+            "description": "Start decoding at this timestamp."
+          },
+          "frame_limit": {
+            "type": "integer",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 1000000,
+            "description": "0 processes the whole selected clip. Use a short limit to check a model."
+          },
+          "fps": {
+            "type": "number",
+            "default": 0,
+            "minimum": 0,
+            "maximum": 240,
+            "description": "0 uses the source nominal rate. A positive value at least 1 normalizes to this output frame rate."
+          },
+          "encoder": {
+            "type": "string",
+            "enum": [
+              "h264",
+              "hevc",
+              "prores",
+              "h264_nvenc",
+              "hevc_nvenc"
+            ],
+            "default": "h264",
+            "description": "Software H.264/HEVC/ProRes or an optional NVIDIA NVENC encoder."
+          },
+          "quality": {
+            "type": "integer",
+            "default": 19,
+            "minimum": 0,
+            "maximum": 51,
+            "description": "H.264/HEVC CRF or NVENC CQ. ProRes uses profile 422."
+          },
+          "threads": {
+            "type": "integer",
+            "default": 2,
+            "minimum": 1,
+            "maximum": 16,
+            "description": "Upper bound for Torch CPU threads and the FFmpeg decoder and encoder."
+          },
+          "copy_audio": {
+            "type": "boolean",
+            "default": true,
+            "description": "Include the first audio track when present, encoded as AAC."
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "video_file": {
+            "type": "string",
+            "minLength": 1,
+            "x-cy-kind": "Video"
+          },
+          "width": {
+            "type": "integer"
+          },
+          "height": {
+            "type": "integer"
+          },
+          "duration": {
+            "type": "number"
+          },
+          "codec": {
+            "type": "string"
+          },
+          "frames": {
+            "type": "integer"
+          },
+          "fps": {
+            "type": "number"
+          },
+          "processing_fps": {
+            "type": "number"
+          },
+          "device": {
+            "type": "object"
+          },
+          "batch_size": {
+            "type": "integer"
+          },
+          "largest_batch": {
+            "type": "integer"
+          },
+          "tile_size": {
+            "type": "integer"
+          },
+          "memory_retries": {
+            "type": "integer"
+          },
+          "memory_budget_bytes": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "peak_allocated_bytes": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "model_stages": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "report_file": {
+            "type": "string",
+            "minLength": 1,
+            "x-cy-kind": "File"
+          }
+        },
+        "required": [
+          "video_file",
+          "width",
+          "height",
+          "duration",
+          "codec",
+          "frames",
+          "fps",
+          "processing_fps",
+          "device",
+          "batch_size",
+          "largest_batch",
+          "tile_size",
+          "memory_retries",
+          "memory_budget_bytes",
+          "peak_allocated_bytes",
+          "model_stages",
+          "report_file"
+        ],
+        "additionalProperties": false
+      },
+      "outputs": [
+        {
+          "id": "video_file",
+          "type": "Video",
+          "description": "video file"
+        },
+        {
+          "id": "width",
+          "type": "StructuredData",
+          "description": "width"
+        },
+        {
+          "id": "height",
+          "type": "StructuredData",
+          "description": "height"
+        },
+        {
+          "id": "duration",
+          "type": "StructuredData",
+          "description": "duration"
+        },
+        {
+          "id": "codec",
+          "type": "StructuredData",
+          "description": "codec"
+        },
+        {
+          "id": "frames",
+          "type": "StructuredData",
+          "description": "frames"
+        },
+        {
+          "id": "fps",
+          "type": "StructuredData",
+          "description": "fps"
+        },
+        {
+          "id": "processing_fps",
+          "type": "StructuredData",
+          "description": "processing fps"
+        },
+        {
+          "id": "device",
+          "type": "StructuredData",
+          "description": "device"
+        },
+        {
+          "id": "batch_size",
+          "type": "StructuredData",
+          "description": "batch size"
+        },
+        {
+          "id": "largest_batch",
+          "type": "StructuredData",
+          "description": "largest batch"
+        },
+        {
+          "id": "tile_size",
+          "type": "StructuredData",
+          "description": "tile size"
+        },
+        {
+          "id": "memory_retries",
+          "type": "StructuredData",
+          "description": "memory retries"
+        },
+        {
+          "id": "memory_budget_bytes",
+          "type": "StructuredData",
+          "description": "memory budget bytes"
+        },
+        {
+          "id": "peak_allocated_bytes",
+          "type": "StructuredData",
+          "description": "peak allocated bytes"
+        },
+        {
+          "id": "model_stages",
+          "type": "StructuredData",
+          "description": "model stages"
+        },
+        {
+          "id": "report_file",
+          "type": "File",
+          "description": "report file"
+        }
+      ],
+      "resourceRequirements": {
+        "ramBytes": 1073741824,
+        "diskBytes": 268435456
+      },
+      "supportedBackends": [],
+      "permissions": [
+        "filesystemExternal"
+      ],
+      "platforms": [
+        {
+          "os": "Windows",
+          "architecture": "x64",
+          "status": "Experimental"
+        },
+        {
+          "os": "Linux",
+          "architecture": "x64",
+          "status": "Experimental"
+        },
+        {
+          "os": "macOS",
+          "architecture": "ARM64",
+          "status": "Unknown"
+        }
+      ],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "extensions": {
+        "videoStudio": {
+          "inputFiles": [
+            "source"
+          ]
+        }
+      },
+      "exclusiveGroups": [
+        "video-models",
+        "media-encode"
+      ]
+    },
+    {
+      "id": "inspect_restoration_devices",
+      "name": "Inspect restoration devices",
+      "description": "List available CPU and GPU backends and their current device memory.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "torch_version": {
+            "type": "string"
+          },
+          "devices": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "torch_version",
+          "devices"
+        ],
+        "additionalProperties": false
+      },
+      "outputs": [
+        {
+          "id": "torch_version",
+          "type": "StructuredData",
+          "description": "torch version"
+        },
+        {
+          "id": "devices",
+          "type": "StructuredData",
+          "description": "devices"
+        }
+      ],
+      "resourceRequirements": {
+        "ramBytes": 536870912,
+        "diskBytes": 33554432
+      },
+      "supportedBackends": [],
+      "permissions": [],
+      "platforms": [
+        {
+          "os": "Windows",
+          "architecture": "x64",
+          "status": "Experimental"
+        },
+        {
+          "os": "Linux",
+          "architecture": "x64",
+          "status": "Experimental"
+        },
+        {
+          "os": "macOS",
+          "architecture": "ARM64",
+          "status": "Unknown"
+        }
+      ],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "extensions": {
+        "videoStudio": {
+          "inputFiles": []
         }
       },
       "exclusiveGroups": [
@@ -2007,6 +2481,7 @@
         "h3-bridge"
       ],
       "permissions": [
+        "filesystemExternal",
         "network"
       ],
       "canRunAsync": true,
@@ -2191,6 +2666,7 @@
         "h3-bridge"
       ],
       "permissions": [
+        "filesystemExternal",
         "network"
       ],
       "canRunAsync": true,
@@ -2486,6 +2962,7 @@
         "h3-bridge"
       ],
       "permissions": [
+        "filesystemExternal",
         "network"
       ],
       "canRunAsync": true,
@@ -2727,6 +3204,7 @@
       },
       "supportedBackends": [],
       "permissions": [
+        "filesystemExternal",
         "network"
       ],
       "canRunAsync": true,
@@ -3672,8 +4150,372 @@
       ]
     },
     {
+      "id": "h3_interpret_unreal_scene",
+      "name": "MiniMax H3 - Interpret an Unreal blocking",
+      "description": "Read a scene package and write, per shot, what the schematic blocking means: layout (where set pieces and characters are in the frame, how far) and a timeline of events (enters, walks towards/away/across, stops, turns, leaves), the camera motion, dialogue, in the MiniMax H3 prompt layout. Rules first; rewrite=\"llm\" asks an LLM to turn it into fluent prose, then checks that sections, dialogue, labels and cut times are intact (falls back to the rules text otherwise). Saves interpretation.json next to scene.json; prompts edited by the user are kept. No generation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scene": {
+            "type": "string",
+            "x-cy-kind": "Directory",
+            "maxLength": 4096,
+            "description": "Folder (or scene.json) exported by the Unreal plugin."
+          },
+          "shots": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reset_edits": {
+            "type": "boolean",
+            "default": false,
+            "description": "Discard the prompts edited by hand and write them again."
+          },
+          "rewrite": {
+            "type": "string",
+            "enum": [
+              "none",
+              "llm"
+            ],
+            "default": "none",
+            "description": "none = rules only; llm = rewrite the rules text with an LLM (checked)."
+          },
+          "provider": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "LLM provider id (list_llm_providers); empty = the one chosen in the application."
+          },
+          "model": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "transport": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "instructions": {
+            "type": "string",
+            "maxLength": 4000,
+            "x-cy-kind": "MultilineString",
+            "description": "Extra direction for the rewrite (tone, genre, era...)."
+          }
+        },
+        "required": [
+          "scene"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "scene": {
+            "type": "string"
+          },
+          "interpretation": {
+            "type": "string"
+          },
+          "shots": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "shots"
+        ]
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912,
+        "diskBytes": 2147483648
+      },
+      "supportedBackends": [],
+      "permissions": [
+        "filesystemExternal",
+        "network"
+      ],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "platforms": [
+        {
+          "os": "Windows",
+          "architecture": "x64",
+          "status": "Experimental"
+        },
+        {
+          "os": "Linux",
+          "architecture": "x64",
+          "status": "Unknown"
+        },
+        {
+          "os": "macOS",
+          "architecture": "ARM64",
+          "status": "Unknown"
+        }
+      ],
+      "extensions": {
+        "videoStudio": {
+          "component": "h3",
+          "operation": "interpret_unreal_scene",
+          "inputFiles": []
+        }
+      },
+      "exclusiveGroups": [
+        "h3-bridge"
+      ]
+    },
+    {
+      "id": "h3_edit_scene_prompt",
+      "name": "MiniMax H3 - Edit the prompt of an Unreal shot",
+      "description": "Replace the prompt that will be used for one shot of a scene package; later interpretations keep it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scene": {
+            "type": "string",
+            "x-cy-kind": "Directory",
+            "maxLength": 4096
+          },
+          "shot": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60000,
+            "x-cy-kind": "MultilineString"
+          }
+        },
+        "required": [
+          "scene",
+          "shot",
+          "prompt"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "shots": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "shots"
+        ]
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912,
+        "diskBytes": 2147483648
+      },
+      "supportedBackends": [],
+      "permissions": [
+        "filesystemExternal",
+        "network"
+      ],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "platforms": [
+        {
+          "os": "Windows",
+          "architecture": "x64",
+          "status": "Experimental"
+        },
+        {
+          "os": "Linux",
+          "architecture": "x64",
+          "status": "Unknown"
+        },
+        {
+          "os": "macOS",
+          "architecture": "ARM64",
+          "status": "Unknown"
+        }
+      ],
+      "extensions": {
+        "videoStudio": {
+          "component": "h3",
+          "operation": "edit_scene_prompt",
+          "inputFiles": []
+        }
+      },
+      "exclusiveGroups": [
+        "h3-bridge"
+      ]
+    },
+    {
+      "id": "h3_spatial_memory",
+      "name": "MiniMax H3 - Spatial memory of a level",
+      "description": "List, pin, unpin, delete or clear the frames and character views remembered for a project and level. Remembered frames are reused as references when a later shot sees the same place.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scene": {
+            "type": "string",
+            "x-cy-kind": "Directory",
+            "maxLength": 4096,
+            "description": "A scene package of the level (its project and level are used)."
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "list",
+              "pin",
+              "unpin",
+              "delete",
+              "clear"
+            ],
+            "default": "list"
+          },
+          "entry": {
+            "type": "string",
+            "description": "Entry id for pin/unpin/delete."
+          },
+          "place": {
+            "type": "string",
+            "description": "For clear: only frames showing this actor/location id."
+          }
+        },
+        "required": [
+          "scene"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "root": {
+            "type": "string"
+          },
+          "frames": {
+            "type": "integer"
+          },
+          "characters": {
+            "type": "integer"
+          },
+          "pinned": {
+            "type": "integer"
+          },
+          "entries": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "entries"
+        ]
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912,
+        "diskBytes": 2147483648
+      },
+      "supportedBackends": [],
+      "permissions": [
+        "filesystemExternal",
+        "network"
+      ],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "platforms": [
+        {
+          "os": "Windows",
+          "architecture": "x64",
+          "status": "Experimental"
+        },
+        {
+          "os": "Linux",
+          "architecture": "x64",
+          "status": "Unknown"
+        },
+        {
+          "os": "macOS",
+          "architecture": "ARM64",
+          "status": "Unknown"
+        }
+      ],
+      "extensions": {
+        "videoStudio": {
+          "component": "h3",
+          "operation": "spatial_memory",
+          "inputFiles": []
+        }
+      },
+      "exclusiveGroups": [
+        "h3-bridge"
+      ]
+    },
+    {
+      "id": "h3_list_llm_providers",
+      "name": "MiniMax H3 - List LLM providers",
+      "description": "Providers available for the prompt rewrite, with their availability on this machine.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "detect": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "providers": {
+            "type": "array"
+          },
+          "settings": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "providers"
+        ]
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912,
+        "diskBytes": 2147483648
+      },
+      "supportedBackends": [],
+      "permissions": [
+        "network"
+      ],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "platforms": [
+        {
+          "os": "Windows",
+          "architecture": "x64",
+          "status": "Experimental"
+        },
+        {
+          "os": "Linux",
+          "architecture": "x64",
+          "status": "Unknown"
+        },
+        {
+          "os": "macOS",
+          "architecture": "ARM64",
+          "status": "Unknown"
+        }
+      ],
+      "extensions": {
+        "videoStudio": {
+          "component": "h3",
+          "operation": "list_llm_providers",
+          "inputFiles": []
+        }
+      },
+      "exclusiveGroups": [
+        "h3-bridge"
+      ]
+    },
+    {
       "id": "gaussian_reconstruct_scene",
-      "name": "Gaussian - Legacy Gaussian preview (experimental)",
+      "name": "Gaussian scenes - Legacy Gaussian preview (experimental)",
       "description": "Reconstruct Gaussian scene",
       "inputSchema": {
         "type": "object",
@@ -4179,7 +5021,7 @@
     },
     {
       "id": "gaussian_analyze_video",
-      "name": "Gaussian - Analyze video",
+      "name": "Gaussian scenes - Analyze video",
       "description": "Analyze video",
       "inputSchema": {
         "type": "object",
@@ -4330,7 +5172,7 @@
     },
     {
       "id": "gaussian_backend_status",
-      "name": "Gaussian - Backend status",
+      "name": "Gaussian scenes - Backend status",
       "description": "Backend status",
       "inputSchema": {
         "type": "object",
@@ -4379,7 +5221,7 @@
     },
     {
       "id": "gaussian_generate_four_d_views",
-      "name": "Gaussian - 4DAnyone - generate synchronized views",
+      "name": "Gaussian scenes - 4DAnyone - generate synchronized views",
       "description": "4DAnyone - generate synchronized views",
       "inputSchema": {
         "type": "object",
@@ -4610,7 +5452,7 @@
     },
     {
       "id": "gaussian_four_d_anyone_status",
-      "name": "Gaussian - 4DAnyone - installation diagnostics",
+      "name": "Gaussian scenes - 4DAnyone - installation diagnostics",
       "description": "4DAnyone - installation diagnostics",
       "inputSchema": {
         "type": "object",
@@ -4659,7 +5501,7 @@
     },
     {
       "id": "gaussian_generate_sharp_video",
-      "name": "Gaussian - SHARP video - navigable sequence",
+      "name": "Gaussian scenes - SHARP video - navigable sequence",
       "description": "Predict one Gaussian scene per selected video frame. No camera tracking, hidden completion or temporal training.",
       "inputSchema": {
         "type": "object",
@@ -4839,7 +5681,7 @@
     },
     {
       "id": "gaussian_sharp_status",
-      "name": "Gaussian - SHARP installation status",
+      "name": "Gaussian scenes - SHARP installation status",
       "description": "Check private runtime and official checkpoint presence; generation validates compatibility.",
       "inputSchema": {
         "type": "object",
@@ -4883,7 +5725,7 @@
     },
     {
       "id": "gaussian_generate_c4g_video",
-      "name": "Gaussian - C4G / T4GS - coherent 4D scene",
+      "name": "Gaussian scenes - C4G / T4GS - coherent 4D scene",
       "description": "Compact timestamp-conditioned Gaussian reconstruction. 224x224 center crop; no generative hidden completion.",
       "inputSchema": {
         "type": "object",
@@ -5035,7 +5877,7 @@
     },
     {
       "id": "gaussian_c4g_status",
-      "name": "Gaussian - C4G installation status",
+      "name": "Gaussian scenes - C4G installation status",
       "description": "Check C4G source and official checkpoint presence.",
       "inputSchema": {
         "type": "object",
@@ -5079,7 +5921,7 @@
     },
     {
       "id": "stereo_convert_stereo3d",
-      "name": "Stereo 3D - Convert to stereoscopic 3D",
+      "name": "Depth and stereoscopy - Convert to stereoscopic 3D",
       "description": "Convert a 2D video into a stereoscopic 3D video: temporally consistent depth, disparity, synthesis of the opposite view, disocclusion filling, optional upscaling and packing into a VR compatible file.",
       "inputSchema": {
         "type": "object",
@@ -6030,7 +6872,7 @@
     },
     {
       "id": "stereo_analyze_video",
-      "name": "Stereo 3D - Analyse a source video",
+      "name": "Depth and stereoscopy - Analyse a source video",
       "description": "Measure the source and report a confidence score, the stereo quality to expect and the artifact risks, with the parameters recommended for this clip. Runs the depth model on sampled frames only.",
       "inputSchema": {
         "type": "object",
@@ -6255,7 +7097,7 @@
     },
     {
       "id": "stereo_estimate_depth",
-      "name": "Stereo 3D - Estimate video depth",
+      "name": "Depth and stereoscopy - Estimate video depth",
       "description": "Run only the temporally consistent depth stage and export the depth as a video and, optionally, as float16 arrays that another Tool can consume.",
       "inputSchema": {
         "type": "object",
@@ -6702,7 +7544,7 @@
     },
     {
       "id": "stereo_upscale_video",
-      "name": "Stereo 3D - Upscale a video",
+      "name": "Depth and stereoscopy - Upscale a video",
       "description": "Run the Real-ESRGAN upscaler alone on any video, before or after a stereo conversion. Accepts a packed stereo file as well.",
       "inputSchema": {
         "type": "object",
@@ -7067,7 +7909,7 @@
     },
     {
       "id": "stereo_package_stereo",
-      "name": "Stereo 3D - Package two eyes into a stereo file",
+      "name": "Depth and stereoscopy - Package two eyes into a stereo file",
       "description": "Pack an existing left/right pair into Side-by-Side, Top-Bottom or anaglyph, with the stereo layout tagged for VR players. No model is loaded.",
       "inputSchema": {
         "type": "object",
@@ -7311,7 +8153,7 @@
     },
     {
       "id": "stereo_diagnose_backend",
-      "name": "Stereo 3D - Diagnose the installation",
+      "name": "Depth and stereoscopy - Diagnose the installation",
       "description": "Report the private interpreter, torch and CUDA, the ffmpeg build and its encoders, the engine checkouts, the installed model packs and the visible GPUs. Loads no model weights.",
       "inputSchema": {
         "type": "object",
@@ -7433,7 +8275,7 @@
     },
     {
       "id": "stereo_model_library_list",
-      "name": "Stereo 3D - model_library_list",
+      "name": "Depth and stereoscopy - model_library_list",
       "description": "List compatible model formats, device capabilities and registered local model/LoRA references.",
       "inputSchema": {
         "type": "object",
@@ -7573,7 +8415,7 @@
     },
     {
       "id": "stereo_model_library_register",
-      "name": "Stereo 3D - model_library_register",
+      "name": "Depth and stereoscopy - model_library_register",
       "description": "Register an existing compatible local model or LoRA by reference; does not download or copy weights. Registration is shared by clients of this local Tool.",
       "inputSchema": {
         "type": "object",
@@ -7717,8 +8559,8 @@
       ]
     },
     {
-      "id": "comfyflow_import_workflow",
-      "name": "ComfyFlow - Import workflow",
+      "id": "workflow_import_workflow",
+      "name": "ComfyUI workflows - Import workflow",
       "description": "Import a ComfyUI workflow (graph saved by the editor, API prompt, or a .cyflow bundle). Analyses node packs, model files and exposable inputs; optionally installs missing node packs and downloads missing models.",
       "inputSchema": {
         "type": "object",
@@ -7800,7 +8642,7 @@
       ],
       "extensions": {
         "videoStudio": {
-          "component": "comfyflow",
+          "component": "workflow",
           "operation": "import_workflow",
           "inputFiles": []
         }
@@ -7810,8 +8652,8 @@
       ]
     },
     {
-      "id": "comfyflow_list_workflows",
-      "name": "ComfyFlow - List workflows",
+      "id": "workflow_list_workflows",
+      "name": "ComfyUI workflows - List workflows",
       "description": "List imported workflows with their dependency summary.",
       "inputSchema": {
         "type": "object",
@@ -7852,7 +8694,7 @@
       ],
       "extensions": {
         "videoStudio": {
-          "component": "comfyflow",
+          "component": "workflow",
           "operation": "list_workflows",
           "inputFiles": []
         }
@@ -7862,8 +8704,8 @@
       ]
     },
     {
-      "id": "comfyflow_inspect_workflow",
-      "name": "ComfyFlow - Inspect workflow",
+      "id": "workflow_inspect_workflow",
+      "name": "ComfyUI workflows - Inspect workflow",
       "description": "Full analysis of an imported workflow: node packs, models, inputs, outputs and current installation status.",
       "inputSchema": {
         "type": "object",
@@ -7919,7 +8761,7 @@
       ],
       "extensions": {
         "videoStudio": {
-          "component": "comfyflow",
+          "component": "workflow",
           "operation": "inspect_workflow",
           "inputFiles": []
         }
@@ -7929,8 +8771,8 @@
       ]
     },
     {
-      "id": "comfyflow_run_workflow",
-      "name": "ComfyFlow - Run workflow",
+      "id": "workflow_run_workflow",
+      "name": "ComfyUI workflows - Run workflow",
       "description": "Execute an imported workflow on the configured ComfyUI server. Inputs are keyed as in inspect_workflow (n<node>_<input>); file inputs accept absolute local paths.",
       "inputSchema": {
         "type": "object",
@@ -8012,7 +8854,7 @@
       ],
       "extensions": {
         "videoStudio": {
-          "component": "comfyflow",
+          "component": "workflow",
           "operation": "run_workflow",
           "inputFiles": []
         }
@@ -8022,8 +8864,209 @@
       ]
     },
     {
-      "id": "comfyflow_server_status",
-      "name": "ComfyFlow - Server status",
+      "id": "workflow_extract_workflow",
+      "name": "ComfyUI workflows - Extract workflow from media",
+      "description": "Read the ComfyUI workflow and/or API prompt embedded in an image (PNG text chunks, WebP/JPEG EXIF) or a video (VHS metadata comment). Writes them as JSON files and optionally imports the workflow.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "x-cy-kind": "File",
+            "description": "Image or video produced by ComfyUI"
+          },
+          "import": {
+            "type": "boolean",
+            "default": true,
+            "x-cy-kind": "Boolean",
+            "description": "Import the extracted workflow (editor graph preferred, else API prompt)"
+          },
+          "name": {
+            "type": "string",
+            "default": "",
+            "description": "Display name; defaults to the media file name"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912
+      },
+      "supportedBackends": [],
+      "permissions": [
+        "network"
+      ],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "estimatedDurationSeconds": 30,
+      "platforms": [
+        {
+          "os": "Windows",
+          "architecture": "x64",
+          "status": "Experimental"
+        },
+        {
+          "os": "Linux",
+          "architecture": "x64",
+          "status": "Unknown"
+        },
+        {
+          "os": "macOS",
+          "architecture": "ARM64",
+          "status": "Unknown"
+        }
+      ],
+      "extensions": {
+        "videoStudio": {
+          "component": "workflow",
+          "operation": "extract_workflow",
+          "inputFiles": [
+            "path"
+          ]
+        }
+      },
+      "exclusiveGroups": [
+        "video-models"
+      ]
+    },
+    {
+      "id": "workflow_export_bundle",
+      "name": "ComfyUI workflows - Export bundle",
+      "description": "Export a workflow with everything needed to reproduce it elsewhere: graph, API prompt, node pack pins (version/commit/url), model list with SHA256 and URLs, engine revision. Optionally copies the model files.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workflowId": {
+            "type": "string"
+          },
+          "include_models": {
+            "type": "boolean",
+            "default": false,
+            "x-cy-kind": "Boolean"
+          },
+          "zip": {
+            "type": "boolean",
+            "default": false,
+            "x-cy-kind": "Boolean"
+          }
+        },
+        "required": [
+          "workflowId"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912
+      },
+      "supportedBackends": [],
+      "permissions": [
+        "network"
+      ],
+      "canRunAsync": true,
+      "canCancel": true,
+      "supportsProgress": true,
+      "estimatedDurationSeconds": 120,
+      "platforms": [
+        {
+          "os": "Windows",
+          "architecture": "x64",
+          "status": "Experimental"
+        },
+        {
+          "os": "Linux",
+          "architecture": "x64",
+          "status": "Unknown"
+        },
+        {
+          "os": "macOS",
+          "architecture": "ARM64",
+          "status": "Unknown"
+        }
+      ],
+      "extensions": {
+        "videoStudio": {
+          "component": "workflow",
+          "operation": "export_bundle",
+          "inputFiles": []
+        }
+      },
+      "exclusiveGroups": [
+        "video-models"
+      ]
+    },
+    {
+      "id": "workflow_remove_workflow",
+      "name": "ComfyUI workflows - Remove workflow",
+      "description": "Move an imported workflow to data/workflows/.trash (never deleted).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workflowId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "workflowId"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "resourceRequirements": {
+        "ramBytes": 536870912
+      },
+      "supportedBackends": [],
+      "permissions": [
+        "network"
+      ],
+      "canRunAsync": true,
+      "canCancel": false,
+      "supportsProgress": true,
+      "platforms": [
+        {
+          "os": "Windows",
+          "architecture": "x64",
+          "status": "Experimental"
+        },
+        {
+          "os": "Linux",
+          "architecture": "x64",
+          "status": "Unknown"
+        },
+        {
+          "os": "macOS",
+          "architecture": "ARM64",
+          "status": "Unknown"
+        }
+      ],
+      "extensions": {
+        "videoStudio": {
+          "component": "workflow",
+          "operation": "remove_workflow",
+          "inputFiles": []
+        }
+      },
+      "exclusiveGroups": [
+        "video-models"
+      ]
+    },
+    {
+      "id": "workflow_server_status",
+      "name": "ComfyUI workflows - Server status",
       "description": "State of the configured ComfyUI backend: reachability, version, embedded engine installation, installed node packs and model folders.",
       "inputSchema": {
         "type": "object",
@@ -8070,7 +9113,7 @@
       ],
       "extensions": {
         "videoStudio": {
-          "component": "comfyflow",
+          "component": "workflow",
           "operation": "server_status",
           "inputFiles": []
         }
@@ -8733,12 +9776,12 @@
   ],
   "standaloneExecutable": "CyTools_VideoStudio.exe",
   "extensions": {
-    "sourceComponents": {
-      "h3": "https://github.com/MrMybal/CyTools_MiniMaxH3",
-      "gaussian": "https://github.com/MrMybal/CyTools_VideoToGaussian",
-      "stereo": "https://github.com/MrMybal/CyTools_VideoToStereo3D",
-      "cyvr": "https://github.com/MrMybal/CyVR_VideoEnhancer",
-      "comfyflow": "https://github.com/MrMybal/CyTools_ComfyFlow"
-    }
+    "embeddedEngines": [
+      "h3",
+      "gaussian",
+      "stereo",
+      "nvidia",
+      "workflow"
+    ]
   }
 }

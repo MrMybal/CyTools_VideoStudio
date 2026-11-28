@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "app": {
+    "id": "cy.tool.videostudio",
+    "name": "CyTools_VideoStudio",
+    "file_name": "CyTools_VideoStudio",
+    "publisher": "Cyberalien",
+    "description": "Desktop video studio for AI generation, ComfyUI workflows, motion design, RTX/DLSS upscaling, stereo 3D and Gaussian splats. Built on CyToolsCore with MCP, SDK and CLI access."
+  },
+  "source": {
+    "github": "MrMybal/CyTools_VideoStudio"
+  },
+  "platforms": {
+    "windows": {
+      "archs": [
+        "x64"
+      ],
+      "main_executable": "CyTools_VideoStudio.exe"
+    },
+    "linux": {
+      "archs": [
+        "x64"
+      ],
+      "main_executable": "CyTools_VideoStudio.sh"
+    }
+  },
+  "install": {
+    "scopes": [
+      "user"
+    ],
+    "default_scope": "user",
+    "allow_custom_dir": true
+  },
+  "paths": {
+    "config": "{install_dir}/data/settings",
+    "data": "{install_dir}/data",
+    "cache": "{install_dir}/data/cache",
+    "logs": "{install_dir}/data/logs"
+  },
+  "files": {
+    "mutable": [
+      "data/**",
+      "runtime/engines/**",
+      "runtime/interpreters/**",
+      "runtime/components/**",
+      "runtime/sources/**",
+      "runtime/downloads/**",
+      "runtime/download-cache/**",
+      "runtime/cuda-12.4/**",
+      "runtime/huggingface/**",
+      "runtime/ComfyUI/**",
+      "runtime/comfy-base/**",
+      "runtime/comfy-python/**",
+      "runtime/comfy-state/**",
+      "runtime/restoration-envs/**"
+    ]
+  },
+  "integration": {
+    "shortcuts": [
+      {
+        "location": "start_menu",
+        "name": "CyTools_VideoStudio",
+        "target": "{install_dir}/{app.main_executable}"
+      }
+    ]
+  },
+  "processes": {
+    "close_strategy": "ask",
+    "graceful_timeout_s": 30
+  },
+  "update": {
+    "channels": [
+      "stable"
+    ],
+    "default_channel": "stable",
+    "auto_download": false,
+    "confirm_startup": false
+  },
+  "portable": {
+    "windows": true,
+    "linux": true,
+    "config": "data/settings",
+    "data": "data",
+    "cache": "data/cache",
+    "logs": "data/logs",
+    "preserve": [
+      "runtime/engines",
+      "runtime/interpreters",
+      "runtime/components",
+      "runtime/sources",
+      "runtime/downloads",
+      "runtime/download-cache",
+      "runtime/cuda-12.4",
+      "runtime/huggingface",
+      "runtime/ComfyUI",
+      "runtime/comfy-base",
+      "runtime/comfy-python",
+      "runtime/comfy-state",
+      "runtime/restoration-envs"
+    ]
+  },
+  "linux_packages": {
+    "run": true,
+    "deb": {
+      "enabled": true,
+      "package": "cytools-videostudio",
+      "maintainer": "Cyberalien",
+      "section": "utils",
+      "depends": "libc6 (>= 2.39), libcurl4t64, libssl3t64, libgl1, libgl1-mesa-dri, libxcb-cursor0, libxkbcommon-x11-0, libportaudio2, libsndfile1"
+    }
+  },
+  "signing": {
+    "mode": "github"
+  }
+}

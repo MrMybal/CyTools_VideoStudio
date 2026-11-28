@@ -1,0 +1,30 @@
+{
+  "operations": {
+    "convert_stereo3d": {
+      "models": ["video-depth-anything-checkpoint"],
+      "baseParameter": "depth_encoder",
+      "devices": ["cuda", "cpu"],
+      "deviceNote": "CUDA is the tested path. CPU runs the same code but is far slower; use it only for short clips or when no NVIDIA GPU is present. model_profile selects a depth checkpoint; the upscaler is selected by upscale_model."
+    },
+    "estimate_depth": {
+      "models": ["video-depth-anything-checkpoint"],
+      "baseParameter": "depth_encoder",
+      "devices": ["cuda", "cpu"],
+      "deviceNote": "CUDA is the tested path. CPU runs the same code but is far slower."
+    },
+    "upscale_video": {
+      "models": ["real-esrgan-checkpoint"],
+      "devices": ["cuda", "cpu"],
+      "deviceNote": "CUDA is the tested path. CPU runs the same code but is far slower."
+    }
+  },
+  "formats": {
+    "video-depth-anything-checkpoint": {
+      "suffix": ".pth",
+      "bases": ["vits", "vitb", "vitl"]
+    },
+    "real-esrgan-checkpoint": {
+      "suffix": ".pth"
+    }
+  }
+}

@@ -27,10 +27,13 @@ def invoke(context, settings, program, arguments, *, progress_seconds=0):
         try:
             track(context, process)
             with stdout_path.open('rb') as updates:
+                pending = b''
                 while process.poll() is None:
                     context.cancellation.sleep(0.15)
                     if progress_seconds:
-                        times = re.findall(rb'^out_time_us=(\d+)$', updates.read(16384), re.M)
+                        # Parse complete lines only: a read can stop in the middle of a number.
+                        complete, _, pending = (pending + updates.read(16384)).rpartition(b'\n')
+                        times = re.findall(rb'^out_time_us=(\d+)\r?$', complete, re.M)
                         if times:
                             percent = min(97, 4 + 92 * int(times[-1]) / 1e6 / progress_seconds)
                             context.progress(percent, currentStep='Encoding')
@@ -66,7 +69,7 @@ def probe(context, settings, source):
                 break
         except (ValueError, TypeError):
             duration = 0
-    return dict(width=video['width'], height=video['height'], codec=video['codec_name'],
+    return dict(width=video['width'], height=video['height'], codec=video.get('codec_name', ''),
                 duration=duration, streams=streams), video['index']
 
 

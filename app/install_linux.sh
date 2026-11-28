@@ -7,12 +7,12 @@ CYUI=
 if [ "$#" -ge 1 ]; then WHEEL=$1; fi
 if [ "$#" -ge 2 ]; then CYUI=$2; fi
 if [ -z "$WHEEL" ]; then
-    for candidate in "$ROOT"/runtime/packages/cytools_core-0.12.0-*.whl; do
+    for candidate in "$ROOT"/runtime/packages/cytools_core-0.14.2-*.whl; do
         [ -f "$candidate" ] && WHEEL=$candidate && break
     done
 fi
 if [ -z "$WHEEL" ]; then
-    echo 'Pass the CyToolsCore 0.12.0 Linux wheel as the first argument.' >&2
+    echo 'Pass the CyToolsCore 0.14.2 Linux wheel as the first argument.' >&2
     exit 1
 fi
 if [ -z "$CYUI" ]; then

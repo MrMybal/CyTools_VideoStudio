@@ -9,11 +9,11 @@
   },
   "   Derniere verification : ": {
     "en": "   Last check: ",
-    "fr": "   Derniere verification : "
+    "fr": "   Dernière vérification : "
   },
   "   Last check: ": {
     "en": "   Last check: ",
-    "fr": "   Derniere verification : "
+    "fr": "   Dernière vérification : "
   },
   "   Disponible : ": {
     "en": "   Available: ",
@@ -169,11 +169,11 @@
   },
   " - acces public, aucune autorisation requise": {
     "en": " - public access, no authorization required",
-    "fr": " - acces public, aucune autorisation requise"
+    "fr": " - accès public, aucune autorisation requise"
   },
   " - public access, no authorization required": {
     "en": " - public access, no authorization required",
-    "fr": " - acces public, aucune autorisation requise"
+    "fr": " - accès public, aucune autorisation requise"
   },
   " - en file : ": {
     "en": " - queued: ",
@@ -305,11 +305,11 @@
   },
   " Gio avec les fichiers optionnels du mode qualite.": {
     "en": " GiB including optional quality-mode files.",
-    "fr": " Gio avec les fichiers optionnels du mode qualite."
+    "fr": " Gio avec les fichiers optionnels du mode qualité."
   },
   " GiB including optional quality-mode files.": {
     "en": " GiB including optional quality-mode files.",
-    "fr": " Gio avec les fichiers optionnels du mode qualite."
+    "fr": " Gio avec les fichiers optionnels du mode qualité."
   },
   " Gio disque. Valeurs declarees, pas des mesures.": {
     "en": " GiB disk. Declared values, not measurements.",
@@ -545,11 +545,11 @@
   },
   "1. Choisir une video": {
     "en": "1. Choose a video",
-    "fr": "1. Choisir une video"
+    "fr": "1. Choisir une vidéo"
   },
   "1. Choose a video": {
     "en": "1. Choose a video",
-    "fr": "1. Choisir une video"
+    "fr": "1. Choisir une vidéo"
   },
   "1. Moteur : ": {
     "en": "1. Engine: ",
@@ -601,11 +601,11 @@
   },
   "1. Tache et modele": {
     "en": "1. Task and model",
-    "fr": "1. Tache et modele"
+    "fr": "1. Tache et modèle"
   },
   "1. Task and model": {
     "en": "1. Task and model",
-    "fr": "1. Tache et modele"
+    "fr": "1. Tache et modèle"
   },
   "2. Application CyTools": {
     "en": "2. CyTools application",
@@ -649,11 +649,11 @@
   },
   "2. Creer un jeton de lecture autorisant les depots gated. Il est remis au cache Hugging Face du compte, jamais a un job ni a un journal.": {
     "en": "2. Create a read token for gated repositories. It is stored in your Hugging Face cache, never in a job or log.",
-    "fr": "2. Creer un jeton de lecture autorisant les depots gated. Il est remis au cache Hugging Face du compte, jamais a un job ni a un journal."
+    "fr": "2. Créer un jeton de lecture autorisant les depots gated. Il est remis au cache Hugging Face du compte, jamais a un job ni a un journal."
   },
   "2. Create a read token for gated repositories. It is stored in your Hugging Face cache, never in a job or log.": {
     "en": "2. Create a read token for gated repositories. It is stored in your Hugging Face cache, never in a job or log.",
-    "fr": "2. Creer un jeton de lecture autorisant les depots gated. Il est remis au cache Hugging Face du compte, jamais a un job ni a un journal."
+    "fr": "2. Créer un jeton de lecture autorisant les depots gated. Il est remis au cache Hugging Face du compte, jamais a un job ni a un journal."
   },
   "2. Créez un jeton de lecture autorisant ce dépôt, puis connectez le compte. Le jeton transite par une entrée protégée, reste dans le cache Hugging Face du compte système et n'apparaît ni dans les jobs, ni dans les journaux, ni dans le manifeste.": {
     "en": "2. Create a read token with access to this repository, then connect the account. The token uses a protected input channel and stays in your system account's Hugging Face cache, never in jobs, logs or the manifest.",
@@ -685,31 +685,31 @@
   },
   "3. Poids de modeles : aucun": {
     "en": "3. Model weights: none",
-    "fr": "3. Poids de modeles : aucun"
+    "fr": "3. Poids de modèles : aucun"
   },
   "3. Model weights: none": {
     "en": "3. Model weights: none",
-    "fr": "3. Poids de modeles : aucun"
+    "fr": "3. Poids de modèles : aucun"
   },
   "3. Poids des modeles": {
     "en": "3. Model weights",
-    "fr": "3. Poids des modeles"
+    "fr": "3. Poids des modèles"
   },
   "3. Model weights": {
     "en": "3. Model weights",
-    "fr": "3. Poids des modeles"
+    "fr": "3. Poids des modèles"
   },
   "3. Poids du modele": {
     "en": "3. Model weights",
-    "fr": "3. Poids du modele"
+    "fr": "3. Poids du modèle"
   },
   "3. Reglages": {
     "en": "3. Settings",
-    "fr": "3. Reglages"
+    "fr": "3. Réglages"
   },
   "3. Settings": {
     "en": "3. Settings",
-    "fr": "3. Reglages"
+    "fr": "3. Réglages"
   },
   "3. Telecharger les poids et encodeurs (5,82 Go). Un refus 401/403 indique des droits ou une licence a verifier sur la page du modele.": {
     "en": "3. Download weights and encoders (5.82 GB). A 401/403 response means you should check access rights or the license on the model page.",
@@ -737,7 +737,7 @@
   },
   "4. Generation": {
     "en": "4. Generation",
-    "fr": "4. Generation"
+    "fr": "4. Génération"
   },
   "4. Moteur d inference LTX-2": {
     "en": "4. LTX-2 inference engine",
@@ -749,27 +749,27 @@
   },
   "5. Reglages": {
     "en": "5. Settings",
-    "fr": "5. Reglages"
+    "fr": "5. Réglages"
   },
   "5. Settings": {
     "en": "5. Settings",
-    "fr": "5. Reglages"
+    "fr": "5. Réglages"
   },
   "5. Resultat": {
     "en": "5. Result",
-    "fr": "5. Resultat"
+    "fr": "5. Résultat"
   },
   "5. Result": {
     "en": "5. Result",
-    "fr": "5. Resultat"
+    "fr": "5. Résultat"
   },
   "A eviter (ignore par les modeles sans guidance)": {
     "en": "Avoid (ignored by models without guidance)",
-    "fr": "A eviter (ignore par les modeles sans guidance)"
+    "fr": "A eviter (ignore par les modèles sans guidance)"
   },
   "Avoid (ignored by models without guidance)": {
     "en": "Avoid (ignored by models without guidance)",
-    "fr": "A eviter (ignore par les modeles sans guidance)"
+    "fr": "A eviter (ignore par les modèles sans guidance)"
   },
   "A eviter (optionnel)": {
     "en": "Avoid (optional)",
@@ -781,11 +781,11 @@
   },
   "A installer dans Modeles": {
     "en": "Install in Models",
-    "fr": "A installer dans Modeles"
+    "fr": "A installer dans Modèles"
   },
   "Install in Models": {
     "en": "Install in Models",
-    "fr": "A installer dans Modeles"
+    "fr": "A installer dans Modèles"
   },
   "A reparer : ": {
     "en": "Repair needed: ",
@@ -829,35 +829,35 @@
   },
   "Accepter la licence pour activer le telechargement et la reparation.": {
     "en": "Accept the license to enable download and repair.",
-    "fr": "Accepter la licence pour activer le telechargement et la reparation."
+    "fr": "Accepter la licence pour activer le téléchargement et la reparation."
   },
   "Accept the license to enable download and repair.": {
     "en": "Accept the license to enable download and repair.",
-    "fr": "Accepter la licence pour activer le telechargement et la reparation."
+    "fr": "Accepter la licence pour activer le téléchargement et la reparation."
   },
   "Acces au complement qualite": {
     "en": "Quality add-on access",
-    "fr": "Acces au complement qualite"
+    "fr": "Accès au complement qualité"
   },
   "Quality add-on access": {
     "en": "Quality add-on access",
-    "fr": "Acces au complement qualite"
+    "fr": "Accès au complement qualité"
   },
   "Acces au depot (optionnel)": {
     "en": "Repository access (optional)",
-    "fr": "Acces au depot (optionnel)"
+    "fr": "Accès au depot (optionnel)"
   },
   "Repository access (optional)": {
     "en": "Repository access (optional)",
-    "fr": "Acces au depot (optionnel)"
+    "fr": "Accès au depot (optionnel)"
   },
   "Acces officiel SMPLify": {
     "en": "Official SMPLify access",
-    "fr": "Acces officiel SMPLify"
+    "fr": "Accès officiel SMPLify"
   },
   "Official SMPLify access": {
     "en": "Official SMPLify access",
-    "fr": "Acces officiel SMPLify"
+    "fr": "Accès officiel SMPLify"
   },
   "Activation au prochain lancement apres fermeture des interfaces et connexions MCP. Donnees conservees. Aucun depot public du Manager configure par defaut.": {
     "en": "Activation on next launch after closing all interfaces and MCP connections. Data is preserved. No public Manager repository is configured by default.",
@@ -885,11 +885,11 @@
   },
   "Actualiser l etat": {
     "en": "Refresh status",
-    "fr": "Actualiser l etat"
+    "fr": "Actualiser l état"
   },
   "Refresh status": {
     "en": "Refresh status",
-    "fr": "Actualiser l etat"
+    "fr": "Actualiser l état"
   },
   "Actualiser la liste": {
     "en": "Refresh list",
@@ -949,11 +949,11 @@
   },
   "Algorithme geometrique : aucun modele IA, compte fournisseur ou poids a telecharger.": {
     "en": "Geometric algorithm: no AI model, provider account or weights to download.",
-    "fr": "Algorithme geometrique : aucun modele IA, compte fournisseur ou poids a telecharger."
+    "fr": "Algorithme geometrique : aucun modèle IA, compte fournisseur ou poids a télécharger."
   },
   "Geometric algorithm: no AI model, provider account or weights to download.": {
     "en": "Geometric algorithm: no AI model, provider account or weights to download.",
-    "fr": "Algorithme geometrique : aucun modele IA, compte fournisseur ou poids a telecharger."
+    "fr": "Algorithme geometrique : aucun modèle IA, compte fournisseur ou poids a télécharger."
   },
   "Alignement blocs 4x4": {
     "en": "4x4 block alignment",
@@ -997,11 +997,11 @@
   },
   "Annuler la generation": {
     "en": "Cancel generation",
-    "fr": "Annuler la generation"
+    "fr": "Annuler la génération"
   },
   "Cancel generation": {
     "en": "Cancel generation",
-    "fr": "Annuler la generation"
+    "fr": "Annuler la génération"
   },
   "Annuler la maintenance": {
     "en": "Cancel maintenance",
@@ -1029,11 +1029,11 @@
   },
   "Annuler le telechargement": {
     "en": "Cancel download",
-    "fr": "Annuler le telechargement"
+    "fr": "Annuler le téléchargement"
   },
   "Cancel download": {
     "en": "Cancel download",
-    "fr": "Annuler le telechargement"
+    "fr": "Annuler le téléchargement"
   },
   "Annuler maintenance": {
     "en": "Cancel maintenance",
@@ -1153,11 +1153,11 @@
   },
   "Application CyTools, moteur diffusers et poids des modeles evoluent separement.": {
     "en": "CyTools application, diffusers engine and model weights evolve independently.",
-    "fr": "Application CyTools, moteur diffusers et poids des modeles evoluent separement."
+    "fr": "Application CyTools, moteur diffusers et poids des modèles evoluent separement."
   },
   "CyTools application, diffusers engine and model weights evolve independently.": {
     "en": "CyTools application, diffusers engine and model weights evolve independently.",
-    "fr": "Application CyTools, moteur diffusers et poids des modeles evoluent separement."
+    "fr": "Application CyTools, moteur diffusers et poids des modèles evoluent separement."
   },
   "Application CyTools_Flux1": {
     "en": "CyTools_Flux1 application",
@@ -1241,11 +1241,11 @@
   },
   "Appliquer les reglages recommandes": {
     "en": "Apply recommended settings",
-    "fr": "Appliquer les reglages recommandes"
+    "fr": "Appliquer les réglages recommandes"
   },
   "Apply recommended settings": {
     "en": "Apply recommended settings",
-    "fr": "Appliquer les reglages recommandes"
+    "fr": "Appliquer les réglages recommandes"
   },
   "Arabe : fournir un texte vocalise si necessaire (Tashkeel desactive). Voix exigeant un phonemiseur auxiliaire non prises en charge.": {
     "en": "Arabic: provide vowel marks if needed (Tashkeel disabled). Voices requiring an auxiliary phonemizer are unsupported.",
@@ -1373,43 +1373,43 @@
   },
   "Aucun modele IA ni poids a installer.": {
     "en": "No AI model or weights to install.",
-    "fr": "Aucun modele IA ni poids a installer."
+    "fr": "Aucun modèle IA ni poids a installer."
   },
   "No AI model or weights to install.": {
     "en": "No AI model or weights to install.",
-    "fr": "Aucun modele IA ni poids a installer."
+    "fr": "Aucun modèle IA ni poids a installer."
   },
   "Aucun modele IA, poids, compte ou GPU requis. Le moteur est fourni dans le runtime prive. Reparer installe une version epinglee dans un nouvel environnement puis la teste.": {
     "en": "No AI model, weights, account or GPU required. The engine is in the private runtime. Repair installs a pinned version in a new environment, then tests it.",
-    "fr": "Aucun modele IA, poids, compte ou GPU requis. Le moteur est fourni dans le runtime prive. Reparer installe une version epinglee dans un nouvel environnement puis la teste."
+    "fr": "Aucun modèle IA, poids, compte ou GPU requis. Le moteur est fourni dans le runtime prive. Reparer installe une version epinglee dans un nouvel environnement puis la teste."
   },
   "No AI model, weights, account or GPU required. The engine is in the private runtime. Repair installs a pinned version in a new environment, then tests it.": {
     "en": "No AI model, weights, account or GPU required. The engine is in the private runtime. Repair installs a pinned version in a new environment, then tests it.",
-    "fr": "Aucun modele IA, poids, compte ou GPU requis. Le moteur est fourni dans le runtime prive. Reparer installe une version epinglee dans un nouvel environnement puis la teste."
+    "fr": "Aucun modèle IA, poids, compte ou GPU requis. Le moteur est fourni dans le runtime prive. Reparer installe une version epinglee dans un nouvel environnement puis la teste."
   },
   "Aucun modele de ce Tool n est soumis a autorisation. Une connexion sert uniquement a lever une limite de debit anonyme ou a utiliser un miroir prive. Le jeton passe par l entree standard du processus de maintenance : jamais dans une commande, un job ou un journal.": {
     "en": "None of this Tool's models requires authorization. Sign-in is only useful for anonymous rate limits or private mirrors. Tokens go through the maintenance process's standard input, never a command, job or log.",
-    "fr": "Aucun modele de ce Tool n est soumis a autorisation. Une connexion sert uniquement a lever une limite de debit anonyme ou a utiliser un miroir prive. Le jeton passe par l entree standard du processus de maintenance : jamais dans une commande, un job ou un journal."
+    "fr": "Aucun modèle de ce Tool n est soumis a autorisation. Une connexion sert uniquement a lever une limite de débit anonyme ou a utiliser un miroir prive. Le jeton passe par l entree standard du processus de maintenance : jamais dans une commande, un job ou un journal."
   },
   "None of this Tool's models requires authorization. Sign-in is only useful for anonymous rate limits or private mirrors. Tokens go through the maintenance process's standard input, never a command, job or log.": {
     "en": "None of this Tool's models requires authorization. Sign-in is only useful for anonymous rate limits or private mirrors. Tokens go through the maintenance process's standard input, never a command, job or log.",
-    "fr": "Aucun modele de ce Tool n est soumis a autorisation. Une connexion sert uniquement a lever une limite de debit anonyme ou a utiliser un miroir prive. Le jeton passe par l entree standard du processus de maintenance : jamais dans une commande, un job ou un journal."
+    "fr": "Aucun modèle de ce Tool n est soumis a autorisation. Une connexion sert uniquement a lever une limite de débit anonyme ou a utiliser un miroir prive. Le jeton passe par l entree standard du processus de maintenance : jamais dans une commande, un job ou un journal."
   },
   "Aucun modele installe pour cette tache. Ouvrez l onglet Modeles, acceptez la licence puis telechargez une variante.": {
     "en": "No model installed for this task. Open Models, accept the license and download a variant.",
-    "fr": "Aucun modele installe pour cette tache. Ouvrez l onglet Modeles, acceptez la licence puis telechargez une variante."
+    "fr": "Aucun modèle installe pour cette tache. Ouvrez l onglet Modèles, acceptez la licence puis téléchargez une variante."
   },
   "No model installed for this task. Open Models, accept the license and download a variant.": {
     "en": "No model installed for this task. Open Models, accept the license and download a variant.",
-    "fr": "Aucun modele installe pour cette tache. Ouvrez l onglet Modeles, acceptez la licence puis telechargez une variante."
+    "fr": "Aucun modèle installe pour cette tache. Ouvrez l onglet Modèles, acceptez la licence puis téléchargez une variante."
   },
   "Aucun resultat pour le moment.": {
     "en": "No results yet.",
-    "fr": "Aucun resultat pour le moment."
+    "fr": "Aucun résultat pour le moment."
   },
   "No results yet.": {
     "en": "No results yet.",
-    "fr": "Aucun resultat pour le moment."
+    "fr": "Aucun résultat pour le moment."
   },
   "Aucune voix correspondante": {
     "en": "No matching voice",
@@ -1429,11 +1429,11 @@
   },
   "Base Color, Metallic, Roughness et Alpha, sans modele neuronal.": {
     "en": "Base Color, Metallic, Roughness and Alpha, without a neural model.",
-    "fr": "Base Color, Metallic, Roughness et Alpha, sans modele neuronal."
+    "fr": "Base Color, Metallic, Roughness et Alpha, sans modèle neuronal."
   },
   "Base Color, Metallic, Roughness and Alpha, without a neural model.": {
     "en": "Base Color, Metallic, Roughness and Alpha, without a neural model.",
-    "fr": "Base Color, Metallic, Roughness et Alpha, sans modele neuronal."
+    "fr": "Base Color, Metallic, Roughness et Alpha, sans modèle neuronal."
   },
   "Budget indisponible pour ces valeurs.": {
     "en": "Budget unavailable for these values.",
@@ -1485,11 +1485,11 @@
   },
   "Carte absente ; relancer une generation.": {
     "en": "Map missing; run generation again.",
-    "fr": "Carte absente ; relancer une generation."
+    "fr": "Carte absente ; relancer une génération."
   },
   "Map missing; run generation again.": {
     "en": "Map missing; run generation again.",
-    "fr": "Carte absente ; relancer une generation."
+    "fr": "Carte absente ; relancer une génération."
   },
   "Catalogue officiel : 177 voix. Filtrez par langue ou nom (fr_FR, en_US...). Licence propre a chaque voix.": {
     "en": "Official catalog: 177 voices. Filter by language or name (fr_FR, en_US...). Each voice has its own license.",
@@ -1501,35 +1501,35 @@
   },
   "Ce Tool ne telecharge aucun poids. Les trois flux restent distincts : application, moteur et poids ; seul le troisieme est vide ici.": {
     "en": "This Tool downloads no weights. Application, engine and weights remain separate; only the third category is empty here.",
-    "fr": "Ce Tool ne telecharge aucun poids. Les trois flux restent distincts : application, moteur et poids ; seul le troisieme est vide ici."
+    "fr": "Ce Tool ne téléchargé aucun poids. Les trois flux restent distincts : application, moteur et poids ; seul le troisieme est vide ici."
   },
   "This Tool downloads no weights. Application, engine and weights remain separate; only the third category is empty here.": {
     "en": "This Tool downloads no weights. Application, engine and weights remain separate; only the third category is empty here.",
-    "fr": "Ce Tool ne telecharge aucun poids. Les trois flux restent distincts : application, moteur et poids ; seul le troisieme est vide ici."
+    "fr": "Ce Tool ne téléchargé aucun poids. Les trois flux restent distincts : application, moteur et poids ; seul le troisieme est vide ici."
   },
   "Ce modele est public : aucun jeton n est necessaire. Un jeton de lecture sert uniquement si votre reseau ou un miroir prive l exige, ou en cas de limitation de debit. Il est place dans le magasin d identifiants du systeme, jamais dans un job, le manifeste, les arguments de commande ou ce journal.": {
     "en": "This model is public: no token needed. A read token is only useful if your network or private mirror requires it, or for rate limits. It stays in the system credential store, never jobs, manifests, command arguments or this log.",
-    "fr": "Ce modele est public : aucun jeton n est necessaire. Un jeton de lecture sert uniquement si votre reseau ou un miroir prive l exige, ou en cas de limitation de debit. Il est place dans le magasin d identifiants du systeme, jamais dans un job, le manifeste, les arguments de commande ou ce journal."
+    "fr": "Ce modèle est public : aucun jeton n est necessaire. Un jeton de lecture sert uniquement si votre reseau ou un miroir prive l exige, ou en cas de limitation de débit. Il est place dans le magasin d identifiants du système, jamais dans un job, le manifeste, les arguments de commande ou ce journal."
   },
   "This model is public: no token needed. A read token is only useful if your network or private mirror requires it, or for rate limits. It stays in the system credential store, never jobs, manifests, command arguments or this log.": {
     "en": "This model is public: no token needed. A read token is only useful if your network or private mirror requires it, or for rate limits. It stays in the system credential store, never jobs, manifests, command arguments or this log.",
-    "fr": "Ce modele est public : aucun jeton n est necessaire. Un jeton de lecture sert uniquement si votre reseau ou un miroir prive l exige, ou en cas de limitation de debit. Il est place dans le magasin d identifiants du systeme, jamais dans un job, le manifeste, les arguments de commande ou ce journal."
+    "fr": "Ce modèle est public : aucun jeton n est necessaire. Un jeton de lecture sert uniquement si votre reseau ou un miroir prive l exige, ou en cas de limitation de débit. Il est place dans le magasin d identifiants du système, jamais dans un job, le manifeste, les arguments de commande ou ce journal."
   },
   "Ce modele est public sous licence MIT : aucun compte ni acceptation de conditions n est necessaire. Une connexion Hugging Face ne sert qu en cas de limitation reseau ou de proxy d entreprise. Le jeton passe par l entree standard du sous-processus et rejoint le cache du fournisseur ; il n apparait ni dans la ligne de commande, ni dans les jobs, ni dans le journal.": {
     "en": "This model is public under MIT: no account or acceptance required. Hugging Face sign-in is only useful for rate limits or corporate proxies. The token goes through subprocess standard input into the provider cache, never command arguments, jobs or logs.",
-    "fr": "Ce modele est public sous licence MIT : aucun compte ni acceptation de conditions n est necessaire. Une connexion Hugging Face ne sert qu en cas de limitation reseau ou de proxy d entreprise. Le jeton passe par l entree standard du sous-processus et rejoint le cache du fournisseur ; il n apparait ni dans la ligne de commande, ni dans les jobs, ni dans le journal."
+    "fr": "Ce modèle est public sous licence MIT : aucun compte ni acceptation de conditions n est necessaire. Une connexion Hugging Face ne sert qu en cas de limitation reseau ou de proxy d entreprise. Le jeton passe par l entree standard du sous-processus et rejoint le cache du fournisseur ; il n apparait ni dans la ligne de commande, ni dans les jobs, ni dans le journal."
   },
   "This model is public under MIT: no account or acceptance required. Hugging Face sign-in is only useful for rate limits or corporate proxies. The token goes through subprocess standard input into the provider cache, never command arguments, jobs or logs.": {
     "en": "This model is public under MIT: no account or acceptance required. Hugging Face sign-in is only useful for rate limits or corporate proxies. The token goes through subprocess standard input into the provider cache, never command arguments, jobs or logs.",
-    "fr": "Ce modele est public sous licence MIT : aucun compte ni acceptation de conditions n est necessaire. Une connexion Hugging Face ne sert qu en cas de limitation reseau ou de proxy d entreprise. Le jeton passe par l entree standard du sous-processus et rejoint le cache du fournisseur ; il n apparait ni dans la ligne de commande, ni dans les jobs, ni dans le journal."
+    "fr": "Ce modèle est public sous licence MIT : aucun compte ni acceptation de conditions n est necessaire. Une connexion Hugging Face ne sert qu en cas de limitation reseau ou de proxy d entreprise. Le jeton passe par l entree standard du sous-processus et rejoint le cache du fournisseur ; il n apparait ni dans la ligne de commande, ni dans les jobs, ni dans le journal."
   },
   "Ce que la video doit montrer : sujet, action, lumiere, mouvement de camera.": {
     "en": "What the video should show: subject, action, lighting, camera movement.",
-    "fr": "Ce que la video doit montrer : sujet, action, lumiere, mouvement de camera."
+    "fr": "Ce que la vidéo doit montrer : sujet, action, lumiere, mouvement de camera."
   },
   "What the video should show: subject, action, lighting, camera movement.": {
     "en": "What the video should show: subject, action, lighting, camera movement.",
-    "fr": "Ce que la video doit montrer : sujet, action, lumiere, mouvement de camera."
+    "fr": "Ce que la vidéo doit montrer : sujet, action, lumiere, mouvement de camera."
   },
   "Centre roughness": {
     "en": "Roughness midpoint",
@@ -1637,19 +1637,19 @@
   },
   "Composants (poids principaux et modeles auxiliaires)": {
     "en": "Components (main weights and auxiliary models)",
-    "fr": "Composants (poids principaux et modeles auxiliaires)"
+    "fr": "Composants (poids principaux et modèles auxiliaires)"
   },
   "Components (main weights and auxiliary models)": {
     "en": "Components (main weights and auxiliary models)",
-    "fr": "Composants (poids principaux et modeles auxiliaires)"
+    "fr": "Composants (poids principaux et modèles auxiliaires)"
   },
   "Composants : DiT acestep-v15-turbo, VAE, encodeur de texte Qwen3-Embedding-0.6B et modele de langage 5Hz 1.7B. Les quatre sont necessaires ; le modele de langage sert a la planification et a l ecriture des paroles.": {
     "en": "Components: DiT acestep-v15-turbo, VAE, Qwen3-Embedding-0.6B text encoder and 5Hz 1.7B language model. All four are required; the language model handles planning and lyrics.",
-    "fr": "Composants : DiT acestep-v15-turbo, VAE, encodeur de texte Qwen3-Embedding-0.6B et modele de langage 5Hz 1.7B. Les quatre sont necessaires ; le modele de langage sert a la planification et a l ecriture des paroles."
+    "fr": "Composants : DiT acestep-v15-turbo, VAE, encodeur de texte Qwen3-Embedding-0.6B et modèle de langage 5Hz 1.7B. Les quatre sont necessaires ; le modèle de langage sert a la planification et a l ecriture des paroles."
   },
   "Components: DiT acestep-v15-turbo, VAE, Qwen3-Embedding-0.6B text encoder and 5Hz 1.7B language model. All four are required; the language model handles planning and lyrics.": {
     "en": "Components: DiT acestep-v15-turbo, VAE, Qwen3-Embedding-0.6B text encoder and 5Hz 1.7B language model. All four are required; the language model handles planning and lyrics.",
-    "fr": "Composants : DiT acestep-v15-turbo, VAE, encodeur de texte Qwen3-Embedding-0.6B et modele de langage 5Hz 1.7B. Les quatre sont necessaires ; le modele de langage sert a la planification et a l ecriture des paroles."
+    "fr": "Composants : DiT acestep-v15-turbo, VAE, encodeur de texte Qwen3-Embedding-0.6B et modèle de langage 5Hz 1.7B. Les quatre sont necessaires ; le modèle de langage sert a la planification et a l ecriture des paroles."
   },
   "Compte SMPLify": {
     "en": "SMPLify account",
@@ -1709,11 +1709,11 @@
   },
   "Connexion et telechargement SMPLify": {
     "en": "SMPLify sign-in and download",
-    "fr": "Connexion et telechargement SMPLify"
+    "fr": "Connexion et téléchargement SMPLify"
   },
   "SMPLify sign-in and download": {
     "en": "SMPLify sign-in and download",
-    "fr": "Connexion et telechargement SMPLify"
+    "fr": "Connexion et téléchargement SMPLify"
   },
   "Connexion locale": {
     "en": "Local sign-in",
@@ -1809,35 +1809,35 @@
   },
   "Creer un jeton": {
     "en": "Create a token",
-    "fr": "Creer un jeton"
+    "fr": "Créer un jeton"
   },
   "Create a token": {
     "en": "Create a token",
-    "fr": "Creer un jeton"
+    "fr": "Créer un jeton"
   },
   "Creer un jeton de lecture": {
     "en": "Create a read token",
-    "fr": "Creer un jeton de lecture"
+    "fr": "Créer un jeton de lecture"
   },
   "Create a read token": {
     "en": "Create a read token",
-    "fr": "Creer un jeton de lecture"
+    "fr": "Créer un jeton de lecture"
   },
   "Creer un maillage": {
     "en": "Create a mesh",
-    "fr": "Creer un maillage"
+    "fr": "Créer un maillage"
   },
   "Create a mesh": {
     "en": "Create a mesh",
-    "fr": "Creer un maillage"
+    "fr": "Créer un maillage"
   },
   "Creer un objet 3D": {
     "en": "Create a 3D object",
-    "fr": "Creer un objet 3D"
+    "fr": "Créer un objet 3D"
   },
   "Create a 3D object": {
     "en": "Create a 3D object",
-    "fr": "Creer un objet 3D"
+    "fr": "Créer un objet 3D"
   },
   "Crete dBFS": {
     "en": "Peak dBFS",
@@ -1885,11 +1885,11 @@
   },
   "Decodeur video": {
     "en": "Video decoder",
-    "fr": "Decodeur video"
+    "fr": "Decodeur vidéo"
   },
   "Video decoder": {
     "en": "Video decoder",
-    "fr": "Decodeur video"
+    "fr": "Decodeur vidéo"
   },
   "Decrire un son ; le Tool ecrit un WAV mono dans le workspace du job.": {
     "en": "Describe a sound; the Tool writes a mono WAV in the job workspace.",
@@ -1997,35 +1997,35 @@
   },
   "Dernier resultat": {
     "en": "Latest result",
-    "fr": "Dernier resultat"
+    "fr": "Dernier résultat"
   },
   "Latest result": {
     "en": "Latest result",
-    "fr": "Dernier resultat"
+    "fr": "Dernier résultat"
   },
   "Derniere release vue : ": {
     "en": "Last release seen: ",
-    "fr": "Derniere release vue : "
+    "fr": "Dernière release vue : "
   },
   "Last release seen: ": {
     "en": "Last release seen: ",
-    "fr": "Derniere release vue : "
+    "fr": "Dernière release vue : "
   },
   "Derniere revision vue : ": {
     "en": "Last revision seen: ",
-    "fr": "Derniere revision vue : "
+    "fr": "Dernière revision vue : "
   },
   "Last revision seen: ": {
     "en": "Last revision seen: ",
-    "fr": "Derniere revision vue : "
+    "fr": "Dernière revision vue : "
   },
   "Derniere verification : ": {
     "en": "Last check: ",
-    "fr": "Derniere verification : "
+    "fr": "Dernière vérification : "
   },
   "Last check: ": {
     "en": "Last check: ",
-    "fr": "Derniere verification : "
+    "fr": "Dernière vérification : "
   },
   "Desactiver": {
     "en": "Disable",
@@ -2137,11 +2137,11 @@
   },
   "Dossier des modeles : ": {
     "en": "Models folder: ",
-    "fr": "Dossier des modeles : "
+    "fr": "Dossier des modèles : "
   },
   "Models folder: ": {
     "en": "Models folder: ",
-    "fr": "Dossier des modeles : "
+    "fr": "Dossier des modèles : "
   },
   "Dossier export": {
     "en": "Export folder",
@@ -2153,59 +2153,59 @@
   },
   "Dossier resultat": {
     "en": "Results folder",
-    "fr": "Dossier resultat"
+    "fr": "Dossier résultat"
   },
   "Results folder": {
     "en": "Results folder",
-    "fr": "Dossier resultat"
+    "fr": "Dossier résultat"
   },
   "Duree": {
     "en": "Duration",
-    "fr": "Duree"
+    "fr": "Durée"
   },
   "Duration": {
     "en": "Duration",
-    "fr": "Duree"
+    "fr": "Durée"
   },
   "Duree ": {
     "en": "Duration ",
-    "fr": "Duree "
+    "fr": "Durée "
   },
   "Duration ": {
     "en": "Duration ",
-    "fr": "Duree "
+    "fr": "Durée "
   },
   "Duree (s)##": {
     "en": "Duration (s)##",
-    "fr": "Duree (s)##"
+    "fr": "Durée (s)##"
   },
   "Duration (s)##": {
     "en": "Duration (s)##",
-    "fr": "Duree (s)##"
+    "fr": "Durée (s)##"
   },
   "Duree (s)": {
     "en": "Duration (s)",
-    "fr": "Duree (s)"
+    "fr": "Durée (s)"
   },
   "Duree / debit (1 = normal)": {
     "en": "Duration / speed (1 = normal)",
-    "fr": "Duree / debit (1 = normal)"
+    "fr": "Durée / débit (1 = normal)"
   },
   "Duration / speed (1 = normal)": {
     "en": "Duration / speed (1 = normal)",
-    "fr": "Duree / debit (1 = normal)"
+    "fr": "Durée / débit (1 = normal)"
   },
   "Duree visee (0 = auto)##lyrics": {
     "en": "Target duration (0 = auto)##lyrics",
-    "fr": "Duree visee (0 = auto)##lyrics"
+    "fr": "Durée visée (0 = auto)##lyrics"
   },
   "Target duration (0 = auto)##lyrics": {
     "en": "Target duration (0 = auto)##lyrics",
-    "fr": "Duree visee (0 = auto)##lyrics"
+    "fr": "Durée visée (0 = auto)##lyrics"
   },
   "Duree visee (0 = auto)": {
     "en": "Target duration (0 = auto)",
-    "fr": "Duree visee (0 = auto)"
+    "fr": "Durée visée (0 = auto)"
   },
   "Déconnecter": {
     "en": "Disconnect",
@@ -2309,11 +2309,11 @@
   },
   "Enregistrer les reglages": {
     "en": "Save settings",
-    "fr": "Enregistrer les reglages"
+    "fr": "Enregistrer les réglages"
   },
   "Save settings": {
     "en": "Save settings",
-    "fr": "Enregistrer les reglages"
+    "fr": "Enregistrer les réglages"
   },
   "Enregistrer preferences": {
     "en": "Save preferences",
@@ -2361,11 +2361,11 @@
   },
   "Etapes (0 = valeur du modele)": {
     "en": "Steps (0 = model default)",
-    "fr": "Etapes (0 = valeur du modele)"
+    "fr": "Etapes (0 = valeur du modèle)"
   },
   "Steps (0 = model default)": {
     "en": "Steps (0 = model default)",
-    "fr": "Etapes (0 = valeur du modele)"
+    "fr": "Etapes (0 = valeur du modèle)"
   },
   "Etapes de diffusion##": {
     "en": "Diffusion steps##",
@@ -2381,43 +2381,43 @@
   },
   "Etat": {
     "en": "Status",
-    "fr": "Etat"
+    "fr": "État"
   },
   "Status": {
     "en": "Status",
-    "fr": "Etat"
+    "fr": "État"
   },
   "Etat : ": {
     "en": "Status: ",
-    "fr": "Etat : "
+    "fr": "État : "
   },
   "Status: ": {
     "en": "Status: ",
-    "fr": "Etat : "
+    "fr": "État : "
   },
   "Etat : incomplet, ": {
     "en": "Status: incomplete, ",
-    "fr": "Etat : incomplet, "
+    "fr": "État : incomplet, "
   },
   "Status: incomplete, ": {
     "en": "Status: incomplete, ",
-    "fr": "Etat : incomplet, "
+    "fr": "État : incomplet, "
   },
   "Etat : installe et verifie (taille de chaque fichier controlee).": {
     "en": "Status: installed and verified (each file size checked).",
-    "fr": "Etat : installe et verifie (taille de chaque fichier controlee)."
+    "fr": "État : installe et verifie (taille de chaque fichier controlee)."
   },
   "Status: installed and verified (each file size checked).": {
     "en": "Status: installed and verified (each file size checked).",
-    "fr": "Etat : installe et verifie (taille de chaque fichier controlee)."
+    "fr": "État : installe et verifie (taille de chaque fichier controlee)."
   },
   "Etat global : ": {
     "en": "Overall status: ",
-    "fr": "Etat global : "
+    "fr": "État global : "
   },
   "Overall status: ": {
     "en": "Overall status: ",
-    "fr": "Etat global : "
+    "fr": "État global : "
   },
   "Executer": {
     "en": "Run",
@@ -2541,11 +2541,11 @@
   },
   "Faisabilite par moteur, avec les reglages actuels": {
     "en": "Feasibility per engine with current settings",
-    "fr": "Faisabilite par moteur, avec les reglages actuels"
+    "fr": "Faisabilite par moteur, avec les réglages actuels"
   },
   "Feasibility per engine with current settings": {
     "en": "Feasibility per engine with current settings",
-    "fr": "Faisabilite par moteur, avec les reglages actuels"
+    "fr": "Faisabilite par moteur, avec les réglages actuels"
   },
   "Fichier": {
     "en": "File",
@@ -2669,11 +2669,11 @@
   },
   "Fusion miroir (qualite)": {
     "en": "Mirror fusion (quality)",
-    "fr": "Fusion miroir (qualite)"
+    "fr": "Fusion miroir (qualité)"
   },
   "Mirror fusion (quality)": {
     "en": "Mirror fusion (quality)",
-    "fr": "Fusion miroir (qualite)"
+    "fr": "Fusion miroir (qualité)"
   },
   "GENERER L ATLAS": {
     "en": "GENERATE ATLAS",
@@ -2741,11 +2741,11 @@
   },
   "Generer la video": {
     "en": "Generate video",
-    "fr": "Generer la video"
+    "fr": "Generer la vidéo"
   },
   "Generate video": {
     "en": "Generate video",
-    "fr": "Generer la video"
+    "fr": "Generer la vidéo"
   },
   "Generer le WAV": {
     "en": "Generate WAV",
@@ -2761,11 +2761,11 @@
   },
   "Generer le modele": {
     "en": "Generate model",
-    "fr": "Generer le modele"
+    "fr": "Generer le modèle"
   },
   "Generate model": {
     "en": "Generate model",
-    "fr": "Generer le modele"
+    "fr": "Generer le modèle"
   },
   "Generer le rig": {
     "en": "Generate rig",
@@ -2793,11 +2793,11 @@
   },
   "Generer produit un GLB rigge, deux FBX, un squelette JSON et une matrice NPZ. Les poids NPZ portent sur les points echantillonnes par UniRig ; le GLB transfere les poids au mesh original. Retoucher le squelette dans un DCC peut ameliorer la qualite. La progression indique les etapes terminees, pas une estimation du temps restant.": {
     "en": "Generate produces a rigged GLB, two FBX files, a JSON skeleton and an NPZ matrix. NPZ weights refer to UniRig's sampled points; the GLB transfers weights to the original mesh. Editing the skeleton in a DCC may improve quality. Progress shows completed steps, not estimated time remaining.",
-    "fr": "Generer produit un GLB rigge, deux FBX, un squelette JSON et une matrice NPZ. Les poids NPZ portent sur les points echantillonnes par UniRig ; le GLB transfere les poids au mesh original. Retoucher le squelette dans un DCC peut ameliorer la qualite. La progression indique les etapes terminees, pas une estimation du temps restant."
+    "fr": "Generer produit un GLB rigge, deux FBX, un squelette JSON et une matrice NPZ. Les poids NPZ portent sur les points echantillonnes par UniRig ; le GLB transfere les poids au mesh original. Retoucher le squelette dans un DCC peut ameliorer la qualité. La progression indique les etapes terminées, pas une estimation du temps restant."
   },
   "Generate produces a rigged GLB, two FBX files, a JSON skeleton and an NPZ matrix. NPZ weights refer to UniRig's sampled points; the GLB transfers weights to the original mesh. Editing the skeleton in a DCC may improve quality. Progress shows completed steps, not estimated time remaining.": {
     "en": "Generate produces a rigged GLB, two FBX files, a JSON skeleton and an NPZ matrix. NPZ weights refer to UniRig's sampled points; the GLB transfers weights to the original mesh. Editing the skeleton in a DCC may improve quality. Progress shows completed steps, not estimated time remaining.",
-    "fr": "Generer produit un GLB rigge, deux FBX, un squelette JSON et une matrice NPZ. Les poids NPZ portent sur les points echantillonnes par UniRig ; le GLB transfere les poids au mesh original. Retoucher le squelette dans un DCC peut ameliorer la qualite. La progression indique les etapes terminees, pas une estimation du temps restant."
+    "fr": "Generer produit un GLB rigge, deux FBX, un squelette JSON et une matrice NPZ. Les poids NPZ portent sur les points echantillonnes par UniRig ; le GLB transfere les poids au mesh original. Retoucher le squelette dans un DCC peut ameliorer la qualité. La progression indique les etapes terminées, pas une estimation du temps restant."
   },
   "Geometrie + UV + normales ; materiaux/textures sources non transferes. Pas de bake integre.": {
     "en": "Geometry + UV + normals; source materials/textures are not transferred. No integrated bake.",
@@ -2837,11 +2837,11 @@
   },
   "Guidance (-1 = valeur du modele)": {
     "en": "Guidance (-1 = model default)",
-    "fr": "Guidance (-1 = valeur du modele)"
+    "fr": "Guidance (-1 = valeur du modèle)"
   },
   "Guidance (-1 = model default)": {
     "en": "Guidance (-1 = model default)",
-    "fr": "Guidance (-1 = valeur du modele)"
+    "fr": "Guidance (-1 = valeur du modèle)"
   },
   "Guide de demarrage": {
     "en": "Getting started",
@@ -2937,11 +2937,11 @@
   },
   "Import de la video en cours...": {
     "en": "Importing video...",
-    "fr": "Import de la video en cours..."
+    "fr": "Import de la vidéo en cours..."
   },
   "Importing video...": {
     "en": "Importing video...",
-    "fr": "Import de la video en cours..."
+    "fr": "Import de la vidéo en cours..."
   },
   "Importer SMPL": {
     "en": "Import SMPL",
@@ -2969,11 +2969,11 @@
   },
   "Imposer une duree": {
     "en": "Set a duration",
-    "fr": "Imposer une duree"
+    "fr": "Imposer une durée"
   },
   "Set a duration": {
     "en": "Set a duration",
-    "fr": "Imposer une duree"
+    "fr": "Imposer une durée"
   },
   "Index GPU": {
     "en": "GPU index",
@@ -3009,11 +3009,11 @@
   },
   "Inscrivez-vous et acceptez personnellement les conditions SMPLify. Importez le modele neutre autorise, ou connectez-vous ci-dessous. Aucun mot de passe sauvegarde.": {
     "en": "Register and personally accept the SMPLify terms. Import the authorized neutral model or sign in below. Passwords are not saved.",
-    "fr": "Inscrivez-vous et acceptez personnellement les conditions SMPLify. Importez le modele neutre autorise, ou connectez-vous ci-dessous. Aucun mot de passe sauvegarde."
+    "fr": "Inscrivez-vous et acceptez personnellement les conditions SMPLify. Importez le modèle neutre autorise, ou connectez-vous ci-dessous. Aucun mot de passe sauvegarde."
   },
   "Register and personally accept the SMPLify terms. Import the authorized neutral model or sign in below. Passwords are not saved.": {
     "en": "Register and personally accept the SMPLify terms. Import the authorized neutral model or sign in below. Passwords are not saved.",
-    "fr": "Inscrivez-vous et acceptez personnellement les conditions SMPLify. Importez le modele neutre autorise, ou connectez-vous ci-dessous. Aucun mot de passe sauvegarde."
+    "fr": "Inscrivez-vous et acceptez personnellement les conditions SMPLify. Importez le modèle neutre autorise, ou connectez-vous ci-dessous. Aucun mot de passe sauvegarde."
   },
   "Inspecter": {
     "en": "Inspect",
@@ -3025,19 +3025,19 @@
   },
   "Inspecter la video": {
     "en": "Inspect video",
-    "fr": "Inspecter la video"
+    "fr": "Inspecter la vidéo"
   },
   "Inspect video": {
     "en": "Inspect video",
-    "fr": "Inspecter la video"
+    "fr": "Inspecter la vidéo"
   },
   "Installation : telechargement, verification des fichiers, essai natif sur sphere puis activation. Aucun compte ou jeton requis.": {
     "en": "Installation: download, file verification, native sphere test, then activation. No account or token required.",
-    "fr": "Installation : telechargement, verification des fichiers, essai natif sur sphere puis activation. Aucun compte ou jeton requis."
+    "fr": "Installation : téléchargement, vérification des fichiers, essai natif sur sphere puis activation. Aucun compte ou jeton requis."
   },
   "Installation: download, file verification, native sphere test, then activation. No account or token required.": {
     "en": "Installation: download, file verification, native sphere test, then activation. No account or token required.",
-    "fr": "Installation : telechargement, verification des fichiers, essai natif sur sphere puis activation. Aucun compte ou jeton requis."
+    "fr": "Installation : téléchargement, vérification des fichiers, essai natif sur sphere puis activation. Aucun compte ou jeton requis."
   },
   "Installation epinglee 1.2.0 : Windows 21 529 937 octets ; Linux 28 808 384 octets.": {
     "en": "Pinned installation 1.2.0: Windows 21,529,937 bytes; Linux 28,808,384 bytes.",
@@ -3065,11 +3065,11 @@
   },
   "Installation et modeles": {
     "en": "Installation and models",
-    "fr": "Installation et modeles"
+    "fr": "Installation et modèles"
   },
   "Installation and models": {
     "en": "Installation and models",
-    "fr": "Installation et modeles"
+    "fr": "Installation et modèles"
   },
   "Installation guidee / les modeles restent dans data/models": {
     "en": "Guided installation / models stay in data/models",
@@ -3177,11 +3177,11 @@
   },
   "Installer derniere version": {
     "en": "Install latest version",
-    "fr": "Installer derniere version"
+    "fr": "Installer dernière version"
   },
   "Install latest version": {
     "en": "Install latest version",
-    "fr": "Installer derniere version"
+    "fr": "Installer dernière version"
   },
   "Installer et tester la version disponible": {
     "en": "Install and test available version",
@@ -3217,11 +3217,11 @@
   },
   "J ai lu et accepte la licence du modele": {
     "en": "I have read and accept the model license",
-    "fr": "J ai lu et accepte la licence du modele"
+    "fr": "J ai lu et accepte la licence du modèle"
   },
   "I have read and accept the model license": {
     "en": "I have read and accept the model license",
-    "fr": "J ai lu et accepte la licence du modele"
+    "fr": "J ai lu et accepte la licence du modèle"
   },
   "J ai lu et j accepte personnellement la licence de cette voix": {
     "en": "I have read and personally accept this voice's license",
@@ -3285,11 +3285,11 @@
   },
   "Jobs et resultats : ": {
     "en": "Jobs and results: ",
-    "fr": "Jobs et resultats : "
+    "fr": "Jobs et résultats : "
   },
   "Jobs and results: ": {
     "en": "Jobs and results: ",
-    "fr": "Jobs et resultats : "
+    "fr": "Jobs et résultats : "
   },
   "Joindre source et suite en un fichier": {
     "en": "Join source and continuation into one file",
@@ -3309,19 +3309,19 @@
   },
   "J’accepte personnellement la licence du modele": {
     "en": "I personally accept the model license",
-    "fr": "J’accepte personnellement la licence du modele"
+    "fr": "J’accepte personnellement la licence du modèle"
   },
   "I personally accept the model license": {
     "en": "I personally accept the model license",
-    "fr": "J’accepte personnellement la licence du modele"
+    "fr": "J’accepte personnellement la licence du modèle"
   },
   "J’ai consulte et accepte la licence du modele": {
     "en": "I have reviewed and accepted the model license",
-    "fr": "J’ai consulte et accepte la licence du modele"
+    "fr": "J’ai consulte et accepte la licence du modèle"
   },
   "I have reviewed and accepted the model license": {
     "en": "I have reviewed and accepted the model license",
-    "fr": "J’ai consulte et accepte la licence du modele"
+    "fr": "J’ai consulte et accepte la licence du modèle"
   },
   "L'acceptation reste personnelle : elle ne remplace pas la lecture du texte officiel.": {
     "en": "Acceptance is personal and does not replace reading the official text.",
@@ -3333,11 +3333,11 @@
   },
   "LTX-2  /  video et audio generes ensemble": {
     "en": "LTX-2 / video and audio generated together",
-    "fr": "LTX-2  /  video et audio generes ensemble"
+    "fr": "LTX-2  /  vidéo et audio generes ensemble"
   },
   "LTX-2 / video and audio generated together": {
     "en": "LTX-2 / video and audio generated together",
-    "fr": "LTX-2  /  video et audio generes ensemble"
+    "fr": "LTX-2  /  vidéo et audio generes ensemble"
   },
   "La configuration auxiliaire OPT est installee avec les poids. Le traitement fonctionne ensuite hors ligne. La maintenance peut etre annulee ; les fichiers partiels sont conserves pour reprise.": {
     "en": "The auxiliary OPT configuration is installed with the weights. Processing then works offline. Maintenance can be cancelled; partial files are kept for resuming.",
@@ -3349,11 +3349,11 @@
   },
   "La duree suit le fichier source.": {
     "en": "Duration follows the source file.",
-    "fr": "La duree suit le fichier source."
+    "fr": "La durée suit le fichier source."
   },
   "Duration follows the source file.": {
     "en": "Duration follows the source file.",
-    "fr": "La duree suit le fichier source."
+    "fr": "La durée suit le fichier source."
   },
   "La release doit fournir cytools-app.zip et cytools-app.zip.sha256 (format decrit dans app/UPDATES.md). L archive est verifiee avant extraction, preparee dans runtime/updates, puis activee au prochain lancement. L ancienne application est conservee pour restauration et data/ n est jamais remplace.": {
     "en": "The release must provide cytools-app.zip and cytools-app.zip.sha256 (format in app/UPDATES.md). The archive is verified before extraction, staged in runtime/updates, and activated on next launch. The previous application is kept for rollback and data/ is never replaced.",
@@ -3381,27 +3381,27 @@
   },
   "La revision est construite dans un environnement separe et controlee (imports, points d entree, parametres) avant activation. Aucune generation complete n est executee par ce controle.": {
     "en": "The revision is built in a separate environment and checked (imports, entry points, parameters) before activation. This check does not run a complete generation.",
-    "fr": "La revision est construite dans un environnement separe et controlee (imports, points d entree, parametres) avant activation. Aucune generation complete n est executee par ce controle."
+    "fr": "La revision est construite dans un environnement separe et controlee (imports, points d entree, paramètres) avant activation. Aucune génération complete n est executee par ce controle."
   },
   "The revision is built in a separate environment and checked (imports, entry points, parameters) before activation. This check does not run a complete generation.": {
     "en": "The revision is built in a separate environment and checked (imports, entry points, parameters) before activation. This check does not run a complete generation.",
-    "fr": "La revision est construite dans un environnement separe et controlee (imports, points d entree, parametres) avant activation. Aucune generation complete n est executee par ce controle."
+    "fr": "La revision est construite dans un environnement separe et controlee (imports, points d entree, paramètres) avant activation. Aucune génération complete n est executee par ce controle."
   },
   "La revision telechargee est construite dans un environnement separe et doit importer ltx_pipelines avant d etre activee. L ancien environnement reste en place pour la restauration.": {
     "en": "The downloaded revision is built in a separate environment and must import ltx_pipelines before activation. The old environment is kept for rollback.",
-    "fr": "La revision telechargee est construite dans un environnement separe et doit importer ltx_pipelines avant d etre activee. L ancien environnement reste en place pour la restauration."
+    "fr": "La revision téléchargée est construite dans un environnement separe et doit importer ltx_pipelines avant d etre activee. L ancien environnement reste en place pour la restauration."
   },
   "The downloaded revision is built in a separate environment and must import ltx_pipelines before activation. The old environment is kept for rollback.": {
     "en": "The downloaded revision is built in a separate environment and must import ltx_pipelines before activation. The old environment is kept for rollback.",
-    "fr": "La revision telechargee est construite dans un environnement separe et doit importer ltx_pipelines avant d etre activee. L ancien environnement reste en place pour la restauration."
+    "fr": "La revision téléchargée est construite dans un environnement separe et doit importer ltx_pipelines avant d etre activee. L ancien environnement reste en place pour la restauration."
   },
   "La taille de sortie suit le format de cette image, ajuste aux tailles d'entrainement du modele.": {
     "en": "Output dimensions follow this image's aspect ratio, adjusted to the model's training sizes.",
-    "fr": "La taille de sortie suit le format de cette image, ajuste aux tailles d'entrainement du modele."
+    "fr": "La taille de sortie suit le format de cette image, ajuste aux tailles d'entrainement du modèle."
   },
   "Output dimensions follow this image's aspect ratio, adjusted to the model's training sizes.": {
     "en": "Output dimensions follow this image's aspect ratio, adjusted to the model's training sizes.",
-    "fr": "La taille de sortie suit le format de cette image, ajuste aux tailles d'entrainement du modele."
+    "fr": "La taille de sortie suit le format de cette image, ajuste aux tailles d'entrainement du modèle."
   },
   "La version visee est installee dans runtime/environments, testee par une generation reelle, puis activee. L ancienne reste disponible pour un retour arriere. Une version incompatible avec les dependances epinglees est refusee au moment de la preparation, sans toucher au moteur actif.": {
     "en": "The target version is installed in runtime/environments, tested with real generation, then activated. The old version remains available for rollback. Incompatibility with pinned dependencies is rejected during preparation without changing the active engine.",
@@ -3469,11 +3469,11 @@
   },
   "Le depot GitHub de cette application n est pas connu par defaut : aucun depot n est invente. Le renseigner ici pour activer ses mises a jour. Les releases de l application sont distinctes du moteur et des poids du modele.": {
     "en": "This application's GitHub repository is not known by default; no repository is invented. Enter it here to enable updates. Application releases are separate from the engine and model weights.",
-    "fr": "Le depot GitHub de cette application n est pas connu par defaut : aucun depot n est invente. Le renseigner ici pour activer ses mises a jour. Les releases de l application sont distinctes du moteur et des poids du modele."
+    "fr": "Le depot GitHub de cette application n est pas connu par defaut : aucun depot n est invente. Le renseigner ici pour activer ses mises a jour. Les releases de l application sont distinctes du moteur et des poids du modèle."
   },
   "This application's GitHub repository is not known by default; no repository is invented. Enter it here to enable updates. Application releases are separate from the engine and model weights.": {
     "en": "This application's GitHub repository is not known by default; no repository is invented. Enter it here to enable updates. Application releases are separate from the engine and model weights.",
-    "fr": "Le depot GitHub de cette application n est pas connu par defaut : aucun depot n est invente. Le renseigner ici pour activer ses mises a jour. Les releases de l application sont distinctes du moteur et des poids du modele."
+    "fr": "Le depot GitHub de cette application n est pas connu par defaut : aucun depot n est invente. Le renseigner ici pour activer ses mises a jour. Les releases de l application sont distinctes du moteur et des poids du modèle."
   },
   "Le detourage peut recuperer un checkpoint supplementaire au premier usage. La maintenance peut etre annulee ; les fichiers partiels sont conserves pour reprise.": {
     "en": "Background removal may download an additional checkpoint on first use. Maintenance can be cancelled; partial files are kept for resuming.",
@@ -3485,11 +3485,11 @@
   },
   "Le diagnostic demarre un processus isole qui lit torch, CUDA et les modeles installes. Il n'ouvre aucun point de controle.": {
     "en": "Diagnostics starts an isolated process to inspect torch, CUDA and installed models. It does not open any checkpoint.",
-    "fr": "Le diagnostic demarre un processus isole qui lit torch, CUDA et les modeles installes. Il n'ouvre aucun point de controle."
+    "fr": "Le diagnostic demarre un processus isole qui lit torch, CUDA et les modèles installes. Il n'ouvre aucun point de controle."
   },
   "Diagnostics starts an isolated process to inspect torch, CUDA and installed models. It does not open any checkpoint.": {
     "en": "Diagnostics starts an isolated process to inspect torch, CUDA and installed models. It does not open any checkpoint.",
-    "fr": "Le diagnostic demarre un processus isole qui lit torch, CUDA et les modeles installes. Il n'ouvre aucun point de controle."
+    "fr": "Le diagnostic demarre un processus isole qui lit torch, CUDA et les modèles installes. Il n'ouvre aucun point de controle."
   },
   "Le format GLB triangule les faces, meme apres un remeshing quad.": {
     "en": "GLB triangulates faces, even after quad remeshing.",
@@ -3517,19 +3517,19 @@
   },
   "Le mode qualite exige l IC-LoRA de detaillage.": {
     "en": "Quality mode requires the detail IC-LoRA.",
-    "fr": "Le mode qualite exige l IC-LoRA de detaillage."
+    "fr": "Le mode qualité exige l IC-LoRA de detaillage."
   },
   "Quality mode requires the detail IC-LoRA.": {
     "en": "Quality mode requires the detail IC-LoRA.",
-    "fr": "Le mode qualite exige l IC-LoRA de detaillage."
+    "fr": "Le mode qualité exige l IC-LoRA de detaillage."
   },
   "Le modele de langage 5Hz seul : il ecrit des paroles structurees et les metadonnees musicales, sans produire d audio.": {
     "en": "The 5Hz language model alone: writes structured lyrics and musical metadata, without producing audio.",
-    "fr": "Le modele de langage 5Hz seul : il ecrit des paroles structurees et les metadonnees musicales, sans produire d audio."
+    "fr": "Le modèle de langage 5Hz seul : il ecrit des paroles structurees et les metadonnees musicales, sans produire d audio."
   },
   "The 5Hz language model alone: writes structured lyrics and musical metadata, without producing audio.": {
     "en": "The 5Hz language model alone: writes structured lyrics and musical metadata, without producing audio.",
-    "fr": "Le modele de langage 5Hz seul : il ecrit des paroles structurees et les metadonnees musicales, sans produire d audio."
+    "fr": "Le modèle de langage 5Hz seul : il ecrit des paroles structurees et les metadonnees musicales, sans produire d audio."
   },
   "Le moteur est compile et teste dans un environnement separe avant activation. Les releases du Tool verifiees sont activees au prochain lancement. Fermer puis relancer apres installation ou restauration.": {
     "en": "The engine is compiled and tested in a separate environment before activation. Verified Tool releases activate on next launch. Close and restart after installation or rollback.",
@@ -3581,31 +3581,31 @@
   },
   "Le resultat apparait ici apres generation.": {
     "en": "The result appears here after generation.",
-    "fr": "Le resultat apparait ici apres generation."
+    "fr": "Le résultat apparait ici apres génération."
   },
   "The result appears here after generation.": {
     "en": "The result appears here after generation.",
-    "fr": "Le resultat apparait ici apres generation."
+    "fr": "Le résultat apparait ici apres génération."
   },
   "Le telechargement reprend la ou il s est arrete ; \"Reparer\" repart de zero et controle le SHA256.": {
     "en": "Downloads resume where they stopped; Repair starts over and checks SHA256.",
-    "fr": "Le telechargement reprend la ou il s est arrete ; \"Reparer\" repart de zero et controle le SHA256."
+    "fr": "Le téléchargement reprend la ou il s est arrete ; \"Reparer\" repart de zero et controle le SHA256."
   },
   "Downloads resume where they stopped; Repair starts over and checks SHA256.": {
     "en": "Downloads resume where they stopped; Repair starts over and checks SHA256.",
-    "fr": "Le telechargement reprend la ou il s est arrete ; \"Reparer\" repart de zero et controle le SHA256."
+    "fr": "Le téléchargement reprend la ou il s est arrete ; \"Reparer\" repart de zero et controle le SHA256."
   },
   "Le telechargement reprend la ou il s est arrete ; les fichiers partiels sont conserves.": {
     "en": "Downloads resume where they stopped; partial files are kept.",
-    "fr": "Le telechargement reprend la ou il s est arrete ; les fichiers partiels sont conserves."
+    "fr": "Le téléchargement reprend la ou il s est arrete ; les fichiers partiels sont conserves."
   },
   "Downloads resume where they stopped; partial files are kept.": {
     "en": "Downloads resume where they stopped; partial files are kept.",
-    "fr": "Le telechargement reprend la ou il s est arrete ; les fichiers partiels sont conserves."
+    "fr": "Le téléchargement reprend la ou il s est arrete ; les fichiers partiels sont conserves."
   },
   "Le telechargement reprend ou il s est arrete ; les fichiers partiels sont conserves.": {
     "en": "Downloads resume where they stopped; partial files are kept.",
-    "fr": "Le telechargement reprend ou il s est arrete ; les fichiers partiels sont conserves."
+    "fr": "Le téléchargement reprend ou il s est arrete ; les fichiers partiels sont conserves."
   },
   "Lecture": {
     "en": "Playback",
@@ -3625,11 +3625,11 @@
   },
   "Les encodeurs de texte, le tokenizer byT5, le VAE et, pour image vers video, l'encodeur d'image sont inclus dans cette meme variante.": {
     "en": "Text encoders, the byT5 tokenizer, VAE and, for image-to-video, the image encoder are included in this variant.",
-    "fr": "Les encodeurs de texte, le tokenizer byT5, le VAE et, pour image vers video, l'encodeur d'image sont inclus dans cette meme variante."
+    "fr": "Les encodeurs de texte, le tokenizer byT5, le VAE et, pour image vers vidéo, l'encodeur d'image sont inclus dans cette meme variante."
   },
   "Text encoders, the byT5 tokenizer, VAE and, for image-to-video, the image encoder are included in this variant.": {
     "en": "Text encoders, the byT5 tokenizer, VAE and, for image-to-video, the image encoder are included in this variant.",
-    "fr": "Les encodeurs de texte, le tokenizer byT5, le VAE et, pour image vers video, l'encodeur d'image sont inclus dans cette meme variante."
+    "fr": "Les encodeurs de texte, le tokenizer byT5, le VAE et, pour image vers vidéo, l'encodeur d'image sont inclus dans cette meme variante."
   },
   "Les noms op_t_... sont stables ; leur description indique le Tool et son operation. Les appels retournent un job : utiliser cy_get_job et cy_cancel_job.": {
     "en": "The op_t_... names are stable; descriptions identify the Tool and operation. Calls return a job: use cy_get_job and cy_cancel_job.",
@@ -3641,11 +3641,11 @@
   },
   "Les poids TripoSR ne sont pas installes. Ouvrir l onglet \"Installation et modeles\".": {
     "en": "TripoSR weights are not installed. Open Installation and models.",
-    "fr": "Les poids TripoSR ne sont pas installes. Ouvrir l onglet \"Installation et modeles\"."
+    "fr": "Les poids TripoSR ne sont pas installes. Ouvrir l onglet \"Installation et modèles\"."
   },
   "TripoSR weights are not installed. Open Installation and models.": {
     "en": "TripoSR weights are not installed. Open Installation and models.",
-    "fr": "Les poids TripoSR ne sont pas installes. Ouvrir l onglet \"Installation et modeles\"."
+    "fr": "Les poids TripoSR ne sont pas installes. Ouvrir l onglet \"Installation et modèles\"."
   },
   "Les poids TripoSR sont publics (MIT) : aucune acceptation de licence ni compte n est exige.": {
     "en": "TripoSR weights are public (MIT): no license acceptance or account required.",
@@ -3657,11 +3657,11 @@
   },
   "Les poids ne sont jamais telecharges automatiquement.": {
     "en": "Weights are never downloaded automatically.",
-    "fr": "Les poids ne sont jamais telecharges automatiquement."
+    "fr": "Les poids ne sont jamais téléchargés automatiquement."
   },
   "Weights are never downloaded automatically.": {
     "en": "Weights are never downloaded automatically.",
-    "fr": "Les poids ne sont jamais telecharges automatiquement."
+    "fr": "Les poids ne sont jamais téléchargés automatiquement."
   },
   "Les poids suivent leur propre catalogue et leur propre licence ; ils ne sont jamais remplaces par une mise a jour de l'application.": {
     "en": "Weights follow their own catalog and license; application updates never replace them.",
@@ -3673,19 +3673,19 @@
   },
   "Les poids suivent leur propre catalogue verifie : une nouvelle revision demande un catalogue regenere, pas un simple telechargement.": {
     "en": "Weights follow their own verified catalog: a new revision requires regenerating the catalog, not just downloading files.",
-    "fr": "Les poids suivent leur propre catalogue verifie : une nouvelle revision demande un catalogue regenere, pas un simple telechargement."
+    "fr": "Les poids suivent leur propre catalogue verifie : une nouvelle revision demande un catalogue regenere, pas un simple téléchargement."
   },
   "Weights follow their own verified catalog: a new revision requires regenerating the catalog, not just downloading files.": {
     "en": "Weights follow their own verified catalog: a new revision requires regenerating the catalog, not just downloading files.",
-    "fr": "Les poids suivent leur propre catalogue verifie : une nouvelle revision demande un catalogue regenere, pas un simple telechargement."
+    "fr": "Les poids suivent leur propre catalogue verifie : une nouvelle revision demande un catalogue regenere, pas un simple téléchargement."
   },
   "Les poids suivent leur propre revision et leur propre licence : onglet Installation et modeles. Ils ne sont jamais remplaces par une mise a jour.": {
     "en": "Weights have their own revision and license: see Installation and models. Updates never replace them.",
-    "fr": "Les poids suivent leur propre revision et leur propre licence : onglet Installation et modeles. Ils ne sont jamais remplaces par une mise a jour."
+    "fr": "Les poids suivent leur propre revision et leur propre licence : onglet Installation et modèles. Ils ne sont jamais remplaces par une mise a jour."
   },
   "Weights have their own revision and license: see Installation and models. Updates never replace them.": {
     "en": "Weights have their own revision and license: see Installation and models. Updates never replace them.",
-    "fr": "Les poids suivent leur propre revision et leur propre licence : onglet Installation et modeles. Ils ne sont jamais remplaces par une mise a jour."
+    "fr": "Les poids suivent leur propre revision et leur propre licence : onglet Installation et modèles. Ils ne sont jamais remplaces par une mise a jour."
   },
   "Les poids, le moteur et l application CyTools ont chacun leur depot, leur version et leur licence. Une mise a jour n ecrase jamais data/.": {
     "en": "Weights, engine and CyTools application each have their own repository, version and license. Updates never overwrite data/.",
@@ -3785,11 +3785,11 @@
   },
   "Lire dans le lecteur systeme": {
     "en": "Play in system player",
-    "fr": "Lire dans le lecteur systeme"
+    "fr": "Lire dans le lecteur système"
   },
   "Play in system player": {
     "en": "Play in system player",
-    "fr": "Lire dans le lecteur systeme"
+    "fr": "Lire dans le lecteur système"
   },
   "Lire la licence officielle": {
     "en": "Read official license",
@@ -3801,19 +3801,19 @@
   },
   "Lire la video": {
     "en": "Play video",
-    "fr": "Lire la video"
+    "fr": "Lire la vidéo"
   },
   "Play video": {
     "en": "Play video",
-    "fr": "Lire la video"
+    "fr": "Lire la vidéo"
   },
   "Lire la video jointe": {
     "en": "Play joined video",
-    "fr": "Lire la video jointe"
+    "fr": "Lire la vidéo jointe"
   },
   "Play joined video": {
     "en": "Play joined video",
-    "fr": "Lire la video jointe"
+    "fr": "Lire la vidéo jointe"
   },
   "Lire le fichier": {
     "en": "Play file",
@@ -3929,11 +3929,11 @@
   },
   "Memoire": {
     "en": "Memory",
-    "fr": "Memoire"
+    "fr": "Mémoire"
   },
   "Memory": {
     "en": "Memory",
-    "fr": "Memoire"
+    "fr": "Mémoire"
   },
   "Mesh importe": {
     "en": "Imported mesh",
@@ -3965,11 +3965,11 @@
   },
   "Mise a jour de CyToolsManager. Chaque Tool gere ses propres modeles et mises a jour dans son interface. Le Manager ne necessite aucun modele IA.": {
     "en": "CyToolsManager updates. Each Tool manages its models and updates in its own interface. The Manager requires no AI model.",
-    "fr": "Mise a jour de CyToolsManager. Chaque Tool gere ses propres modeles et mises a jour dans son interface. Le Manager ne necessite aucun modele IA."
+    "fr": "Mise a jour de CyToolsManager. Chaque Tool gere ses propres modèles et mises a jour dans son interface. Le Manager ne necessite aucun modèle IA."
   },
   "CyToolsManager updates. Each Tool manages its models and updates in its own interface. The Manager requires no AI model.": {
     "en": "CyToolsManager updates. Each Tool manages its models and updates in its own interface. The Manager requires no AI model.",
-    "fr": "Mise a jour de CyToolsManager. Chaque Tool gere ses propres modeles et mises a jour dans son interface. Le Manager ne necessite aucun modele IA."
+    "fr": "Mise a jour de CyToolsManager. Chaque Tool gere ses propres modèles et mises a jour dans son interface. Le Manager ne necessite aucun modèle IA."
   },
   "Mise a jour disponible : ": {
     "en": "Update available: ",
@@ -4013,7 +4013,7 @@
   },
   "Modele": {
     "en": "Model",
-    "fr": "Modele"
+    "fr": "Modèle"
   },
   "Model": {
     "en": "Model",
@@ -4021,107 +4021,107 @@
   },
   "Modele : ": {
     "en": "Model: ",
-    "fr": "Modele : "
+    "fr": "Modèle : "
   },
   "Model: ": {
     "en": "Model: ",
-    "fr": "Modele : "
+    "fr": "Modèle : "
   },
   "Modele : Fish Audio S2 Pro | Moteur : PyTorch CUDA | Sortie : WAV PCM 16 bits": {
     "en": "Model: Fish Audio S2 Pro | Engine: PyTorch CUDA | Output: 16-bit PCM WAV",
-    "fr": "Modele : Fish Audio S2 Pro | Moteur : PyTorch CUDA | Sortie : WAV PCM 16 bits"
+    "fr": "Modèle : Fish Audio S2 Pro | Moteur : PyTorch CUDA | Sortie : WAV PCM 16 bits"
   },
   "Model: Fish Audio S2 Pro | Engine: PyTorch CUDA | Output: 16-bit PCM WAV": {
     "en": "Model: Fish Audio S2 Pro | Engine: PyTorch CUDA | Output: 16-bit PCM WAV",
-    "fr": "Modele : Fish Audio S2 Pro | Moteur : PyTorch CUDA | Sortie : WAV PCM 16 bits"
+    "fr": "Modèle : Fish Audio S2 Pro | Moteur : PyTorch CUDA | Sortie : WAV PCM 16 bits"
   },
   "Modele : UniRig Articulation-XL | Backend : CUDA GPU 0 / attention PyTorch": {
     "en": "Model: UniRig Articulation-XL | Backend: CUDA GPU 0 / PyTorch attention",
-    "fr": "Modele : UniRig Articulation-XL | Backend : CUDA GPU 0 / attention PyTorch"
+    "fr": "Modèle : UniRig Articulation-XL | Backend : CUDA GPU 0 / attention PyTorch"
   },
   "Model: UniRig Articulation-XL | Backend: CUDA GPU 0 / PyTorch attention": {
     "en": "Model: UniRig Articulation-XL | Backend: CUDA GPU 0 / PyTorch attention",
-    "fr": "Modele : UniRig Articulation-XL | Backend : CUDA GPU 0 / attention PyTorch"
+    "fr": "Modèle : UniRig Articulation-XL | Backend : CUDA GPU 0 / attention PyTorch"
   },
   "Modele AudioLDM absent : onglet Installation et modeles.": {
     "en": "AudioLDM model missing: see Installation and models.",
-    "fr": "Modele AudioLDM absent : onglet Installation et modeles."
+    "fr": "Modèle AudioLDM absent : onglet Installation et modèles."
   },
   "AudioLDM model missing: see Installation and models.": {
     "en": "AudioLDM model missing: see Installation and models.",
-    "fr": "Modele AudioLDM absent : onglet Installation et modeles."
+    "fr": "Modèle AudioLDM absent : onglet Installation et modèles."
   },
   "Modele ID (vide = defaut)": {
     "en": "Model ID (empty = default)",
-    "fr": "Modele ID (vide = defaut)"
+    "fr": "Modèle ID (vide = defaut)"
   },
   "Model ID (empty = default)": {
     "en": "Model ID (empty = default)",
-    "fr": "Modele ID (vide = defaut)"
+    "fr": "Modèle ID (vide = defaut)"
   },
   "Modele a installer": {
     "en": "Model to install",
-    "fr": "Modele a installer"
+    "fr": "Modèle a installer"
   },
   "Model to install": {
     "en": "Model to install",
-    "fr": "Modele a installer"
+    "fr": "Modèle a installer"
   },
   "Modele requis : ": {
     "en": "Required model: ",
-    "fr": "Modele requis : "
+    "fr": "Modèle requis : "
   },
   "Required model: ": {
     "en": "Required model: ",
-    "fr": "Modele requis : "
+    "fr": "Modèle requis : "
   },
   "Modeles": {
     "en": "Models",
-    "fr": "Modeles"
+    "fr": "Modèles"
   },
   "Models": {
     "en": "Models",
-    "fr": "Modeles"
+    "fr": "Modèles"
   },
   "Modeles HunyuanVideo 1.5": {
     "en": "HunyuanVideo 1.5 models",
-    "fr": "Modeles HunyuanVideo 1.5"
+    "fr": "Modèles HunyuanVideo 1.5"
   },
   "HunyuanVideo 1.5 models": {
     "en": "HunyuanVideo 1.5 models",
-    "fr": "Modeles HunyuanVideo 1.5"
+    "fr": "Modèles HunyuanVideo 1.5"
   },
   "Modeles LTX-2.5": {
     "en": "LTX-2.5 models",
-    "fr": "Modeles LTX-2.5"
+    "fr": "Modèles LTX-2.5"
   },
   "LTX-2.5 models": {
     "en": "LTX-2.5 models",
-    "fr": "Modeles LTX-2.5"
+    "fr": "Modèles LTX-2.5"
   },
   "Modeles publics sans compte. Si acces refuse : consulter la source officielle. Aucun jeton n’est enregistre.": {
     "en": "Public models without an account. If access is denied, consult the official source. No token is saved.",
-    "fr": "Modeles publics sans compte. Si acces refuse : consulter la source officielle. Aucun jeton n’est enregistre."
+    "fr": "Modèles publics sans compte. Si accès refuse : consulter la source officielle. Aucun jeton n’est enregistre."
   },
   "Public models without an account. If access is denied, consult the official source. No token is saved.": {
     "en": "Public models without an account. If access is denied, consult the official source. No token is saved.",
-    "fr": "Modeles publics sans compte. Si acces refuse : consulter la source officielle. Aucun jeton n’est enregistre."
+    "fr": "Modèles publics sans compte. Si accès refuse : consulter la source officielle. Aucun jeton n’est enregistre."
   },
   "Modeles requis": {
     "en": "Required models",
-    "fr": "Modeles requis"
+    "fr": "Modèles requis"
   },
   "Required models": {
     "en": "Required models",
-    "fr": "Modeles requis"
+    "fr": "Modèles requis"
   },
   "Modeles requis par ce Tool": {
     "en": "Models required by this Tool",
-    "fr": "Modeles requis par ce Tool"
+    "fr": "Modèles requis par ce Tool"
   },
   "Models required by this Tool": {
     "en": "Models required by this Tool",
-    "fr": "Modeles requis par ce Tool"
+    "fr": "Modèles requis par ce Tool"
   },
   "Modèle requis : ": {
     "en": "Required model: ",
@@ -4281,19 +4281,19 @@
   },
   "Ne charge rien et ne telecharge rien : lit les poids declares, l interpreteur du moteur, ffmpeg, les GPU vus par le runtime et les budgets reserves.": {
     "en": "Loads and downloads nothing: reads declared weights, engine interpreter, ffmpeg, GPUs seen by the runtime and reserved budgets.",
-    "fr": "Ne charge rien et ne telecharge rien : lit les poids declares, l interpreteur du moteur, ffmpeg, les GPU vus par le runtime et les budgets reserves."
+    "fr": "Ne charge rien et ne téléchargé rien : lit les poids declares, l interpreteur du moteur, ffmpeg, les GPU vus par le runtime et les budgets reserves."
   },
   "Loads and downloads nothing: reads declared weights, engine interpreter, ffmpeg, GPUs seen by the runtime and reserved budgets.": {
     "en": "Loads and downloads nothing: reads declared weights, engine interpreter, ffmpeg, GPUs seen by the runtime and reserved budgets.",
-    "fr": "Ne charge rien et ne telecharge rien : lit les poids declares, l interpreteur du moteur, ffmpeg, les GPU vus par le runtime et les budgets reserves."
+    "fr": "Ne charge rien et ne téléchargé rien : lit les poids declares, l interpreteur du moteur, ffmpeg, les GPU vus par le runtime et les budgets reserves."
   },
   "Nombre approximatif. Le resultat peut contenir des triangles. Geometrie uniquement : UV et materiaux non transferes.": {
     "en": "Approximate count. The result may contain triangles. Geometry only: UVs and materials are not transferred.",
-    "fr": "Nombre approximatif. Le resultat peut contenir des triangles. Geometrie uniquement : UV et materiaux non transferes."
+    "fr": "Nombre approximatif. Le résultat peut contenir des triangles. Geometrie uniquement : UV et materiaux non transferes."
   },
   "Approximate count. The result may contain triangles. Geometry only: UVs and materials are not transferred.": {
     "en": "Approximate count. The result may contain triangles. Geometry only: UVs and materials are not transferred.",
-    "fr": "Nombre approximatif. Le resultat peut contenir des triangles. Geometrie uniquement : UV et materiaux non transferes."
+    "fr": "Nombre approximatif. Le résultat peut contenir des triangles. Geometrie uniquement : UV et materiaux non transferes."
   },
   "Nombre d'images": {
     "en": "Frame count",
@@ -4377,11 +4377,11 @@
   },
   "Ouvrir la page du modele": {
     "en": "Open model page",
-    "fr": "Ouvrir la page du modele"
+    "fr": "Ouvrir la page du modèle"
   },
   "Open model page": {
     "en": "Open model page",
-    "fr": "Ouvrir la page du modele"
+    "fr": "Ouvrir la page du modèle"
   },
   "Ouvrir la page officielle et la licence": {
     "en": "Open official page and license",
@@ -4425,11 +4425,11 @@
   },
   "Ouvrir le dossier des resultats": {
     "en": "Open results folder",
-    "fr": "Ouvrir le dossier des resultats"
+    "fr": "Ouvrir le dossier des résultats"
   },
   "Open results folder": {
     "en": "Open results folder",
-    "fr": "Ouvrir le dossier des resultats"
+    "fr": "Ouvrir le dossier des résultats"
   },
   "Ouvrir le dossier du job": {
     "en": "Open job folder",
@@ -4513,11 +4513,11 @@
   },
   "Ouvrir les resultats": {
     "en": "Open results",
-    "fr": "Ouvrir les resultats"
+    "fr": "Ouvrir les résultats"
   },
   "Open results": {
     "en": "Open results",
-    "fr": "Ouvrir les resultats"
+    "fr": "Ouvrir les résultats"
   },
   "Ouvrir rapport": {
     "en": "Open report",
@@ -4541,35 +4541,35 @@
   },
   "Page du modele": {
     "en": "Model page",
-    "fr": "Page du modele"
+    "fr": "Page du modèle"
   },
   "Model page": {
     "en": "Model page",
-    "fr": "Page du modele"
+    "fr": "Page du modèle"
   },
   "Page du modele et licence": {
     "en": "Model page and license",
-    "fr": "Page du modele et licence"
+    "fr": "Page du modèle et licence"
   },
   "Model page and license": {
     "en": "Model page and license",
-    "fr": "Page du modele et licence"
+    "fr": "Page du modèle et licence"
   },
   "Page officielle du modele": {
     "en": "Official model page",
-    "fr": "Page officielle du modele"
+    "fr": "Page officielle du modèle"
   },
   "Official model page": {
     "en": "Official model page",
-    "fr": "Page officielle du modele"
+    "fr": "Page officielle du modèle"
   },
   "Page officielle du modele, sa licence et sa carte :": {
     "en": "Official model page, license and model card:",
-    "fr": "Page officielle du modele, sa licence et sa carte :"
+    "fr": "Page officielle du modèle, sa licence et sa carte :"
   },
   "Official model page, license and model card:": {
     "en": "Official model page, license and model card:",
-    "fr": "Page officielle du modele, sa licence et sa carte :"
+    "fr": "Page officielle du modèle, sa licence et sa carte :"
   },
   "Page officielle du modèle et licence": {
     "en": "Official model page and license",
@@ -4597,27 +4597,27 @@
   },
   "Parametres avances": {
     "en": "Advanced settings",
-    "fr": "Parametres avances"
+    "fr": "Paramètres avances"
   },
   "Advanced settings": {
     "en": "Advanced settings",
-    "fr": "Parametres avances"
+    "fr": "Paramètres avances"
   },
   "Parametres avances##": {
     "en": "Advanced settings##",
-    "fr": "Parametres avances##"
+    "fr": "Paramètres avances##"
   },
   "Advanced settings##": {
     "en": "Advanced settings##",
-    "fr": "Parametres avances##"
+    "fr": "Paramètres avances##"
   },
   "Parametres avances##lyrics": {
     "en": "Advanced settings##lyrics",
-    "fr": "Parametres avances##lyrics"
+    "fr": "Paramètres avances##lyrics"
   },
   "Advanced settings##lyrics": {
     "en": "Advanced settings##lyrics",
-    "fr": "Parametres avances##lyrics"
+    "fr": "Paramètres avances##lyrics"
   },
   "Parcourir et importer...": {
     "en": "Browse and import...",
@@ -4705,11 +4705,11 @@
   },
   "Plafond d une generation (s)": {
     "en": "Generation limit (s)",
-    "fr": "Plafond d une generation (s)"
+    "fr": "Plafond d une génération (s)"
   },
   "Generation limit (s)": {
     "en": "Generation limit (s)",
-    "fr": "Plafond d une generation (s)"
+    "fr": "Plafond d une génération (s)"
   },
   "Plancher metallic": {
     "en": "Metallic floor",
@@ -4721,15 +4721,15 @@
   },
   "Planifier avec le modele de langage 5Hz##": {
     "en": "Plan with the 5Hz language model##",
-    "fr": "Planifier avec le modele de langage 5Hz##"
+    "fr": "Planifier avec le modèle de langage 5Hz##"
   },
   "Plan with the 5Hz language model##": {
     "en": "Plan with the 5Hz language model##",
-    "fr": "Planifier avec le modele de langage 5Hz##"
+    "fr": "Planifier avec le modèle de langage 5Hz##"
   },
   "Planifier avec le modele de langage 5Hz": {
     "en": "Plan with the 5Hz language model",
-    "fr": "Planifier avec le modele de langage 5Hz"
+    "fr": "Planifier avec le modèle de langage 5Hz"
   },
   "Poids SPAR3D installes": {
     "en": "SPAR3D weights installed",
@@ -4749,19 +4749,19 @@
   },
   "Poids de modele requis : aucun. Aucun compte, aucune licence a accepter, aucun jeton.": {
     "en": "Required model weights: none. No account, license acceptance or token needed.",
-    "fr": "Poids de modele requis : aucun. Aucun compte, aucune licence a accepter, aucun jeton."
+    "fr": "Poids de modèle requis : aucun. Aucun compte, aucune licence a accepter, aucun jeton."
   },
   "Required model weights: none. No account, license acceptance or token needed.": {
     "en": "Required model weights: none. No account, license acceptance or token needed.",
-    "fr": "Poids de modele requis : aucun. Aucun compte, aucune licence a accepter, aucun jeton."
+    "fr": "Poids de modèle requis : aucun. Aucun compte, aucune licence a accepter, aucun jeton."
   },
   "Poids du modele": {
     "en": "Model weights",
-    "fr": "Poids du modele"
+    "fr": "Poids du modèle"
   },
   "Model weights": {
     "en": "Model weights",
-    "fr": "Poids du modele"
+    "fr": "Poids du modèle"
   },
   "Poids du transformer": {
     "en": "Transformer weights",
@@ -4841,11 +4841,11 @@
   },
   "Prerequis du moteur : GPU NVIDIA avec pilote CUDA, Visual Studio 2022 C++ pour compiler torchmcubes, et environ 8 Gio de disque. \"Installer / reparer le moteur\" telecharge les redistribuables CUDA officiels dans runtime, sans modifier le systeme.": {
     "en": "Engine requirements: NVIDIA GPU with CUDA driver, Visual Studio 2022 C++ for torchmcubes, and about 8 GiB disk. Install / repair engine downloads official CUDA redistributables into runtime without changing the system.",
-    "fr": "Prerequis du moteur : GPU NVIDIA avec pilote CUDA, Visual Studio 2022 C++ pour compiler torchmcubes, et environ 8 Gio de disque. \"Installer / reparer le moteur\" telecharge les redistribuables CUDA officiels dans runtime, sans modifier le systeme."
+    "fr": "Prerequis du moteur : GPU NVIDIA avec pilote CUDA, Visual Studio 2022 C++ pour compiler torchmcubes, et environ 8 Gio de disque. \"Installer / reparer le moteur\" téléchargé les redistribuables CUDA officiels dans runtime, sans modifier le système."
   },
   "Engine requirements: NVIDIA GPU with CUDA driver, Visual Studio 2022 C++ for torchmcubes, and about 8 GiB disk. Install / repair engine downloads official CUDA redistributables into runtime without changing the system.": {
     "en": "Engine requirements: NVIDIA GPU with CUDA driver, Visual Studio 2022 C++ for torchmcubes, and about 8 GiB disk. Install / repair engine downloads official CUDA redistributables into runtime without changing the system.",
-    "fr": "Prerequis du moteur : GPU NVIDIA avec pilote CUDA, Visual Studio 2022 C++ pour compiler torchmcubes, et environ 8 Gio de disque. \"Installer / reparer le moteur\" telecharge les redistribuables CUDA officiels dans runtime, sans modifier le systeme."
+    "fr": "Prerequis du moteur : GPU NVIDIA avec pilote CUDA, Visual Studio 2022 C++ pour compiler torchmcubes, et environ 8 Gio de disque. \"Installer / reparer le moteur\" téléchargé les redistribuables CUDA officiels dans runtime, sans modifier le système."
   },
   "Prompt  (un paragraphe : action, apparence, camera, lumiere, sons et repliques)": {
     "en": "Prompt (one paragraph: action, appearance, camera, lighting, sounds and dialogue)",
@@ -5017,7 +5017,7 @@
   },
   "Reglages avances": {
     "en": "Advanced settings",
-    "fr": "Reglages avances"
+    "fr": "Réglages avances"
   },
   "Reinstaller le moteur Python": {
     "en": "Reinstall Python engine",
@@ -5177,15 +5177,15 @@
   },
   "Resultat du job": {
     "en": "Job result",
-    "fr": "Resultat du job"
+    "fr": "Résultat du job"
   },
   "Job result": {
     "en": "Job result",
-    "fr": "Resultat du job"
+    "fr": "Résultat du job"
   },
   "Resultats": {
     "en": "Results",
-    "fr": "Resultats"
+    "fr": "Résultats"
   },
   "Results": {
     "en": "Results",
@@ -5373,11 +5373,11 @@
   },
   "Sans reference, une voix est choisie par le modele. Pour le clonage, ajoutez un extrait de 0,1 a 30 secondes et sa transcription. Les references correspondent aux locuteurs 0, 1, 2...": {
     "en": "Without a reference, the model selects a voice. To clone, add a 0.1 to 30 second clip and its transcript. References correspond to speakers 0, 1, 2...",
-    "fr": "Sans reference, une voix est choisie par le modele. Pour le clonage, ajoutez un extrait de 0,1 a 30 secondes et sa transcription. Les references correspondent aux locuteurs 0, 1, 2..."
+    "fr": "Sans reference, une voix est choisie par le modèle. Pour le clonage, ajoutez un extrait de 0,1 a 30 secondes et sa transcription. Les references correspondent aux locuteurs 0, 1, 2..."
   },
   "Without a reference, the model selects a voice. To clone, add a 0.1 to 30 second clip and its transcript. References correspond to speakers 0, 1, 2...": {
     "en": "Without a reference, the model selects a voice. To clone, add a 0.1 to 30 second clip and its transcript. References correspond to speakers 0, 1, 2...",
-    "fr": "Sans reference, une voix est choisie par le modele. Pour le clonage, ajoutez un extrait de 0,1 a 30 secondes et sa transcription. Les references correspondent aux locuteurs 0, 1, 2..."
+    "fr": "Sans reference, une voix est choisie par le modèle. Pour le clonage, ajoutez un extrait de 0,1 a 30 secondes et sa transcription. Les references correspondent aux locuteurs 0, 1, 2..."
   },
   "Seed (-1 = aleatoire)##": {
     "en": "Seed (-1 = random)##",
@@ -5393,11 +5393,11 @@
   },
   "Segments : generation et lecture phrase par phrase. Ce mode ne fournit pas le streaming natif a faible latence.": {
     "en": "Segments: sentence-by-sentence generation and playback. This mode does not provide native low-latency streaming.",
-    "fr": "Segments : generation et lecture phrase par phrase. Ce mode ne fournit pas le streaming natif a faible latence."
+    "fr": "Segments : génération et lecture phrase par phrase. Ce mode ne fournit pas le streaming natif a faible latence."
   },
   "Segments: sentence-by-sentence generation and playback. This mode does not provide native low-latency streaming.": {
     "en": "Segments: sentence-by-sentence generation and playback. This mode does not provide native low-latency streaming.",
-    "fr": "Segments : generation et lecture phrase par phrase. Ce mode ne fournit pas le streaming natif a faible latence."
+    "fr": "Segments : génération et lecture phrase par phrase. Ce mode ne fournit pas le streaming natif a faible latence."
   },
   "Seuil de densite": {
     "en": "Density threshold",
@@ -5465,11 +5465,11 @@
   },
   "Sources : %s | Python : %s | Modeles : %s": {
     "en": "Sources: %s | Python: %s | Models: %s",
-    "fr": "Sources : %s | Python : %s | Modeles : %s"
+    "fr": "Sources : %s | Python : %s | Modèles : %s"
   },
   "Sources: %s | Python: %s | Models: %s": {
     "en": "Sources: %s | Python: %s | Models: %s",
-    "fr": "Sources : %s | Python : %s | Modeles : %s"
+    "fr": "Sources : %s | Python : %s | Modèles : %s"
   },
   "Sources et licences WHAM": {
     "en": "WHAM sources and licenses",
@@ -5561,11 +5561,11 @@
   },
   "Taille de telechargement : ": {
     "en": "Download size: ",
-    "fr": "Taille de telechargement : "
+    "fr": "Taille de téléchargement : "
   },
   "Download size: ": {
     "en": "Download size: ",
-    "fr": "Taille de telechargement : "
+    "fr": "Taille de téléchargement : "
   },
   "Taille des apercus": {
     "en": "Preview size",
@@ -5585,163 +5585,163 @@
   },
   "Telechargement automatique en staging": {
     "en": "Automatic staging download",
-    "fr": "Telechargement automatique en staging"
+    "fr": "Téléchargement automatique en staging"
   },
   "Automatic staging download": {
     "en": "Automatic staging download",
-    "fr": "Telechargement automatique en staging"
+    "fr": "Téléchargement automatique en staging"
   },
   "Telecharger / Reprendre": {
     "en": "Download / Resume",
-    "fr": "Telecharger / Reprendre"
+    "fr": "Télécharger / Reprendre"
   },
   "Download / Resume": {
     "en": "Download / Resume",
-    "fr": "Telecharger / Reprendre"
+    "fr": "Télécharger / Reprendre"
   },
   "Telecharger / Reprendre / Reparer": {
     "en": "Download / Resume / Repair",
-    "fr": "Telecharger / Reprendre / Reparer"
+    "fr": "Télécharger / Reprendre / Reparer"
   },
   "Download / Resume / Repair": {
     "en": "Download / Resume / Repair",
-    "fr": "Telecharger / Reprendre / Reparer"
+    "fr": "Télécharger / Reprendre / Reparer"
   },
   "Telecharger / Reprendre / Reparer 1.2.0": {
     "en": "Download / Resume / Repair 1.2.0",
-    "fr": "Telecharger / Reprendre / Reparer 1.2.0"
+    "fr": "Télécharger / Reprendre / Reparer 1.2.0"
   },
   "Download / Resume / Repair 1.2.0": {
     "en": "Download / Resume / Repair 1.2.0",
-    "fr": "Telecharger / Reprendre / Reparer 1.2.0"
+    "fr": "Télécharger / Reprendre / Reparer 1.2.0"
   },
   "Telecharger / reprendre": {
     "en": "Download / resume",
-    "fr": "Telecharger / reprendre"
+    "fr": "Télécharger / reprendre"
   },
   "Download / resume": {
     "en": "Download / resume",
-    "fr": "Telecharger / reprendre"
+    "fr": "Télécharger / reprendre"
   },
   "Telecharger / reprendre / reparer les modeles": {
     "en": "Download / resume / repair models",
-    "fr": "Telecharger / reprendre / reparer les modeles"
+    "fr": "Télécharger / reprendre / reparer les modèles"
   },
   "Download / resume / repair models": {
     "en": "Download / resume / repair models",
-    "fr": "Telecharger / reprendre / reparer les modeles"
+    "fr": "Télécharger / reprendre / reparer les modèles"
   },
   "Telecharger / reprendre / reparer les poids": {
     "en": "Download / resume / repair weights",
-    "fr": "Telecharger / reprendre / reparer les poids"
+    "fr": "Télécharger / reprendre / reparer les poids"
   },
   "Download / resume / repair weights": {
     "en": "Download / resume / repair weights",
-    "fr": "Telecharger / reprendre / reparer les poids"
+    "fr": "Télécharger / reprendre / reparer les poids"
   },
   "Telecharger / reprendre les modeles": {
     "en": "Download / resume models",
-    "fr": "Telecharger / reprendre les modeles"
+    "fr": "Télécharger / reprendre les modèles"
   },
   "Download / resume models": {
     "en": "Download / resume models",
-    "fr": "Telecharger / reprendre les modeles"
+    "fr": "Télécharger / reprendre les modèles"
   },
   "Telecharger automatiquement": {
     "en": "Download automatically",
-    "fr": "Telecharger automatiquement"
+    "fr": "Télécharger automatiquement"
   },
   "Download automatically": {
     "en": "Download automatically",
-    "fr": "Telecharger automatiquement"
+    "fr": "Télécharger automatiquement"
   },
   "Telecharger automatiquement (sans activer le moteur)": {
     "en": "Download automatically (without activating the engine)",
-    "fr": "Telecharger automatiquement (sans activer le moteur)"
+    "fr": "Télécharger automatiquement (sans activer le moteur)"
   },
   "Download automatically (without activating the engine)": {
     "en": "Download automatically (without activating the engine)",
-    "fr": "Telecharger automatiquement (sans activer le moteur)"
+    "fr": "Télécharger automatiquement (sans activer le moteur)"
   },
   "Telecharger automatiquement en staging": {
     "en": "Download automatically to staging",
-    "fr": "Telecharger automatiquement en staging"
+    "fr": "Télécharger automatiquement en staging"
   },
   "Download automatically to staging": {
     "en": "Download automatically to staging",
-    "fr": "Telecharger automatiquement en staging"
+    "fr": "Télécharger automatiquement en staging"
   },
   "Telecharger automatiquement les mises a jour": {
     "en": "Download updates automatically",
-    "fr": "Telecharger automatiquement les mises a jour"
+    "fr": "Télécharger automatiquement les mises a jour"
   },
   "Download updates automatically": {
     "en": "Download updates automatically",
-    "fr": "Telecharger automatiquement les mises a jour"
+    "fr": "Télécharger automatiquement les mises a jour"
   },
   "Telecharger automatiquement les mises a jour application": {
     "en": "Download application updates automatically",
-    "fr": "Telecharger automatiquement les mises a jour application"
+    "fr": "Télécharger automatiquement les mises a jour application"
   },
   "Download application updates automatically": {
     "en": "Download application updates automatically",
-    "fr": "Telecharger automatiquement les mises a jour application"
+    "fr": "Télécharger automatiquement les mises a jour application"
   },
   "Telecharger automatiquement les mises a jour disponibles": {
     "en": "Download available updates automatically",
-    "fr": "Telecharger automatiquement les mises a jour disponibles"
+    "fr": "Télécharger automatiquement les mises a jour disponibles"
   },
   "Download available updates automatically": {
     "en": "Download available updates automatically",
-    "fr": "Telecharger automatiquement les mises a jour disponibles"
+    "fr": "Télécharger automatiquement les mises a jour disponibles"
   },
   "Telecharger automatiquement quand une mise a jour existe": {
     "en": "Download automatically when an update exists",
-    "fr": "Telecharger automatiquement quand une mise a jour existe"
+    "fr": "Télécharger automatiquement quand une mise a jour existe"
   },
   "Download automatically when an update exists": {
     "en": "Download automatically when an update exists",
-    "fr": "Telecharger automatiquement quand une mise a jour existe"
+    "fr": "Télécharger automatiquement quand une mise a jour existe"
   },
   "Telecharger automatiquement quand une version existe": {
     "en": "Download automatically when a version exists",
-    "fr": "Telecharger automatiquement quand une version existe"
+    "fr": "Télécharger automatiquement quand une version existe"
   },
   "Download automatically when a version exists": {
     "en": "Download automatically when a version exists",
-    "fr": "Telecharger automatiquement quand une version existe"
+    "fr": "Télécharger automatiquement quand une version existe"
   },
   "Telecharger automatiquement si version plus recente": {
     "en": "Download automatically if a newer version exists",
-    "fr": "Telecharger automatiquement si version plus recente"
+    "fr": "Télécharger automatiquement si version plus recente"
   },
   "Download automatically if a newer version exists": {
     "en": "Download automatically if a newer version exists",
-    "fr": "Telecharger automatiquement si version plus recente"
+    "fr": "Télécharger automatiquement si version plus recente"
   },
   "Telecharger en staging automatiquement": {
     "en": "Download to staging automatically",
-    "fr": "Telecharger en staging automatiquement"
+    "fr": "Télécharger en staging automatiquement"
   },
   "Download to staging automatically": {
     "en": "Download to staging automatically",
-    "fr": "Telecharger en staging automatiquement"
+    "fr": "Télécharger en staging automatiquement"
   },
   "Telecharger la release": {
     "en": "Download release",
-    "fr": "Telecharger la release"
+    "fr": "Télécharger la release"
   },
   "Download release": {
     "en": "Download release",
-    "fr": "Telecharger la release"
+    "fr": "Télécharger la release"
   },
   "Telecharger la release du Tool": {
     "en": "Download Tool release",
-    "fr": "Telecharger la release du Tool"
+    "fr": "Télécharger la release du Tool"
   },
   "Download Tool release": {
     "en": "Download Tool release",
-    "fr": "Telecharger la release du Tool"
+    "fr": "Télécharger la release du Tool"
   },
   "Temps ecoule : ": {
     "en": "Elapsed time: ",
@@ -5753,11 +5753,11 @@
   },
   "Tester une generation reelle": {
     "en": "Test a real generation",
-    "fr": "Tester une generation reelle"
+    "fr": "Tester une génération reelle"
   },
   "Test a real generation": {
     "en": "Test a real generation",
-    "fr": "Tester une generation reelle"
+    "fr": "Tester une génération reelle"
   },
   "Texte": {
     "en": "Text",
@@ -5849,11 +5849,11 @@
   },
   "Trois choses distinctes se mettent a jour separement : l application CyTools, le moteur ACE-Step, et les poids du modele.": {
     "en": "Three separate components update independently: CyTools application, ACE-Step engine and model weights.",
-    "fr": "Trois choses distinctes se mettent a jour separement : l application CyTools, le moteur ACE-Step, et les poids du modele."
+    "fr": "Trois choses distinctes se mettent a jour separement : l application CyTools, le moteur ACE-Step, et les poids du modèle."
   },
   "Three separate components update independently: CyTools application, ACE-Step engine and model weights.": {
     "en": "Three separate components update independently: CyTools application, ACE-Step engine and model weights.",
-    "fr": "Trois choses distinctes se mettent a jour separement : l application CyTools, le moteur ACE-Step, et les poids du modele."
+    "fr": "Trois choses distinctes se mettent a jour separement : l application CyTools, le moteur ACE-Step, et les poids du modèle."
   },
   "Trois sources distinctes": {
     "en": "Three separate sources",
@@ -5901,11 +5901,11 @@
   },
   "Une annulation conserve les fichiers partiels : le telechargement reprend ou il en etait.": {
     "en": "Cancellation keeps partial files: downloads resume where they stopped.",
-    "fr": "Une annulation conserve les fichiers partiels : le telechargement reprend ou il en etait."
+    "fr": "Une annulation conserve les fichiers partiels : le téléchargement reprend ou il en etait."
   },
   "Cancellation keeps partial files: downloads resume where they stopped.": {
     "en": "Cancellation keeps partial files: downloads resume where they stopped.",
-    "fr": "Une annulation conserve les fichiers partiels : le telechargement reprend ou il en etait."
+    "fr": "Une annulation conserve les fichiers partiels : le téléchargement reprend ou il en etait."
   },
   "Une archive est verifiee (empreinte, identite du Tool, ABI runtime, chemins) avant activation. data/ n est jamais remplace.": {
     "en": "Archives are checked (hash, Tool identity, runtime ABI, paths) before activation. data/ is never replaced.",
@@ -5917,19 +5917,19 @@
   },
   "Une description de style, des paroles optionnelles, et le modele compose un morceau complet en 48 kHz stereo.": {
     "en": "Provide a style description and optional lyrics; the model composes a complete 48 kHz stereo track.",
-    "fr": "Une description de style, des paroles optionnelles, et le modele compose un morceau complet en 48 kHz stereo."
+    "fr": "Une description de style, des paroles optionnelles, et le modèle compose un morceau complet en 48 kHz stereo."
   },
   "Provide a style description and optional lyrics; the model composes a complete 48 kHz stereo track.": {
     "en": "Provide a style description and optional lyrics; the model composes a complete 48 kHz stereo track.",
-    "fr": "Une description de style, des paroles optionnelles, et le modele compose un morceau complet en 48 kHz stereo."
+    "fr": "Une description de style, des paroles optionnelles, et le modèle compose un morceau complet en 48 kHz stereo."
   },
   "Une description est necessaire pour lancer la generation.": {
     "en": "A description is required to start generation.",
-    "fr": "Une description est necessaire pour lancer la generation."
+    "fr": "Une description est necessaire pour lancer la génération."
   },
   "A description is required to start generation.": {
     "en": "A description is required to start generation.",
-    "fr": "Une description est necessaire pour lancer la generation."
+    "fr": "Une description est necessaire pour lancer la génération."
   },
   "Une image en entree. Un fichier GLB avec materiaux et un nuage de points en sortie.": {
     "en": "One image input. A GLB with materials and a point cloud output.",
@@ -6037,11 +6037,11 @@
   },
   "Variation de duree": {
     "en": "Duration variation",
-    "fr": "Variation de duree"
+    "fr": "Variation de durée"
   },
   "Duration variation": {
     "en": "Duration variation",
-    "fr": "Variation de duree"
+    "fr": "Variation de durée"
   },
   "Variation sonore": {
     "en": "Sound variation",
@@ -6053,11 +6053,11 @@
   },
   "Verification automatique au lancement": {
     "en": "Check automatically on launch",
-    "fr": "Verification automatique au lancement"
+    "fr": "Vérification automatique au lancement"
   },
   "Check automatically on launch": {
     "en": "Check automatically on launch",
-    "fr": "Verification automatique au lancement"
+    "fr": "Vérification automatique au lancement"
   },
   "Verifier": {
     "en": "Check",
@@ -6109,11 +6109,11 @@
   },
   "Verifier l etat": {
     "en": "Check status",
-    "fr": "Verifier l etat"
+    "fr": "Verifier l état"
   },
   "Check status": {
     "en": "Check status",
-    "fr": "Verifier l etat"
+    "fr": "Verifier l état"
   },
   "Verifier l installation": {
     "en": "Check installation",
@@ -6229,11 +6229,11 @@
   },
   "Version visee (vide = derniere)": {
     "en": "Target version (empty = latest)",
-    "fr": "Version visee (vide = derniere)"
+    "fr": "Version visée (vide = dernière)"
   },
   "Target version (empty = latest)": {
     "en": "Target version (empty = latest)",
-    "fr": "Version visee (vide = derniere)"
+    "fr": "Version visée (vide = dernière)"
   },
   "Video dans data/inputs": {
     "en": "Video in data/inputs",
@@ -6301,11 +6301,11 @@
   },
   "Windows : UI, videos et orchestration testees separement de l’inference. Linux : lanceur fourni, execution non verifiee sur cette machine.": {
     "en": "Windows: UI, video and orchestration tested separately from inference. Linux: launcher provided, execution unverified on this machine.",
-    "fr": "Windows : UI, videos et orchestration testees separement de l’inference. Linux : lanceur fourni, execution non verifiee sur cette machine."
+    "fr": "Windows : UI, vidéos et orchestration testees separement de l’inference. Linux : lanceur fourni, execution non verifiee sur cette machine."
   },
   "Windows: UI, video and orchestration tested separately from inference. Linux: launcher provided, execution unverified on this machine.": {
     "en": "Windows: UI, video and orchestration tested separately from inference. Linux: launcher provided, execution unverified on this machine.",
-    "fr": "Windows : UI, videos et orchestration testees separement de l’inference. Linux : lanceur fourni, execution non verifiee sur cette machine."
+    "fr": "Windows : UI, vidéos et orchestration testees separement de l’inference. Linux : lanceur fourni, execution non verifiee sur cette machine."
   },
   "Windows : camera experimental. Monde DPVO : compilation CUDA Ubuntu requise.": {
     "en": "Windows: camera mode experimental. World DPVO: Ubuntu CUDA compilation required.",
@@ -6317,27 +6317,27 @@
   },
   "Windows : validation locale. Linux : lanceur fourni, execution non verifiee. Environnement prive dependant du Python systeme.": {
     "en": "Windows: locally validated. Linux: launcher provided, execution unverified. Private environment depends on system Python.",
-    "fr": "Windows : validation locale. Linux : lanceur fourni, execution non verifiee. Environnement prive dependant du Python systeme."
+    "fr": "Windows : validation locale. Linux : lanceur fourni, execution non verifiee. Environnement prive dependant du Python système."
   },
   "Windows: locally validated. Linux: launcher provided, execution unverified. Private environment depends on system Python.": {
     "en": "Windows: locally validated. Linux: launcher provided, execution unverified. Private environment depends on system Python.",
-    "fr": "Windows : validation locale. Linux : lanceur fourni, execution non verifiee. Environnement prive dependant du Python systeme."
+    "fr": "Windows : validation locale. Linux : lanceur fourni, execution non verifiee. Environnement prive dependant du Python système."
   },
   "Windows : validation locale. Linux : lanceur fourni, execution non verifiee. Python systeme 3.11 requis par ce venv ; cette livraison n’est pas portable sans Python.": {
     "en": "Windows: locally validated. Linux: launcher provided, execution unverified. System Python 3.11 is required by this venv; this delivery is not portable without Python.",
-    "fr": "Windows : validation locale. Linux : lanceur fourni, execution non verifiee. Python systeme 3.11 requis par ce venv ; cette livraison n’est pas portable sans Python."
+    "fr": "Windows : validation locale. Linux : lanceur fourni, execution non verifiee. Python système 3.11 requis par ce venv ; cette livraison n’est pas portable sans Python."
   },
   "Windows: locally validated. Linux: launcher provided, execution unverified. System Python 3.11 is required by this venv; this delivery is not portable without Python.": {
     "en": "Windows: locally validated. Linux: launcher provided, execution unverified. System Python 3.11 is required by this venv; this delivery is not portable without Python.",
-    "fr": "Windows : validation locale. Linux : lanceur fourni, execution non verifiee. Python systeme 3.11 requis par ce venv ; cette livraison n’est pas portable sans Python."
+    "fr": "Windows : validation locale. Linux : lanceur fourni, execution non verifiee. Python système 3.11 requis par ce venv ; cette livraison n’est pas portable sans Python."
   },
   "Windows v0.0.2 : archive 2,8 Mio, espace de travail conseille 512 Mio. Telechargement HTTPS avec reprise et SHA256 epingle. Version amont prerelease.": {
     "en": "Windows v0.0.2: 2.8 MiB archive, 512 MiB recommended workspace. HTTPS download with resume and pinned SHA256. Upstream prerelease.",
-    "fr": "Windows v0.0.2 : archive 2,8 Mio, espace de travail conseille 512 Mio. Telechargement HTTPS avec reprise et SHA256 epingle. Version amont prerelease."
+    "fr": "Windows v0.0.2 : archive 2,8 Mio, espace de travail conseille 512 Mio. Téléchargement HTTPS avec reprise et SHA256 epingle. Version amont prerelease."
   },
   "Windows v0.0.2: 2.8 MiB archive, 512 MiB recommended workspace. HTTPS download with resume and pinned SHA256. Upstream prerelease.": {
     "en": "Windows v0.0.2: 2.8 MiB archive, 512 MiB recommended workspace. HTTPS download with resume and pinned SHA256. Upstream prerelease.",
-    "fr": "Windows v0.0.2 : archive 2,8 Mio, espace de travail conseille 512 Mio. Telechargement HTTPS avec reprise et SHA256 epingle. Version amont prerelease."
+    "fr": "Windows v0.0.2 : archive 2,8 Mio, espace de travail conseille 512 Mio. Téléchargement HTTPS avec reprise et SHA256 epingle. Version amont prerelease."
   },
   "Windows x64 : plateforme de cette livraison. Linux : lanceur fourni, execution non verifiee. Python 3.11 local requis pour cet environnement prive.": {
     "en": "Windows x64: delivery platform. Linux: launcher provided, execution unverified. Local Python 3.11 is required for this private environment.",
@@ -6409,27 +6409,27 @@
   },
   "duree naturelle du son detecte (procedural) ou 5 s (AudioLDM)": {
     "en": "detected sound's natural duration (procedural) or 5 s (AudioLDM)",
-    "fr": "duree naturelle du son detecte (procedural) ou 5 s (AudioLDM)"
+    "fr": "durée naturelle du son detecte (procedural) ou 5 s (AudioLDM)"
   },
   "detected sound's natural duration (procedural) or 5 s (AudioLDM)": {
     "en": "detected sound's natural duration (procedural) or 5 s (AudioLDM)",
-    "fr": "duree naturelle du son detecte (procedural) ou 5 s (AudioLDM)"
+    "fr": "durée naturelle du son detecte (procedural) ou 5 s (AudioLDM)"
   },
   "echec / annulation": {
     "en": "failed / cancelled",
-    "fr": "echec / annulation"
+    "fr": "échec / annulation"
   },
   "failed / cancelled": {
     "en": "failed / cancelled",
-    "fr": "echec / annulation"
+    "fr": "échec / annulation"
   },
   "echec, voir journal": {
     "en": "failed, see log",
-    "fr": "echec, voir journal"
+    "fr": "échec, voir journal"
   },
   "failed, see log": {
     "en": "failed, see log",
-    "fr": "echec, voir journal"
+    "fr": "échec, voir journal"
   },
   "en cours": {
     "en": "in progress",
@@ -6441,11 +6441,11 @@
   },
   "incomplet - telechargement necessaire": {
     "en": "incomplete - download required",
-    "fr": "incomplet - telechargement necessaire"
+    "fr": "incomplet - téléchargement necessaire"
   },
   "incomplete - download required": {
     "en": "incomplete - download required",
-    "fr": "incomplet - telechargement necessaire"
+    "fr": "incomplet - téléchargement necessaire"
   },
   "incomplets": {
     "en": "incomplete",
@@ -6489,11 +6489,11 @@
   },
   "modeles": {
     "en": "models",
-    "fr": "modeles"
+    "fr": "modèles"
   },
   "models": {
     "en": "models",
-    "fr": "modeles"
+    "fr": "modèles"
   },
   "necessite ffmpeg": {
     "en": "requires ffmpeg",
@@ -6565,11 +6565,11 @@
   },
   "terminee": {
     "en": "completed",
-    "fr": "terminee"
+    "fr": "terminée"
   },
   "completed": {
     "en": "completed",
-    "fr": "terminee"
+    "fr": "terminée"
   },
   "version de base du runtime": {
     "en": "runtime base version",
@@ -6949,11 +6949,11 @@
   },
   "No results available for this interface.": {
     "en": "No results available for this interface.",
-    "fr": "Aucun resultat disponible pour cette interface."
+    "fr": "Aucun résultat disponible pour cette interface."
   },
   "Aucun resultat disponible pour cette interface.": {
     "en": "No results available for this interface.",
-    "fr": "Aucun resultat disponible pour cette interface."
+    "fr": "Aucun résultat disponible pour cette interface."
   },
   "CyToolsManager - Catalog and MCP": {
     "en": "CyToolsManager - Catalog and MCP",
@@ -7053,23 +7053,23 @@
   },
   "Resultat": {
     "en": "Results",
-    "fr": "Resultat"
+    "fr": "Résultat"
   },
   "Installer la revision telechargee": {
     "en": "Install downloaded revision",
-    "fr": "Installer la revision telechargee"
+    "fr": "Installer la revision téléchargée"
   },
   "Install downloaded revision": {
     "en": "Install downloaded revision",
-    "fr": "Installer la revision telechargee"
+    "fr": "Installer la revision téléchargée"
   },
   "Telecharger les sources": {
     "en": "Download sources",
-    "fr": "Telecharger les sources"
+    "fr": "Télécharger les sources"
   },
   "Download sources": {
     "en": "Download sources",
-    "fr": "Telecharger les sources"
+    "fr": "Télécharger les sources"
   },
   "Journal maintenance": {
     "en": "Maintenance log",
@@ -7169,11 +7169,11 @@
   },
   "CPU uniquement. Reservation prudente de 8 Gio RAM. Les telechargements sont verifiables et reprenables ; Annuler conserve le fichier partiel.": {
     "en": "CPU only. Conservative reservation of 8 GiB RAM. Downloads can be verified and resumed; Cancel keeps partial files.",
-    "fr": "CPU uniquement. Reservation prudente de 8 Gio RAM. Les telechargements sont verifiables et reprenables ; Annuler conserve le fichier partiel."
+    "fr": "CPU uniquement. Reservation prudente de 8 Gio RAM. Les téléchargements sont verifiables et reprenables ; Annuler conserve le fichier partiel."
   },
   "CPU only. Conservative reservation of 8 GiB RAM. Downloads can be verified and resumed; Cancel keeps partial files.": {
     "en": "CPU only. Conservative reservation of 8 GiB RAM. Downloads can be verified and resumed; Cancel keeps partial files.",
-    "fr": "CPU uniquement. Reservation prudente de 8 Gio RAM. Les telechargements sont verifiables et reprenables ; Annuler conserve le fichier partiel."
+    "fr": "CPU uniquement. Reservation prudente de 8 Gio RAM. Les téléchargements sont verifiables et reprenables ; Annuler conserve le fichier partiel."
   },
   "Catalogue Piper": {
     "en": "Piper catalog",
@@ -7209,11 +7209,11 @@
   },
   "Creer depuis une idee": {
     "en": "Create from an idea",
-    "fr": "Creer depuis une idee"
+    "fr": "Créer depuis une idee"
   },
   "Create from an idea": {
     "en": "Create from an idea",
-    "fr": "Creer depuis une idee"
+    "fr": "Créer depuis une idee"
   },
   "Deplier et packer": {
     "en": "Unwrap and pack",
@@ -7249,11 +7249,11 @@
   },
   "Diffusion (qualite)": {
     "en": "Diffusion (quality)",
-    "fr": "Diffusion (qualite)"
+    "fr": "Diffusion (qualité)"
   },
   "Diffusion (quality)": {
     "en": "Diffusion (quality)",
-    "fr": "Diffusion (qualite)"
+    "fr": "Diffusion (qualité)"
   },
   "Dossier CyTools_Piper_TTS": {
     "en": "CyTools_Piper_TTS folder",
@@ -7393,11 +7393,11 @@
   },
   "Memoire explicite dans Profil. Historique limite a 12 000 octets avec le prompt.": {
     "en": "Explicit memory in Profile. History plus prompt is limited to 12,000 bytes.",
-    "fr": "Memoire explicite dans Profil. Historique limite a 12 000 octets avec le prompt."
+    "fr": "Mémoire explicite dans Profil. Historique limite a 12 000 octets avec le prompt."
   },
   "Explicit memory in Profile. History plus prompt is limited to 12,000 bytes.": {
     "en": "Explicit memory in Profile. History plus prompt is limited to 12,000 bytes.",
-    "fr": "Memoire explicite dans Profil. Historique limite a 12 000 octets avec le prompt."
+    "fr": "Mémoire explicite dans Profil. Historique limite a 12 000 octets avec le prompt."
   },
   "Mettre en forme mes paroles": {
     "en": "Format my lyrics",
@@ -7409,27 +7409,27 @@
   },
   "Modele : Qwen3-4B-Nymphaea-RP / Q4_K_M": {
     "en": "Model: Qwen3-4B-Nymphaea-RP / Q4_K_M",
-    "fr": "Modele : Qwen3-4B-Nymphaea-RP / Q4_K_M"
+    "fr": "Modèle : Qwen3-4B-Nymphaea-RP / Q4_K_M"
   },
   "Model: Qwen3-4B-Nymphaea-RP / Q4_K_M": {
     "en": "Model: Qwen3-4B-Nymphaea-RP / Q4_K_M",
-    "fr": "Modele : Qwen3-4B-Nymphaea-RP / Q4_K_M"
+    "fr": "Modèle : Qwen3-4B-Nymphaea-RP / Q4_K_M"
   },
   "Modele ou moteur incomplet": {
     "en": "Incomplete model or engine",
-    "fr": "Modele ou moteur incomplet"
+    "fr": "Modèle ou moteur incomplet"
   },
   "Incomplete model or engine": {
     "en": "Incomplete model or engine",
-    "fr": "Modele ou moteur incomplet"
+    "fr": "Modèle ou moteur incomplet"
   },
   "Modeles incomplets : terminer Installation avant la reconstruction.": {
     "en": "Models incomplete: finish Installation before reconstruction.",
-    "fr": "Modeles incomplets : terminer Installation avant la reconstruction."
+    "fr": "Modèles incomplets : terminer Installation avant la reconstruction."
   },
   "Models incomplete: finish Installation before reconstruction.": {
     "en": "Models incomplete: finish Installation before reconstruction.",
-    "fr": "Modeles incomplets : terminer Installation avant la reconstruction."
+    "fr": "Modèles incomplets : terminer Installation avant la reconstruction."
   },
   "Moteur llama.cpp CPU": {
     "en": "llama.cpp CPU engine",
@@ -7465,11 +7465,11 @@
   },
   "Ouvrir le resultat": {
     "en": "Open result",
-    "fr": "Ouvrir le resultat"
+    "fr": "Ouvrir le résultat"
   },
   "Open result": {
     "en": "Open result",
-    "fr": "Ouvrir le resultat"
+    "fr": "Ouvrir le résultat"
   },
   "Page officielle et licence": {
     "en": "Official page and license",
@@ -7497,11 +7497,11 @@
   },
   "Qualite (DFR, jusqu au 4K)": {
     "en": "Quality (DFR, up to 4K)",
-    "fr": "Qualite (DFR, jusqu au 4K)"
+    "fr": "Qualité (DFR, jusqu au 4K)"
   },
   "Quality (DFR, up to 4K)": {
     "en": "Quality (DFR, up to 4K)",
-    "fr": "Qualite (DFR, jusqu au 4K)"
+    "fr": "Qualité (DFR, jusqu au 4K)"
   },
   "RP Enabled / Personnage actif": {
     "en": "RP Enabled / Active character",
@@ -7545,11 +7545,11 @@
   },
   "Telecharger les mises a jour au demarrage": {
     "en": "Download updates on startup",
-    "fr": "Telecharger les mises a jour au demarrage"
+    "fr": "Télécharger les mises a jour au demarrage"
   },
   "Download updates on startup": {
     "en": "Download updates on startup",
-    "fr": "Telecharger les mises a jour au demarrage"
+    "fr": "Télécharger les mises a jour au demarrage"
   },
   "Texte -> image": {
     "en": "Text -> image",
@@ -7593,11 +7593,11 @@
   },
   "Video monoculaire > mouvement humain 3D": {
     "en": "Monocular video > 3D human motion",
-    "fr": "Video monoculaire > mouvement humain 3D"
+    "fr": "Vidéo monoculaire > mouvement humain 3D"
   },
   "Monocular video > 3D human motion": {
     "en": "Monocular video > 3D human motion",
-    "fr": "Video monoculaire > mouvement humain 3D"
+    "fr": "Vidéo monoculaire > mouvement humain 3D"
   },
   "Vitesse de parole": {
     "en": "Speech rate",
@@ -7641,11 +7641,11 @@
   },
   "Windows : validation locale. Linux : lanceur fourni, execution non verifiee. Chargement du modele a chaque generation ; pas de modele resident partage.": {
     "en": "Windows: locally validated. Linux: launcher supplied, execution unverified. The model loads for each generation; there is no shared resident model.",
-    "fr": "Windows : validation locale. Linux : lanceur fourni, execution non verifiee. Chargement du modele a chaque generation ; pas de modele resident partage."
+    "fr": "Windows : validation locale. Linux : lanceur fourni, execution non verifiee. Chargement du modèle a chaque génération ; pas de modèle resident partage."
   },
   "Windows: locally validated. Linux: launcher supplied, execution unverified. The model loads for each generation; there is no shared resident model.": {
     "en": "Windows: locally validated. Linux: launcher supplied, execution unverified. The model loads for each generation; there is no shared resident model.",
-    "fr": "Windows : validation locale. Linux : lanceur fourni, execution non verifiee. Chargement du modele a chaque generation ; pas de modele resident partage."
+    "fr": "Windows : validation locale. Linux : lanceur fourni, execution non verifiee. Chargement du modèle a chaque génération ; pas de modèle resident partage."
   },
   "x1 (fps de base)": {
     "en": "x1 (base fps)",
@@ -7737,19 +7737,19 @@
   },
   "Verifier modele, moteur et voix": {
     "en": "Check model, engine and voice",
-    "fr": "Verifier modele, moteur et voix"
+    "fr": "Verifier modèle, moteur et voix"
   },
   "Check model, engine and voice": {
     "en": "Check model, engine and voice",
-    "fr": "Verifier modele, moteur et voix"
+    "fr": "Verifier modèle, moteur et voix"
   },
   "Telecharger": {
     "en": "Download",
-    "fr": "Telecharger"
+    "fr": "Télécharger"
   },
   "Download": {
     "en": "Download",
-    "fr": "Telecharger"
+    "fr": "Télécharger"
   },
   "Restore": {
     "en": "Restore",
@@ -7825,11 +7825,11 @@
   },
   "Instructions systeme": {
     "en": "System instructions",
-    "fr": "Instructions systeme"
+    "fr": "Instructions système"
   },
   "System instructions": {
     "en": "System instructions",
-    "fr": "Instructions systeme"
+    "fr": "Instructions système"
   },
   "Installation storage": {
     "en": "Installation storage",
@@ -8254,5 +8254,93 @@
   "Copy job and outputs": {
     "en": "Copy job and outputs",
     "fr": "Copier le job et ses sorties"
+  },
+  "Shared models": {
+    "en": "Shared models",
+    "fr": "Modèles partagés"
+  },
+  "Refresh shared model catalogue": {
+    "en": "Refresh shared model catalogue",
+    "fr": "Actualiser le catalogue des modèles partagés"
+  },
+  "Models registered": {
+    "en": "Models registered",
+    "fr": "Modèles enregistrés"
+  },
+  "Models already registered": {
+    "en": "Models already registered",
+    "fr": "Modèles déjà enregistrés"
+  },
+  "Models with errors": {
+    "en": "Models with errors",
+    "fr": "Modèles en erreur"
+  },
+  "Waiting for CyModelHub": {
+    "en": "Waiting for CyModelHub",
+    "fr": "En attente de CyModelHub"
+  },
+  "Synchronizing local models": {
+    "en": "Synchronizing local models",
+    "fr": "Synchronisation des modèles locaux"
+  },
+  "Synchronization complete": {
+    "en": "Synchronization complete",
+    "fr": "Synchronisation terminée"
+  },
+  "Synchronization failed": {
+    "en": "Synchronization failed",
+    "fr": "Échec de la synchronisation"
+  },
+  "Compute engines (CyEIP)": {
+    "en": "Compute engines (CyEIP)",
+    "fr": "Moteurs de calcul (CyEIP)"
+  },
+  "Last engine provider": {
+    "en": "Last engine provider",
+    "fr": "Dernier fournisseur de calcul"
+  },
+  "Engine execution": {
+    "en": "Engine execution",
+    "fr": "Exécution du moteur"
+  },
+  "Local": {
+    "en": "Local",
+    "fr": "Local"
+  },
+  "Remote peer": {
+    "en": "Remote peer",
+    "fr": "Machine distante"
+  },
+  "Peer address (wss://)": {
+    "en": "Peer address (wss://)",
+    "fr": "Adresse de l’hôte (wss://)"
+  },
+  "Host TLS fingerprint": {
+    "en": "Host TLS fingerprint",
+    "fr": "Empreinte TLS de l’hôte"
+  },
+  "Set CYTOOLS_ENGINE_PEER_TOKEN in the application environment.": {
+    "en": "Set CYTOOLS_ENGINE_PEER_TOKEN in the application environment.",
+    "fr": "Définissez CYTOOLS_ENGINE_PEER_TOKEN dans l’environnement de l’application."
+  },
+  "If the host is unavailable, select Local and restart to retry.": {
+    "en": "If the host is unavailable, select Local and restart to retry.",
+    "fr": "Si l’hôte est indisponible, choisissez Local puis redémarrez pour réessayer."
+  },
+  "Save engine settings (restart required)": {
+    "en": "Save engine settings (restart required)",
+    "fr": "Enregistrer les réglages du moteur (redémarrage requis)"
+  },
+  "Open local manual (F1)": {
+    "en": "Open local manual (F1)",
+    "fr": "Ouvrir le manuel local (F1)"
+  },
+  "Local documentation is missing.": {
+    "en": "Local documentation is missing.",
+    "fr": "La documentation locale est introuvable."
+  },
+  "The default browser could not open the local manual.": {
+    "en": "The default browser could not open the local manual.",
+    "fr": "Le navigateur par défaut n’a pas pu ouvrir le manuel local."
   }
 }

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "legacyPaths": {
+    "README.md": "overview",
+    "README.fr.md": "overview",
+    "LISEZ-MOI.md": "guide-lisez-moi",
+    "app/README.md": "operations",
+    "app/Docs/EnginePeer.md": "installation",
+    "app/Docs/EnginePeer.fr.md": "installation"
+  }
+}

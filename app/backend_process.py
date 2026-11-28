@@ -1,4 +1,4 @@
-"""One invocation in a companion product interpreter."""
+"""One invocation of a VideoStudio engine in an isolated worker."""
 import importlib
 import json
 import os
@@ -15,8 +15,19 @@ def atomic(path, data):
     temp.replace(path)
 
 
-def run_cyvr(root, exchange, parameters):
+def publish_progress(path, data):
+    # On Windows the parent briefly opens progress.json to poll it, and replacing an
+    # open file raises PermissionError. Telemetry must never abort the job.
+    try:
+        atomic(path, data)
+    except PermissionError:
+        return False
+    return True
+
+
+def run_nvidia(root, exchange, parameters):
     sys.path.insert(0, str(root))
+    os.environ['VIDEOSTUDIO_JOB_SCRATCH'] = str(exchange.parent.parent / 'scratch')
     from rtxvsr.runtime import activate_runtime
     activate_runtime()
     from rtxvsr.core import ffmpeg_io
@@ -38,8 +49,8 @@ def run_cyvr(root, exchange, parameters):
                 return
 
     def report(value):
-        if value.stage == 'processing':
-            atomic(progress, {'percent': 4 + 93 * max(0, min(1, value.fraction)), 'currentStep': 'Enhancing video'})
+        step = 'Muxing video and audio' if value.stage == 'muxing' else 'Processing video'
+        publish_progress(progress, {'percent': 4 + 93 * max(0, min(1, value.fraction)), 'currentStep': step})
     encode = EncodeSettings(format=parameters.pop('format'), preset=parameters.pop('encoder_preset'),
                             cq=parameters.pop('cq'), bframes=parameters.pop('bframes', None))
     device = parameters.pop('gpu_backend')
@@ -48,7 +59,7 @@ def run_cyvr(root, exchange, parameters):
     parameters['end_seconds'] = parameters.pop('end', None)
     spec = JobSpec(source=source, output=output.with_suffix(encode.suffix), encode=encode, **parameters)
     plan = resolve_plan(spec, ffmpeg_io.probe(source))
-    atomic(progress, {'percent': 2, 'currentStep': f'Planned video: {plan.output_width} × {plan.output_height}'})
+    publish_progress(progress, {'percent': 2, 'currentStep': f'Planned video: {plan.output_width} × {plan.output_height}'})
     monitor = threading.Thread(target=watch)
     monitor.start()
     try:
@@ -62,7 +73,7 @@ def run_cyvr(root, exchange, parameters):
             'duration': info.duration, 'codec': info.codec}
 
 
-def run_legacy(component, root, exchange, request):
+def run_engine(root, exchange, request):
     sys.path.insert(0, str(root / 'app'))
     os.chdir(root / 'app')
     from cytools_core import CyToolError
@@ -71,10 +82,9 @@ def run_legacy(component, root, exchange, request):
     operation = request['operation']
     parameters = request['parameters']
 
-    # The ComfyFlow import is allowed to persist workflow metadata. Node installation
-    # stays in the dedicated component's installer.
+    # A submitted graph cannot install Python or execute node installation scripts.
     if operation == 'import_workflow' and (parameters.get('install_node_packs') or parameters.get('download_models')):
-        raise CyToolError('AccessDenied', 'Install ComfyFlow components in its desktop application.')
+        raise CyToolError('AccessDenied', 'Install model files from Components and custom nodes in the selected ComfyUI installation.')
 
     with tool.create_runtime(runtime_dir) as runtime:
         fields = dict(runtime.input_fields)
@@ -97,8 +107,8 @@ def run_legacy(component, root, exchange, request):
                 cancelled = True
             progress = job.get('progress')
             if progress is not None and progress != previous:
-                atomic(exchange.with_name('progress.json'), progress)
-                previous = progress
+                if publish_progress(exchange.with_name('progress.json'), progress):
+                    previous = progress
             try:
                 job = runtime.wait(principal, job_id, timeout=0.25)
             except CyToolError as error:
@@ -115,8 +125,8 @@ def main():
     root, exchange = Path(root), Path(exchange)
     request = json.loads(exchange.read_text('utf-8'))
     try:
-        result = ({'outputs': run_cyvr(root, exchange, request['parameters'])} if component == 'cyvr'
-                  else run_legacy(component, root, exchange, request))
+        result = ({'outputs': run_nvidia(root, exchange, request['parameters'])} if component == 'nvidia'
+                  else run_engine(root, exchange, request))
     except Exception as error:
         if hasattr(error, 'to_dict'):
             result = {'error': error.to_dict()}

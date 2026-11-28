@@ -11,15 +11,16 @@ from cytools_core.shared_installation import register_operations as register_ins
 import backend_adapter
 import comfy_engine
 import media_engine
+import restoration_backend
 from studio_manifest import GIB, MIB
-from studio_settings import APP, COMPONENTS, ROOT, binary, component_command, load, managed_python, model_status
+from studio_settings import APP, COMPONENTS, ROOT, binary, component_command, load, managed_python, model_status, restoration_python
 
 PERMISSIONS = ('network', 'filesystemExternal', 'manageResources')
 
 
 class StudioRuntime(Runtime):
     def close(self, timeout=10):
-        # Closing the app or MCP must not drop a still-running companion job.
+        # Closing the app or MCP must keep ownership until the worker stops.
         while True:
             try:
                 return super().close(timeout=timeout)
@@ -31,9 +32,10 @@ class StudioRuntime(Runtime):
 def diagnostics(context, settings, parameters):
     return {
         'components': {
-            key: {'root': str(root), 'linked': python is not None, 'source': COMPONENTS[key][1]}
+            key: {'root': str(root), 'available': python is not None, 'name': COMPONENTS[key]}
             for key in COMPONENTS for root, python in [component_command(key, settings)]
-        },
+        } | {'restoration': {'python': str(restoration_python(settings) or ''),
+                              'linked': restoration_python(settings) is not None}},
         'ffmpeg': {key: binary(key, settings) for key in ('ffmpeg', 'ffprobe')},
         'comfy': {**settings['comfy'], 'managedPython': str(managed_python(settings['comfy']) or '')},
         'models': model_status(settings),
@@ -48,7 +50,9 @@ NATIVE_HANDLERS = {
     'animate_still': media_engine.animate_still,
     'comfy_catalog': comfy_engine.catalog,
     'comfy_run': comfy_engine.run,
-    'cyvr_enhance': lambda context, settings, p: backend_adapter.run(context, settings, 'cyvr', None, p),
+    'enhance_nvidia': lambda context, settings, p: backend_adapter.run(context, settings, 'nvidia', None, p),
+    'restore_video_gpu': restoration_backend.execute,
+    'inspect_restoration_devices': restoration_backend.devices,
 }
 
 
@@ -58,7 +62,8 @@ def resolve_stereo_models(descriptor, settings):
         return
     record = root / 'data/settings/model-storage.json'
     config = json.loads(record.read_text('utf-8')) if record.is_file() else {}
-    base = Path(os.getenv('CYTOOLS_STEREO3D_MODEL_DIR') or config.get('models_dir') or root / 'data/models')
+    base = Path(settings['stereoModelDir'] or os.getenv('CYTOOLS_STEREO3D_MODEL_DIR')
+                or config.get('models_dir') or root / 'data/models')
     for backend in descriptor['backends']:
         for model in backend.get('models', []):
             if model.get('location') != 'Local':
@@ -86,28 +91,35 @@ def handler_for(operation):
     return invoke
 
 
-def estimate_for(operation, cpu_threads):
+def estimate_for(operation, system):
     identifier = operation['id']
     component = operation.get('extensions', {}).get('videoStudio', {}).get('component')
 
     def estimate(p, backend, model):
         settings = load()
-        if component or identifier == 'cyvr_enhance':
-            key = component or 'cyvr'
-            if component_command(key, settings)[1] is None:
-                raise CyToolError('MissingDependency', f'Link or install the {key} component in Components.', recoverable=True)
+        if identifier == 'restore_video_gpu':
+            return restoration_backend.estimate(settings, p, system)
+        if identifier == 'inspect_restoration_devices':
+            restoration_backend.interpreter(settings)
+        if component or identifier == 'enhance_nvidia':
+            key = component or 'nvidia'
+            native_id = operation['extensions']['videoStudio'].get('operation')
+            if component_command(key, settings, native_id)[1] is None:
+                raise CyToolError('MissingDependency', f'Check {COMPONENTS[key]} in Components.', recoverable=True)
         if identifier in ('probe_video', 'preview_frame', 'transcode_video', 'animate_still'):
             for name in ('ffmpeg', 'ffprobe') if identifier != 'probe_video' else ('ffprobe',):
                 if not binary(name, settings):
                     raise CyToolError('MissingDependency', f'Configure {name} in Components.')
         if identifier == 'transcode_video':
             pixels = p.get('width', 3840) * p.get('height', 2160)
-            threads = min(p['threads'], cpu_threads)
+            threads = min(p['threads'], system['cpuThreads'])
             return {'cpuThreads': threads, 'ramBytes': max(192 * MIB, (10 + threads * 6) * pixels)}
-        if identifier == 'cyvr_enhance' and (p['rtx_vsr'] or p['dlss_sr'] or p['dlss5']
+        if identifier == 'enhance_nvidia' and (p['rtx_vsr'] or p['dlss_sr'] or p['dlss5']
                                                 or p['format'] in ('hevc', 'hevc_mkv', 'h264')):
             return {'vramBytes': {'auto': p['vram_gib'] * GIB}}
-        if identifier in ('comfy_run', 'comfy_catalog') and settings['comfy']['mode'] == 'managed':
+        managed_workflow = (component == 'workflow' and operation['extensions']['videoStudio']['operation']
+                            in backend_adapter.WORKFLOW_SERVER_OPS)
+        if (identifier in ('comfy_run', 'comfy_catalog') or managed_workflow) and settings['comfy']['mode'] == 'managed':
             config = settings['comfy']
             interpreter = managed_python(config)
             if not interpreter or not interpreter.is_file() or not (comfy_engine.managed_root(config) / 'main.py').is_file():
@@ -136,9 +148,13 @@ def create_runtime(data_dir, **options):
     })
     for operation in descriptor['operations']:
         runtime.register(operation['id'], handler_for(operation),
-                         estimate=estimate_for(operation, runtime.system['cpuThreads']))
+                         estimate=estimate_for(operation, runtime.system))
     register_communication(runtime)
     register_installation(runtime, ROOT)
+    from shared_models import assets, detect_local_models
+    assets.attach(runtime, detect_local_models, APP.parent)
+    from engine_peer import attach as attach_engine_peer
+    attach_engine_peer(runtime)
     return runtime
 
 
@@ -157,4 +173,8 @@ def main():
 
 
 if __name__ == '__main__':
+    import sys
+    if '--engine-host' in sys.argv[1:]:
+        from engine_peer import serve
+        raise SystemExit(serve(create_runtime, sys.argv[1:]))
     raise SystemExit(main())

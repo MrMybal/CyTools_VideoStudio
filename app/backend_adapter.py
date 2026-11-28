@@ -1,32 +1,59 @@
-"""Run installed products in their own Python, binaries and dependency environment."""
+"""Run the bundled engines in VideoStudio-owned worker processes."""
 import json
+import os
 import subprocess
 import time
 
 from cytools_core import CyToolError
 
+import comfy_engine
+from engine_store import activate, worker_environment
 from process_tracking import track
-from studio_settings import APP, component_command
+from studio_settings import APP, COMPONENTS, component_command
+
+WORKFLOW_SERVER_OPS = frozenset(('import_workflow', 'run_workflow', 'export_bundle',
+                                'extract_workflow', 'server_status'))
+
 
 def run(context, settings, component, operation, parameters, *, preset=None):
-    root, python = component_command(component, settings)
+    root, python = component_command(component, settings, operation)
     if python is None:
-        raise CyToolError('MissingDependency', f'Link or install the {component} component in Components.',
+        raise CyToolError('MissingDependency', f'Check {COMPONENTS[component]} in Components.',
                           recoverable=True)
+    activate(component)
+    backend = preset or {}
+    command = [str(python), '-B', str(APP / 'backend_process.py'), component, str(root)]
+    request = {'operation': operation, 'parameters': parameters, 'backendId': backend.get('backendId', ''),
+               'modelId': backend.get('modelId', '')}
+    environment = worker_environment(settings)
+    if component == 'workflow':
+        mode = settings['comfy']['mode']
+        environment['VIDEOSTUDIO_MODEL_LOCATIONS'] = json.dumps(settings['modelLocations'])
+        if mode == 'managed' and operation in WORKFLOW_SERVER_OPS:
+            with comfy_engine.server(context, settings) as client:
+                environment['VIDEOSTUDIO_COMFY_URL'] = client.url
+                environment['VIDEOSTUDIO_COMFY_PRIVATE'] = '1'
+                return run_exchange(context, command, component, request, cwd=root, env=environment)
+        if mode != 'managed':
+            from studio_settings import endpoint
+            environment['VIDEOSTUDIO_COMFY_URL'] = endpoint(settings['comfy']['url'], loopback=mode == 'installed')
+            if mode == 'network':
+                environment['VIDEOSTUDIO_COMFY_TOKEN'] = os.getenv('CYVIDEOSTUDIO_COMFY_TOKEN', '')
+        else:
+            environment['VIDEOSTUDIO_COMFY_URL'] = 'http://127.0.0.1:1'
+    return run_exchange(context, command, component, request, cwd=root, env=environment)
+
+
+def run_exchange(context, command, component, request, *, cwd=None, env=None):
     exchange = context.path('adapter/request.json')
     response = exchange.with_name('response.json')
     progress_path = exchange.with_name('progress.json')
     cancel_path = exchange.with_name('cancel')
-    backend = preset or {}
-    exchange.write_text(json.dumps({
-        'operation': operation, 'parameters': parameters, 'backendId': backend.get('backendId', ''),
-        'modelId': backend.get('modelId', ''),
-    }), 'utf-8')
+    exchange.write_text(json.dumps(request), 'utf-8')
     context.cancellation.check()
     with context.path('adapter/backend.log').open('wb') as log:
-        process = subprocess.Popen([str(python), '-B', str(APP / 'backend_process.py'),
-                                    component, str(root), str(exchange)],
-                                   cwd=context.workspace, stdin=subprocess.DEVNULL, stdout=log,
+        process = subprocess.Popen([*command, str(exchange)],
+                                   cwd=cwd, env=env, stdin=subprocess.DEVNULL, stdout=log,
                                    stderr=subprocess.STDOUT, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
         track(context, process)
         last = None

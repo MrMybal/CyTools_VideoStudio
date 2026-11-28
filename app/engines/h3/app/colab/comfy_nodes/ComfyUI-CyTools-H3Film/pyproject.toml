@@ -1,0 +1,12 @@
+[project]
+name = "comfyui-cytools-h3film"
+version = "1.0.0"
+description = "Multi-segment MiniMax H3 films planned by CyTools Storyboard: film plan and disk-backed film sampler with resume and reuse of unchanged segments."
+license = { text = "GPL-3.0-only" }
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.comfy]
+PublisherId = "cyberalien"
+DisplayName = "CyTools H3 Film"
+Icon = ""

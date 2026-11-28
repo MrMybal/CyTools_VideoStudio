@@ -10,12 +10,15 @@ from urllib.parse import urlsplit
 
 from cytools_core.downloads import DownloadManager
 
-from studio_settings import ROOT, absolute
+from studio_settings import APP, ROOT, absolute
 
 COMFY_REPOSITORY = 'https://github.com/Comfy-Org/ComfyUI'
 TORCH_OPTIONS = {'default': '', 'cpu': 'https://download.pytorch.org/whl/cpu',
                  'cu128': 'https://download.pytorch.org/whl/cu128',
                  'cu130': 'https://download.pytorch.org/whl/cu130'}
+RESTORATION_TORCH_OPTIONS = {**TORCH_OPTIONS, 'xpu': 'https://download.pytorch.org/whl/xpu'}
+if sys.platform.startswith('linux'):
+    RESTORATION_TORCH_OPTIONS['rocm7.2'] = 'https://download.pytorch.org/whl/rocm7.2'
 MODEL_SUFFIXES = ('.safetensors', '.onnx', '.gguf', '.pt', '.pth', '.ckpt', '.bin', '.npz')
 
 
@@ -35,6 +38,9 @@ def download_model(url, name, folder, category, sha256, accepted, cancel, status
         raise ValueError('Choose a supported model filename extension.')
     if sha256 and not re.fullmatch('[A-Fa-f0-9]{64}', sha256):
         raise ValueError('SHA-256 must contain 64 hexadecimal digits.')
+    from shared_models import assets
+    if not folder and (shared := assets.shared_file(sha256, filename=Path(name).name)):
+        return model_location(shared, category)
     target = absolute(folder) if folder else ROOT / 'data/models' / category
     manager = DownloadManager(target)
     if (target / Path(name).name).exists() and not (sha256 and manager.verify(name, sha256=sha256)):
@@ -62,14 +68,18 @@ def unpack(archive, destination, *, max_size):
         source.extractall(destination)
 
 
-def run_setup(command, cancel, log, cwd):
+def run_setup(command, cancel, log, cwd, *, env=None, input_bytes=None):
     from comfy_engine import stop_process
 
     with log.open('ab') as output:
-        process = subprocess.Popen([str(part) for part in command], cwd=cwd, stdin=subprocess.DEVNULL,
+        process = subprocess.Popen([str(part) for part in command], cwd=cwd, env=env,
+                                   stdin=subprocess.DEVNULL if input_bytes is None else subprocess.PIPE,
                                    stdout=output, stderr=subprocess.STDOUT,
                                    creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
         try:
+            if input_bytes is not None:
+                with process.stdin as stream:
+                    stream.write(input_bytes)
             while process.poll() is None:
                 cancel.sleep(0.25)
         finally:
@@ -113,3 +123,21 @@ def install_comfy(tag, torch, accepted, cancel, status):
     run_setup([executable, source / 'main.py', '--help'], cancel, log, source)
     return {'root': str(source), 'python': str(executable), 'mode': 'managed',
             **({'device': 'cpu'} if torch == 'cpu' else {})}
+
+
+def install_restoration(build, accepted, cancel, _status):
+    if not accepted:
+        raise ValueError('Confirm the engine and dependency licenses first.')
+    runtime = ROOT / 'runtime'
+    runtime.mkdir(exist_ok=True)
+    index = RESTORATION_TORCH_OPTIONS[build]
+    environment = runtime / 'restoration-envs' / build
+    executable = environment / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
+    log = runtime / 'restoration-install.log'
+    if not executable.exists():
+        run_setup([sys.executable, '-m', 'venv', environment], cancel, log, runtime)
+    source = ['--index-url', index] if index else []
+    run_setup([executable, '-m', 'pip', 'install', *source, 'torch>=2.6', 'torchvision'], cancel, log, runtime)
+    run_setup([executable, '-m', 'pip', 'install', '-r', APP / 'requirements-restoration.txt'], cancel, log, runtime)
+    run_setup([executable, APP / 'restoration_worker.py', 'devices'], cancel, log, runtime)
+    return str(executable)
