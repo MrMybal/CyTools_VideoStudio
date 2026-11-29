@@ -1,9 +1,4 @@
 <table width="100%">
-
-## Releases CyInstaller
-
-Consultez les [releases GitHub](https://github.com/MrMybal/CyTools_VideoStudio/releases/latest) pour le setup Windows et les paquets Linux. Utilisez le ZIP portable complet pour déplacer le Tool. Ouvrez Mises à jour pour démarrer le moteur CyInstaller de cette copie. Le mode GitHub vérifie les fichiers en HTTPS avec SHA-256. Sauvegardez data avant de migrer vers une nouvelle copie gérée.
-
   <tr>
     <td width="300" align="left" valign="top">
       <a href="app/Documentation/Documentation.html#/fr/overview/getting-started">Manuel hors ligne</a><br>
@@ -19,6 +14,14 @@ Consultez les [releases GitHub](https://github.com/MrMybal/CyTools_VideoStudio/r
     </td>
   </tr>
 </table>
+
+## Releases CyInstaller
+
+Consultez les [releases GitHub](https://github.com/MrMybal/CyTools_VideoStudio/releases/latest) pour le setup Windows et les paquets Linux. Utilisez le ZIP portable complet pour déplacer le Tool. Ouvrez Mises à jour pour démarrer le moteur CyInstaller de cette copie. Le mode GitHub vérifie les fichiers en HTTPS avec SHA-256. Sauvegardez data avant de migrer vers une nouvelle copie gérée.
+
+Le setup Windows et le fichier Linux `.run` proposent un dossier nommé `CyTools_VideoStudio`. En installation personnelle, le chemin proposé est `%LOCALAPPDATA%\Programs\CyTools_VideoStudio` sous Windows et `~/.local/opt/CyTools_VideoStudio` sous Linux. L’assistant permet de choisir un autre dossier disponible et accessible en écriture. Le paquet `.deb` utilise les chemins gérés par APT et stocke les données de travail dans le dossier XDG de l’utilisateur.
+
+Si une ancienne installation occupe le dossier voulu ou si vous souhaitez déplacer une installation gérée, fermez l’application et sauvegardez vos données et réglages hors du dossier du programme. Utilisez le désinstalleur de cette installation en conservant les données, puis lancez le setup dans un dossier disponible et restaurez la sauvegarde. Conservez le dossier `_cyinstall/` avec sa copie portable quand vous la déplacez.
 
 # CyTools VideoStudio
 

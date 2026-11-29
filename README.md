@@ -1,9 +1,4 @@
 <table width="100%">
-
-## CyInstaller releases
-
-Windows setup and Linux packages are published in [GitHub Releases](https://github.com/MrMybal/CyTools_VideoStudio/releases/latest). Use the complete portable ZIP for a movable copy. Updates opens the CyInstaller engine belonging to this copy. GitHub mode verifies release assets over HTTPS using SHA-256. Keep a backup of data when adopting a fresh managed copy.
-
   <tr>
     <td width="300" align="left" valign="top">
       <a href="app/Documentation/Documentation.html#/en/overview/getting-started">Offline manual</a><br>
@@ -19,6 +14,14 @@ Windows setup and Linux packages are published in [GitHub Releases](https://gith
     </td>
   </tr>
 </table>
+
+## CyInstaller releases
+
+Windows setup and Linux packages are published in [GitHub Releases](https://github.com/MrMybal/CyTools_VideoStudio/releases/latest). Use the complete portable ZIP for a movable copy. Updates opens the CyInstaller engine belonging to this copy. GitHub mode verifies release assets over HTTPS using SHA-256. Keep a backup of data when adopting a fresh managed copy.
+
+The Windows setup and Linux `.run` suggest a folder named `CyTools_VideoStudio`. For a per-user install, the default is `%LOCALAPPDATA%\Programs\CyTools_VideoStudio` on Windows and `~/.local/opt/CyTools_VideoStudio` on Linux. The installer lets you choose another available directory you can write to. The `.deb` uses paths managed by APT and stores working data in the user's XDG data directory.
+
+If a previous installation occupies the target or you want to move a managed installation, close the app and back up your settings and data outside the program folder. Use that installation's uninstaller, keep your data, then run setup in an available directory and restore the backup. Keep the `_cyinstall/` directory with a portable copy when moving it.
 
 # CyTools VideoStudio
 
