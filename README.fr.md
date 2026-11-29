@@ -10,7 +10,7 @@
     <td width="300" align="right" valign="top">
       <a href="LICENSE"><strong>AGPL-3.0-only</strong></a><br>
       <strong>0.3.0 · En développement</strong><br>
-      <sub>Windows x64 testé</sub>
+      <sub>Windows x64 · Linux x64</sub>
     </td>
   </tr>
 </table>
